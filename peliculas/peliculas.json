@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-05",
+ "actualizado": "2026-12-08",
  "items": [
   {
    "t": "The Boys",
@@ -846,7 +846,11 @@
   {
    "t": "Tenet",
    "a": "Christopher Nolan",
-   "e": "por_ver"
+   "s": 3,
+   "e": "vista",
+   "d1": "2026-12-05",
+   "p": "/jFAi1Uv3JjNPEgjKuneG5mBlAvA.jpg",
+   "sin": "Una acción épica que gira en torno al espionaje internacional, los viajes en el tiempo y la evolución, en la que un agente secreto debe evitar la Tercera Guerra Mundial."
   },
   {
    "t": "Memento",
