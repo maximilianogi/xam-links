@@ -279,7 +279,9 @@ function aspecto(b){
   const k = claro ? "#1E1B19" : "#F6F1E9";
   const estilo = ["", "serif", "caps", "serif"][h % 4] + (h % 3 === 0 ? " bands" : "") + (b.c ? " img" + (claro ? " claro" : "") : "");
   const scrim = claro ? "rgba(255,255,255,.18)" : "rgba(0,0,0,.30)";
-  return { c, k, estilo, scrim, alto: .86 + (h % 19) / 100, grosor: .10 + ((h >> 5) % 13) / 100 };
+  // Grosor real según el número de páginas (si no lo sabemos todavía, uno aproximado)
+  const grosor = b.pg ? Math.max(.06, Math.min(.30, .015 + b.pg * .00028)) : .10 + ((h >> 5) % 13) / 100;
+  return { c, k, estilo, scrim, alto: .86 + (h % 19) / 100, grosor };
 }
 // Para los lomos pedimos una versión chica de la portada cuando el servidor lo permite
 const portadaChica = u => u && /buscalibre\.com\/fit-in\/\d+x\d+\//.test(u) ? u.replace(/fit-in\/\d+x\d+\//, "fit-in/260x260/") : u;

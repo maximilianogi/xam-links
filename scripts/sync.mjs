@@ -139,6 +139,7 @@ function transformarLibros(paginas) {
       i: (u.match(/\/(97[89]\d{10})\//) || [])[1], s, e, d0, d1,
       r: siNo(val(prop(P, "¿Lo volvería a leer?"))),
       manual: limpio(val(prop(P, "Portada"))) || undefined,
+      pgManual: Number(val(prop(P, "Páginas"))) || undefined, // columna opcional en Notion
       n: pg.created_time?.slice(0, 10), // cuándo se agregó a Notion (para "Nuevo" en el librero)
       k: clave(t),
     };
@@ -396,6 +397,45 @@ async function ultimosVideos() {
   return salida;
 }
 
+/* ---------- Número de páginas (para el grosor de los libros en el estante) ----------
+   Orden: columna "Páginas" de Notion → Open Library por ISBN → Open Library por título y autor → Google Books. */
+async function jsonDe(url){
+  try { const r = await fetch(url, { headers: { "User-Agent": UA } }); return r.ok ? await r.json() : null; } catch { return null; }
+}
+async function buscarPaginas(b){
+  if (b.i) {
+    const j = await jsonDe(`https://openlibrary.org/isbn/${b.i}.json`);
+    if (j?.number_of_pages > 20) return { n: j.number_of_pages, src: "openlibrary" };
+  }
+  const autor = b.a ? `&author=${encodeURIComponent(b.a.split(/,| y | and /)[0])}` : "";
+  const j = await jsonDe(`https://openlibrary.org/search.json?title=${encodeURIComponent(b.t)}${autor}&limit=5&fields=number_of_pages_median`);
+  const med = j?.docs?.map(d => d.number_of_pages_median).find(n => n > 20);
+  if (med) return { n: med, src: "openlibrary-busqueda" };
+  const q = b.i ? `isbn:${b.i}` : `intitle:${b.t}${b.a ? ` inauthor:${b.a.split(/,| y | and /)[0]}` : ""}`;
+  const g = await jsonDe(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=3${GB_KEY ? `&key=${GB_KEY}` : ""}`);
+  const pc = g?.items?.map(x => x.volumeInfo?.pageCount).find(n => n > 20);
+  if (pc) return { n: pc, src: "google" };
+  return null;
+}
+async function paginas(libros){
+  const cacheFile = path.join(ROOT, "libros", "paginas.json");
+  const cache = await leerJSON(cacheFile, {});
+  for (const b of libros) {
+    if (!["leido", "leyendo", "librero"].includes(b.e)) continue;
+    if (b.pgManual) { b.pg = b.pgManual; continue; }
+    const id = b.i || slug(`${b.t} ${b.a}`), c = cache[id];
+    if (c?.n) { b.pg = c.n; continue; }
+    if (c?.miss && !FORZAR && diasDesde(c.miss) < 30) continue;
+    const r = await buscarPaginas(b);
+    await esperar(300);
+    if (r) { cache[id] = r; b.pg = r.n; console.log(`Páginas (${r.src}): ${b.t} → ${r.n}`); }
+    else { cache[id] = { miss: HOY }; console.log(`Sin páginas: ${b.t}`); }
+  }
+  await escribirJSON(cacheFile, cache);
+  const faltan = libros.filter(b => ["leido", "leyendo", "librero"].includes(b.e) && !b.pg).map(b => b.t);
+  console.log(`\nRESUMEN PÁGINAS: ${faltan.length} sin dato${faltan.length ? ": " + faltan.join(" | ") : ""}`);
+}
+
 /* ---------- Guardar solo si cambió ---------- */
 async function guardar(archivo, items) {
   const file = path.join(ROOT, archivo);
@@ -411,7 +451,8 @@ if (videos.length) await guardar("recientes.json", videos);
 
 const libros = transformarLibros(await leerBase(BASES.libros));
 await portadas(libros);
-await guardar("libros/libros.json", libros.map(({ k, manual, n, ...b }) => quitarVacios(b.e === "librero" ? { ...b, n } : b)));
+await paginas(libros);
+await guardar("libros/libros.json", libros.map(({ k, manual, pgManual, n, ...b }) => quitarVacios(b.e === "librero" ? { ...b, n } : b)));
 
 const pelis = transformarPeliculas(await leerBase(BASES.peliculas));
 await datosTMDB(pelis);
