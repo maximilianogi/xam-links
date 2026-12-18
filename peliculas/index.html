@@ -3,247 +3,381 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Películas de xam</title>
-<meta name="description" content="Las películas que he visto, con calificación, y las que tengo pendientes.">
+<title>Videoteca · xam</title>
+<meta name="description" content="La videoteca de xam: las películas que he visto y las que tengo pendientes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
+/* Paleta neutra: grises claros en modo claro, casi negro en modo oscuro */
 :root{
-  --bg:#D8D3CC; --surface:#EEEAE4; --surface-2:#E4DFD8; --ink:#1E1B19; --muted:#6B625B;
-  --line:rgba(30,27,25,.14); --signal:#F2E15B; --signal-ink:#1E1B19; --shadow:rgba(30,27,25,.28);
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#E9E8E4; --bg-hi:#F6F5F2; --surface:#F7F6F3; --surface-2:#EFEEEA; --ink:#1B1B1A; --muted:#7A7872;
+  --line:rgba(20,20,18,.10); --signal:#F2E15B; --signal-ink:#1E1B19;
+  --ledge:#DCDAD4; --ledge-edge:#CFCCC5; --book-shadow:rgba(20,20,18,.20);
+  --overlay:rgba(236,235,231,.80);
+  --plastic:#1d5fbf; --plastic-2:#2f78d8; --plastic-edge:rgba(40,110,210,.55);
+  --serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  --display:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  color-scheme:light dark;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#2F2925; --surface:#3D3530; --surface-2:#463D37; --ink:#F3EEE8; --muted:#B5AAA0;
-    --line:rgba(243,238,232,.14); --shadow:rgba(0,0,0,.45);
+  :root{
+    --bg:#111111; --bg-hi:#1C1C1C; --surface:#1E1E1E; --surface-2:#262626; --ink:#ECECEA; --muted:#8E8D89;
+    --line:rgba(255,255,255,.10);
+    --ledge:#262626; --ledge-edge:#1D1D1D; --book-shadow:rgba(0,0,0,.6);
+    --overlay:rgba(14,14,14,.82);
   }
 }
-:root[data-theme="dark"]{
-  --bg:#2F2925; --surface:#3D3530; --surface-2:#463D37; --ink:#F3EEE8; --muted:#B5AAA0;
-  --line:rgba(243,238,232,.14); --shadow:rgba(0,0,0,.45);
-}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
 body{
-  margin:0;background:var(--bg);color:var(--ink);
+  margin:0;background:radial-gradient(120% 70% at 50% 0%,var(--bg-hi),var(--bg) 62%) fixed,var(--bg);color:var(--ink);
   font-family:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;
 }
-a{color:inherit}
 button{font:inherit;color:inherit}
-.page{max-width:760px;margin:0 auto;padding:0 16px 64px}
+a{color:inherit}
+.page{padding:0 0 80px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 16px}
+@media (min-width:960px){.wrap{padding:0 48px}}
 
-.top{display:flex;justify-content:space-between;align-items:center;padding:16px 4px 0;font-size:15px}
-.top a{text-decoration:none;font-weight:600;white-space:nowrap}
-.top span{color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 0;font-size:13px;gap:12px;letter-spacing:.01em}
+.top a{text-decoration:none;font-weight:500;white-space:nowrap;color:var(--muted)}
+.top a:hover{color:var(--ink)}
+.theme{border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 60%,transparent);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:500;cursor:pointer;color:var(--muted)}
+.theme:hover{color:var(--ink)}
 
-h1{
-  margin:28px 0 0;font-size:clamp(60px,18.5vw,140px);font-weight:800;letter-spacing:-.06em;line-height:.82;
-  font-variation-settings:"opsz" 96;
-}
-.lede{margin:14px 4px 0;color:var(--muted);max-width:38ch}
-.lede b{color:var(--ink);font-weight:600}
-
-/* Leyendo ahora */
-.now{margin-top:28px;background:var(--signal);color:var(--signal-ink);border-radius:24px;padding:20px 18px 22px}
-.now h2{margin:0 0 16px;font-size:22px;font-weight:800;letter-spacing:-.02em}
-.now-list{display:grid;grid-template-columns:1fr;gap:16px}
-.now-item{width:100%;display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit}
-.now-item .cover{width:64px;font-size:8px}
-.now-item strong{display:block;font-size:17px;line-height:1.15}
-.now-item span{display:block;font-size:14px;opacity:.72;margin-top:3px}
-.now-item em{display:block;font-style:normal;font-size:13px;margin-top:8px;opacity:.72}
-@media (min-width:600px){.now-list{grid-template-columns:repeat(3,1fr)}.now-item{grid-template-columns:78px 1fr}.now-item .cover{width:78px;font-size:10px}}
-
-/* Controles */
-.controls{position:sticky;top:0;z-index:5;background:var(--bg);margin:28px -16px 0;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--line)}
-.search{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.first{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.hello{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 0 24px}
+h1{margin:0;font-size:clamp(64px,15vw,150px);font-weight:500;letter-spacing:-.05em;line-height:.82;font-variation-settings:"opsz" 96}
+.lede{margin:16px auto 0;color:var(--muted);max-width:46ch;font-size:15px;line-height:1.55}
+.lede b{color:var(--ink);font-weight:500}
+.controls{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:30px;width:100%}
+.search{width:min(440px,100%);font:inherit;font-family:var(--serif);font-style:italic;font-size:19px;padding:8px 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:center;border-radius:0}
 .search::placeholder{color:var(--muted)}
-.chips{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.search:focus{outline:none;border-bottom-color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:100%;padding:2px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer}
+.chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:500;letter-spacing:.02em;cursor:pointer;color:var(--muted)}
+.chip:hover{color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
-/* Años */
-.year{margin-top:36px}
-.year-head{display:flex;align-items:baseline;gap:12px;margin:0 4px 16px}
-.year-head h2{margin:0;font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1}
-.year-head span{color:var(--muted);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 14px;align-items:start}
-@media (min-width:560px){.grid{grid-template-columns:repeat(5,1fr)}}
-.book{background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit;display:block;width:100%}
-.book .title{display:block;margin-top:9px;font-size:14px;font-weight:600;line-height:1.2}
-.book .meta{display:block;font-size:13px;color:var(--muted);margin-top:2px}
-
-/* Portadas */
-.cover{
-  position:relative;aspect-ratio:2/3;border-radius:3px 7px 7px 3px;overflow:hidden;
-  background:var(--c);color:#F6F1E9;box-shadow:0 1px 0 var(--line),0 8px 18px -10px var(--shadow);
-  display:flex;flex-direction:column;justify-content:space-between;padding:10% 10% 10% 16%;
-  font-size:12px;
+/* Estantes */
+.shelf-block{position:relative}
+.shelf-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:8px}
+.shelf-head h2{margin:0;font-size:13px;font-weight:400;color:var(--muted)}
+.shelf-head h2 b{color:var(--ink);font-weight:500}
+.shelf-head span{font-size:12px;color:var(--muted)}
+.scroller{
+  display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;
+  padding:52px 0 0;cursor:grab;perspective:1700px;perspective-origin:50% 40%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);
 }
-.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:7%;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,0));}
-.cover b{font-weight:800;font-size:1.08em;line-height:1.08;letter-spacing:-.01em;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
-.cover i{font-style:normal;font-size:.82em;opacity:.8;line-height:1.15}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
-.cover img.ok{opacity:1}
-.stars{letter-spacing:1px;color:var(--ink)}
-.stars .off{opacity:.22}
+.scroller::-webkit-scrollbar{display:none}
+.scroller.drag{cursor:grabbing}
+.scroller.drag .bk{pointer-events:none}
+.row{position:relative;display:flex;align-items:flex-end;gap:0;width:max-content;padding:0 48px;margin:0 auto;transform-style:preserve-3d}
+.ledge{height:14px;border-radius:2px;background:linear-gradient(var(--ledge),var(--ledge-edge));box-shadow:0 12px 22px -12px var(--book-shadow)}
+.hint{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--muted)}
+.first .shelf-block{padding-bottom:28px}
+.go-wrap{display:flex;justify-content:center;margin-top:14px}
+.go-down{font-size:12px;font-weight:500;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.go-down span{font-weight:400;color:var(--muted)}
+.go-down:hover{background:var(--surface)}
+.second{margin-top:72px;scroll-margin-top:24px}
+.empty{margin:24px 0 0;color:var(--muted);text-align:center}
 
-/* Pendientes */
-.pending{margin-top:40px}
-.pending details{background:var(--surface);border-radius:18px;margin-top:10px}
-.pending summary{cursor:pointer;list-style:none;padding:16px 18px;display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
-.pending summary::-webkit-details-marker{display:none}
-.pending summary span{color:var(--muted);font-weight:400;font-size:15px}
-.pending ul{list-style:none;margin:0;padding:0 18px 10px}
-.pending li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
-.pending li small{display:block;color:var(--muted);font-size:13px}
-.pending li a{flex:none;font-size:13px;font-weight:600;align-self:center}
-.empty{margin:40px 4px;color:var(--muted)}
+.sep{
+  flex:none;position:relative;display:flex;align-items:flex-start;justify-content:center;
+  background:var(--surface);border-radius:4px 4px 0 0;margin:0 8px;
+  box-shadow:0 2px 6px -2px var(--book-shadow);padding-top:10px;
+}
+.sep span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:clamp(12px,1.1vh,16px);color:var(--ink);white-space:nowrap}
+.sep small{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted)}
 
-/* Detalle */
-dialog{border:0;padding:0;background:var(--surface);color:var(--ink);border-radius:22px;width:min(92vw,420px);max-height:88vh;overflow:auto}
-dialog::backdrop{background:rgba(20,17,15,.55)}
-.sheet{padding:22px;display:grid;grid-template-columns:110px 1fr;gap:18px}
-.sheet .cover{width:110px;font-size:12px}
-.sheet h3{margin:0;font-size:22px;line-height:1.1;letter-spacing:-.02em}
-.sheet p{margin:4px 0 0;color:var(--muted);font-size:15px}
-.sheet .stars{font-size:18px;margin-top:10px}
-.sheet dl{grid-column:1/-1;margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:15px}
-.sheet dt{color:var(--muted)}
-.sheet dd{margin:0}
-.sheet .actions{grid-column:1/-1;display:flex;gap:8px}
-.btn{flex:1;text-align:center;text-decoration:none;font-weight:600;font-size:15px;padding:12px 14px;border-radius:12px;border:0;cursor:pointer}
+/* Caja en el estante */
+.bk{
+  position:relative;flex:none;padding:0;border:0;background:none;cursor:pointer;margin-left:-1px;
+  width:var(--w);transform-style:preserve-3d;transform-origin:50% 100%;
+  transform:var(--rest);
+  transition:transform .45s cubic-bezier(.22,.8,.24,1);
+}
+.sep{transition:transform .45s cubic-bezier(.22,.8,.24,1)}
+.row.hay-activa .izq{transform:translateX(calc(var(--d) * -1)) var(--rest,)}
+.row.hay-activa .der{transform:translateX(var(--d)) var(--rest,)}
+.bk.activa{transform:translateZ(40px);z-index:2}
+.obj{position:absolute;left:0;bottom:0;width:var(--w);height:100%;transform-style:preserve-3d;
+  transform-origin:var(--w) 50%;transition:transform .45s cubic-bezier(.22,.8,.24,1)}
+/* Caja activa: gira hasta mostrar el póster de frente, centrada sobre su lugar en el estante */
+.bk.activa .obj{transform:translateX(calc((var(--w) + var(--cw)) / -2)) rotateY(-90deg)}
+.bk.out{visibility:hidden}
+.bk:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+
+/* Lomo de la caja: plástico azul, banda superior con el año y la tira del póster */
+.lomo{
+  position:relative;display:block;width:var(--w);height:var(--h);overflow:hidden;
+  border-radius:calc(var(--w) * .2);background:linear-gradient(90deg,var(--plastic),var(--plastic-2) 45%,var(--plastic));
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(0,0,0,.25),0 2px 6px -2px var(--book-shadow);
+}
+.lomo .band{position:absolute;left:0;right:0;top:0;height:11%;background:linear-gradient(90deg,#4f8fe8,#7db1f4 45%,#4f8fe8);display:flex;align-items:center;justify-content:center;color:#fff;font-size:calc(var(--w)*.3);font-weight:800;letter-spacing:.02em}
+.lomo .ins{
+  position:absolute;left:12%;right:12%;top:12%;bottom:2.5%;overflow:hidden;border-radius:1px;
+  background:#15171c;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8% 0;color:#F6F1E9;
+}
+.lomo .img{position:absolute;inset:-4px;background:center/cover no-repeat;filter:blur(1.6px) saturate(.85);opacity:0;transition:opacity .4s;transform:scale(1.05)}
+.lomo .img.ok{opacity:.6}
+.lomo .img::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.32)}
+.lomo .t,.lomo .d{
+  position:relative;z-index:1;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1;
+  text-shadow:0 1px 2px rgba(0,0,0,.4);
+}
+.lomo .t{font-size:var(--fs);font-weight:800;max-height:70%}
+.lomo .d{font-size:calc(var(--fs)*.62);font-weight:600;opacity:.8;max-height:24%}
+.lomo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,0) 35%,rgba(0,0,0,.15));pointer-events:none}
+
+/* El costado derecho de la caja es la portada (póster) */
+.cv{
+  position:absolute;left:100%;top:0;height:100%;transform-origin:0 50%;transform:rotateY(90deg);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:calc(var(--cw) * .045);overflow:hidden;
+  background:linear-gradient(135deg,#6aa6f2,#3a7fdc);
+  box-shadow:inset 0 0 0 1px rgba(190,220,255,.75),inset 0 0 12px rgba(20,70,170,.35);
+}
+/* La portada de la caja en el estante: igual que en la vista grande */
+.cv .band{position:absolute;left:0;right:0;top:0;height:12.5%;background:linear-gradient(180deg,rgba(170,210,255,.95),rgba(120,175,245,.9));box-shadow:inset 0 -1px 0 rgba(30,90,200,.35)}
+.cv i{position:absolute;left:3.2%;right:2.2%;top:13.4%;bottom:1.8%;background:#15171c center/cover no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.cv .gl{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.32),rgba(255,255,255,.05) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.12) 80%,rgba(255,255,255,0))}
+
+/* Etiqueta */
+.tag{position:fixed;z-index:20;pointer-events:none;max-width:260px;background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;box-shadow:0 12px 30px -12px rgba(0,0,0,.4);opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s}
+.tag.show{opacity:1;transform:none}
+.tag b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.15}
+.tag i{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:3px}
+.tag small{display:block;font-size:12px;color:var(--muted);margin-top:6px}
+
+/* Película abierta */
+.overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:var(--overlay);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;overflow-y:auto}
+.overlay.open{opacity:1;visibility:visible;transition:opacity .3s}
+.view{display:grid;grid-template-columns:auto minmax(0,460px);gap:72px;align-items:center;padding:48px 32px;max-width:1160px;width:100%;justify-content:center}
+.stage{perspective:1800px;display:grid;place-items:center}
+.close{position:fixed;top:16px;right:16px;z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:20px;line-height:1}
+
+.b3{position:relative;transform-style:preserve-3d;will-change:transform;transition:translate .9s cubic-bezier(.3,.7,.2,1),scale .9s cubic-bezier(.3,.7,.2,1)}
+.b3 .f{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.b3 .solid{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* Plástico translúcido */
+.pl{background:rgba(52,128,232,.34);box-shadow:inset 0 0 0 1px rgba(170,210,255,.55);border-radius:2px}
+.pl-back{background:linear-gradient(135deg,rgba(60,135,235,.55),rgba(30,95,200,.62));border-radius:var(--r);box-shadow:inset 0 0 0 1px rgba(170,210,255,.5)}
+.tray{background:linear-gradient(135deg,rgba(55,128,228,.72),rgba(28,88,190,.78));border-radius:var(--r);box-shadow:inset 0 0 0 2px rgba(190,220,255,.35)}
+.tray .hub{position:absolute;left:52%;top:50%;width:86%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35) 0 8%,rgba(0,0,0,.18) 9% 12%,transparent 13%),rgba(0,0,0,.10);box-shadow:inset 0 0 0 2px rgba(190,220,255,.25)}
+.disc{
+  position:absolute;left:52%;top:50%;width:82%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;
+  background:conic-gradient(from 20deg,#dfe7ef,#f7f2e8,#d7e9f6,#efe0f2,#e6f1df,#dfe7ef);
+  box-shadow:0 2px 8px rgba(0,0,0,.35);
+  -webkit-mask:radial-gradient(circle,transparent 0 7.5%,#000 8%);mask:radial-gradient(circle,transparent 0 7.5%,#000 8%);
+}
+.disc i{position:absolute;inset:2.5%;border-radius:50%;background:#2a2d33 center/cover no-repeat;
+  -webkit-mask:radial-gradient(circle,transparent 0 19.5%,#000 20%);mask:radial-gradient(circle,transparent 0 19.5%,#000 20%)}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,transparent 0 17%,rgba(255,255,255,.55) 17.5% 18%,transparent 18.5%),conic-gradient(from 210deg,transparent,rgba(255,255,255,.28),transparent 25%,transparent 55%,rgba(255,255,255,.18),transparent 75%)}
+/* Tapa: plástico con la portada de papel adentro */
+.lid{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:0 50%;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.lid .face{position:absolute;inset:0;border-radius:var(--r)}
+.lid .front{backface-visibility:hidden;-webkit-backface-visibility:hidden;background:rgba(52,128,232,.42);box-shadow:inset 0 0 0 1px rgba(190,220,255,.7),inset 0 0 14px rgba(20,70,170,.35)}
+.lid .band{position:absolute;left:0;right:0;top:0;height:12.5%;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(180deg,rgba(150,198,255,.85),rgba(105,165,245,.75));box-shadow:inset 0 -1px 0 rgba(30,90,200,.35)}
+.lid .insert{position:absolute;left:3.2%;right:2.2%;top:13.4%;bottom:1.8%;background:#15171c center/cover no-repeat;border-radius:1px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.lid .gloss{position:absolute;inset:0;border-radius:var(--r);pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.14) 80%,rgba(255,255,255,0))}
+.lid .inside{transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:rgba(52,128,232,.5);box-shadow:inset 0 0 0 1px rgba(170,210,255,.5)}
+.b3.entreabierta .lid{transform:rotateY(-28deg)}
+.b3.abierta .lid{transform:rotateY(-176deg)}
+.b3.abierta{translate:22% 0;scale:.72}
+.shadow3{position:absolute;left:8%;right:8%;bottom:-24px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);filter:blur(4px)}
+
+.info{display:flex;flex-direction:column}
+.info .txt{flex:1;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+.info .nav{flex:none}
+.info .state{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.02em}
+.info h3{margin:8px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(32px,4vw,52px);line-height:1.02;letter-spacing:-.01em}
+.info .author{margin:10px 0 0;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--muted)}
+.info .stars{margin-top:14px;font-size:20px;letter-spacing:2px}
+.info .stars .off{opacity:.22}
+.info .sin{margin:16px 0 0;font-size:15px;line-height:1.55;max-width:52ch;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.info dl{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:15px}
+.info dt{color:var(--muted)}
+.info dd{margin:0}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.btn{text-decoration:none;font-weight:500;font-size:14px;padding:10px 15px;border-radius:999px;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .btn-main{background:var(--ink);color:var(--bg)}
 .btn-sec{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn:focus-visible,.close:focus-visible,.chip:focus-visible,.theme:focus-visible,.go-down:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
 
-.foot{margin:48px 4px 0;color:var(--muted);font-size:13px}
-a:focus-visible,button:focus-visible,.search:focus-visible,summary:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
-.now :focus-visible{outline-color:var(--signal-ink)}
-@media (prefers-reduced-motion: reduce){.cover img{transition:none}}
-.cover.poster{justify-content:space-between;padding:10%}
-.cover.poster::before{display:none}
-.cover.poster::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.35));}
-.cover.poster b{position:relative;z-index:1;order:2;font-size:1.25em;letter-spacing:-.02em}
-.cover.poster i{position:relative;z-index:1;order:1}
-.cover.poster img{z-index:2}
-.tmdb{margin-top:8px}
+@media (max-width:760px){
+  .view{grid-template-columns:1fr;gap:28px;padding:72px 20px 40px;justify-items:center}
+  .info{width:100%;max-width:460px;height:auto!important}
+  .info .nav{order:-1;margin:0 0 18px}
+  .info .txt{-webkit-mask-image:none;mask-image:none}
+  .row{padding:0 24px}
+  .scroller{padding-top:44px}
+}
+@media (prefers-reduced-motion: reduce){.bk,.overlay,.lid{transition:none}}
 
-/* Botón para volver arriba */
-.to-top{position:fixed;right:max(16px,calc(50vw - 380px + 16px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:20;
-  width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--ink);color:var(--bg);
-  display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);
-  opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
-.to-top.show{opacity:1;transform:none;pointer-events:auto}
-.to-top svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (prefers-reduced-motion: reduce){.to-top{transition:none}}
+/* Botón para cambiar de vista */
+.vista{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;
+  display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;text-decoration:none;
+  font-size:13px;font-weight:500;color:var(--ink);background:color-mix(in srgb,var(--surface) 88%,transparent);
+  border:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.vista:hover{background:var(--surface)}
+.vista:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+.vista svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
 <main class="page">
-  <div class="top"><a href="/">← xam</a><span id="updated"></span></div>
-
-  <h1>Películas</h1>
-  <p class="lede" id="lede"></p>
-
-  <section class="now" aria-labelledby="now-title">
-    <h2 id="now-title">Lo último que vi</h2>
-    <div class="now-list" id="now"></div>
-  </section>
-
-  <div class="controls">
-    <input class="search" id="q" type="search" placeholder="Buscar película o director" aria-label="Buscar película o director" autocomplete="off">
-    <div class="chips" role="group" aria-label="Filtros">
-      <button class="chip" data-f="all" aria-pressed="true">Todas</button>
-      <button class="chip" data-f="five" aria-pressed="false">5 estrellas</button>
-      <button class="chip" data-f="again" aria-pressed="false">Las volvería a ver</button>
+  <section class="first">
+    <div class="wrap"><div class="top"><a href="/">← xam</a></div></div>
+    <div class="wrap hello">
+      <h1>Videoteca</h1>
+      <p class="lede" id="lede">Cargando la videoteca…</p>
+      <div class="controls">
+        <input class="search" id="q" type="search" placeholder="Buscar película o director" aria-label="Buscar película o director" autocomplete="off">
+        <div class="chips" role="group" aria-label="Filtros">
+          <button class="chip" data-f="todas" aria-pressed="true">Todas</button>
+          <button class="chip" data-f="five" aria-pressed="false">5 estrellas</button>
+          <button class="chip" data-f="again" aria-pressed="false">Las volvería a ver</button>
+        </div>
+      </div>
     </div>
-  </div>
-
-  <div id="years"></div>
-  <p class="empty" id="empty" hidden>Ninguna película coincide con la búsqueda.</p>
-
-  <section class="pending" aria-labelledby="pend-title">
-    <div class="year-head"><h2 id="pend-title" style="font-size:32px">Pendientes</h2></div>
-    <details id="d-porver"><summary>Por ver <span></span></summary><ul></ul></details>
+    <div class="shelf-block">
+      <div class="wrap shelf-head"><h2><b>Vistas</b></h2><span id="n-vistas"></span></div>
+      <div class="scroller" data-shelf="vistas"><div class="row"></div></div>
+      <div class="ledge"></div>
+      <div class="wrap hint"><span>← Desliza para ir al pasado</span><span>Hoy</span></div>
+      <div class="wrap go-wrap"><a class="go-down" href="#porver" id="go-porver">Por ver <span id="n-porver-btn"></span> ↓</a></div>
+      <p class="wrap empty" id="empty-vistas" hidden>Ninguna película vista coincide con la búsqueda.</p>
+    </div>
   </section>
 
-  <p class="foot">Registro personal de xam. Las calificaciones son a gusto propio.<br>Pósters y sinopsis de TMDB. Este sitio usa la API de TMDB, pero no está respaldado ni certificado por TMDB.</p>
+  <section class="shelf-block second" id="porver">
+    <div class="wrap shelf-head"><h2><b>Por ver</b> · las que tengo pendientes</h2><span id="n-porver"></span></div>
+    <div class="scroller" data-shelf="porver"><div class="row"></div></div>
+    <div class="ledge"></div>
+    <div class="wrap hint"><span>← Más antiguas</span><span>Recién agregadas</span></div>
+    <p class="wrap empty" id="empty-porver" hidden>Ninguna película pendiente coincide con la búsqueda.</p>
+  </section>
 </main>
 
-<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<a class="vista" href="/peliculas/lista/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg>Ver en lista</a>
+
+<div class="tag" id="tag" aria-hidden="true"></div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="b-title">
+  <button class="close" id="close" type="button" aria-label="Cerrar">×</button>
+  <div class="view">
+    <div class="stage" id="stage"></div>
+    <div class="info" id="info"></div>
+  </div>
+</div>
 
 <script type="module">
-/* Los datos se generan desde Notion con scripts/sync.mjs (GitHub Actions). */
-let PELIS = [], ACTUALIZADO = "";
-try {
-  const datos = await (await fetch("/peliculas/peliculas.json", { cache: "no-cache" })).json();
-  PELIS = datos.items; ACTUALIZADO = datos.actualizado;
-} catch (e) {
-  document.getElementById("lede").textContent = "No se pudo cargar la lista de películas. Intenta recargar la página.";
-  throw e;
-}
+/* ---------- Datos ---------- */
+const datos = await fetch("/peliculas/peliculas.json", { cache: "no-cache" }).then(r => r.json());
+const PELIS = datos.items.filter(p => p.e === "vista" || p.e === "por_ver");
+PELIS.forEach((p, i) => { p.id = i; p.orig = i; });
 
-const PALETA = ["#6E7B5A","#A3563A","#4E6178","#A9803A","#6B4A5E","#3F5E55","#857868","#7A4B3A"];
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const hash = s => [...s].reduce((h,c) => (h*31 + c.charCodeAt(0)) >>> 0, 7);
-const fecha = (d, año=true) => { if(!d) return ""; const [y,m,dd] = d.split("-").map(Number); return `${dd} de ${MESES[m-1]}${año ? " de "+y : ""}`; };
-PELIS.forEach((b,i) => b.id = i);
+const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const fecha = (d, año = true) => { if (!d) return ""; const [y, m, dd] = d.split("-").map(Number); return `${dd} de ${MESES[m-1]}${año ? " de " + y : ""}`; };
+const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const poster = (p, w = "w342") => p.p ? `https://image.tmdb.org/t/p/${w}${p.p}` : "";
+const director = p => (p.a || "").split(/,| y /)[0].trim();
 
-function cover(b){
-  const img = b.p ? `<img src="https://image.tmdb.org/t/p/w342${b.p}" alt="" loading="lazy" onload="this.classList.add('ok')" onerror="this.remove()">` : "";
-  return `<div class="cover poster" style="--c:${PALETA[hash(b.t)%PALETA.length]}" aria-hidden="true"><b>${esc(b.t)}</b><i>${esc(b.a)}</i>${img}</div>`;
-}
-function stars(n){
-  if(!n) return "";
-  return `<span class="stars" aria-label="${n} de 5 estrellas">${"★".repeat(n)}<span class="off">${"★".repeat(5-n)}</span></span>`;
+/* Proporciones de una caja de Blu-ray: 135 × 171.5 × 13 mm */
+const ANCHO = 135 / 171.5, GROSOR = 13 / 171.5;
+
+function lomo(p, w, h){
+  const fs = Math.max(9, Math.min(w * .32, h * .06, 15));
+  const img = p.p ? `<span class="img" data-src="${esc(poster(p, "w185"))}"></span>` : "";
+  return `<span class="lomo" style="--w:${w}px;--h:${h}px;--fs:${fs}px">
+    <span class="band">${esc(p.y || "")}</span>
+    <span class="ins">${img}<span class="t">${esc(p.t)}</span>${director(p) && w >= 22 ? `<span class="d">${esc(director(p))}</span>` : ""}</span></span>`;
 }
 
-const vistas = PELIS.filter(b => b.e === "vista");
+/* ---------- Encabezado ---------- */
+const vistas = PELIS.filter(p => p.e === "vista");
 const esteAño = String(new Date().getFullYear());
-const delAño = vistas.filter(b => (b.d1||"").startsWith(esteAño)).length;
 document.getElementById("lede").innerHTML =
-  `<b>${vistas.length} películas vistas</b>, ${delAño} de ellas registradas en ${esteAño}. Aquí anoto lo que veo y lo que me falta por ver.`;
-document.getElementById("updated").textContent = ACTUALIZADO ? "Al " + fecha(ACTUALIZADO) : "";
+  `<b>${vistas.length} películas vistas</b>, ${vistas.filter(p => (p.d1||"").startsWith(esteAño)).length} en ${esteAño}. Pasa el cursor por las cajas o toca una para sacarla del estante.`;
 
-const ultimas = vistas.filter(b => b.d1).sort((a,b) => b.d1.localeCompare(a.d1)).slice(0,3);
-document.getElementById("now").innerHTML = ultimas.map(b =>
-  `<button class="now-item" data-id="${b.id}">${cover(b)}<div><strong>${esc(b.t)}</strong><span>${esc(b.a)}</span><em>Vista el ${fecha(b.d1,false)}</em></div></button>`).join("");
-
-let filtro = "all", q = "";
+/* ---------- Estantes ---------- */
+let filtro = "todas", q = "";
+const activas = new Map();     // fila -> índice de la caja de frente
 const norm = s => (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const coincide = p => !q || norm(p.t + " " + (p.a||"")).includes(norm(q));
+
+function gruposVistas(){
+  const pasa = p => coincide(p) && (filtro === "todas" || (filtro === "five" && p.s === 5) || (filtro === "again" && p.r));
+  const out = [], grupos = {};
+  vistas.filter(pasa).forEach(p => (grupos[p.d1 ? p.d1.slice(0,4) : "antes"] ||= []).push(p));
+  if (grupos.antes) out.push({ corto: "Antes", items: grupos.antes.sort((a,b) => (a.s||0)-(b.s||0) || b.t.localeCompare(a.t)) });
+  Object.keys(grupos).filter(k => k !== "antes").sort().forEach(k => out.push({ corto: k, items: grupos[k].sort((a,b) => a.d1.localeCompare(b.d1)) }));
+  return out;
+}
+function gruposPorVer(){
+  // El orden de Notion: lo agregado al final va a la derecha
+  const l = PELIS.filter(p => p.e === "por_ver" && coincide(p)).sort((a,b) => b.orig - a.orig);
+  return l.length ? [{ items: l }] : [];
+}
+function medidas(){
+  const ancho = innerWidth, alto = innerHeight;
+  let base = Math.round(Math.max(150, Math.min(alto * .32, 360)));
+  if (ancho < 520) base = Math.min(base, 172);
+  else if (ancho < 900) base = Math.min(base, 220);
+  return { base, sepW: ancho < 520 ? 22 : Math.round(base * .12) };
+}
+function pintarEstante(nombre, grupos){
+  const { base, sepW } = medidas();
+  const sc = document.querySelector(`.scroller[data-shelf="${nombre}"]`);
+  const desdeDerecha = sc.dataset.listo ? sc.scrollWidth - sc.clientWidth - sc.scrollLeft : 0;
+  const w = Math.max(innerWidth < 520 ? 18 : 24, Math.round(base * GROSOR * 1.15)), h = base;
+  sc.firstElementChild.innerHTML = grupos.map(g => g.items.map(p => {
+    const r = hash(p.t), giro = -((r >> 3) % 10), recargada = r % 11 === 0 ? " rotate(-3deg)" : "";
+    return `<button class="bk${p === abierta ? " out" : ""}" data-id="${p.id}" style="--w:${w}px;--cw:${Math.round(h * ANCHO)}px;height:${h}px;--rest:rotateY(${giro}deg)${recargada}" aria-label="${esc(p.t)}${p.a ? ", " + esc(p.a) : ""}">
+      <span class="obj"><span class="cv" style="width:${Math.round(h * ANCHO)}px"><span class="band"></span><i></i><span class="gl"></span></span>${lomo(p, w, h)}</span></button>`;
+  }).join("") + (g.corto ? `<div class="sep" style="width:${sepW}px;height:${Math.round(base * .64)}px"><span>${esc(g.corto)}</span><small>${g.items.length}</small></div>` : "")).join("");
+  sc.scrollLeft = sc.scrollWidth - sc.clientWidth - desdeDerecha;
+  sc.dataset.listo = "1";
+  const n = grupos.reduce((a, g) => a + g.items.length, 0);
+  document.getElementById("empty-" + nombre).hidden = n > 0;
+  return grupos.flatMap(g => g.items).reverse();
+}
+
+/* Pósters de los lomos: se cargan cuando la caja está cerca de verse */
+const io = new IntersectionObserver(ents => ents.forEach(en => {
+  if (!en.isIntersecting) return;
+  const el = en.target; io.unobserve(el);
+  const img = new Image();
+  img.onload = () => {
+    el.style.backgroundImage = `url("${el.dataset.src}")`; el.classList.add("ok");
+    const bk = el.closest(".bk"), cv = bk?.querySelector(".cv i");
+    if (cv) cv.style.backgroundImage = `url("${poster(PELIS[+bk.dataset.id])}")`;
+  };
+  img.src = el.dataset.src;
+}), { rootMargin: "300px 900px" });
 
 function render(){
-  const nq = norm(q);
-  const match = b => !nq || norm(b.t + " " + (b.a||"")).includes(nq);
-  const pasa = b => match(b) && (filtro === "all" || (filtro === "five" && b.s === 5) || (filtro === "again" && b.r));
-  const grupos = {};
-  vistas.filter(pasa).forEach(b => { const k = b.d1 ? b.d1.slice(0,4) : "antes"; (grupos[k] ||= []).push(b); });
-  const orden = Object.keys(grupos).filter(k => k !== "antes").sort().reverse();
-  if (grupos.antes) orden.push("antes");
-  document.getElementById("years").innerHTML = orden.map(k => {
-    const lista = grupos[k].sort((a,b) => k === "antes" ? (b.s||0)-(a.s||0) || a.t.localeCompare(b.t) : b.d1.localeCompare(a.d1));
-    const titulo = k === "antes" ? "Sin fecha" : k;
-    const nota = `${lista.length} ${lista.length === 1 ? "película" : "películas"}`;
-    return `<section class="year"><div class="year-head"><h2 ${k==="antes"?'style="font-size:32px"':""}>${titulo}</h2><span>${nota}</span></div>
-      <div class="grid">${lista.map(b => `<button class="book" data-id="${b.id}">${cover(b)}<span class="title">${esc(b.t)}</span><span class="meta">${stars(b.s)}</span></button>`).join("")}</div></section>`;
-  }).join("");
-  document.getElementById("empty").hidden = orden.length > 0;
-
-  const el = document.getElementById("d-porver");
-  const lista = PELIS.filter(b => b.e === "por_ver" && match(b)).sort((a,b) => a.t.localeCompare(b.t));
-  el.querySelector("summary span").textContent = lista.length;
-  el.querySelector("ul").innerHTML = lista.map(b => `<li><div>${esc(b.t)}${b.a ? `<small>${esc(b.a)}</small>` : ""}</div></li>`).join("");
-  el.hidden = lista.length === 0;
-  if (nq && lista.length) el.open = true;
+  activas.clear();
+  const a = pintarEstante("vistas", gruposVistas());
+  const b = pintarEstante("porver", gruposPorVer());
+  document.getElementById("n-vistas").textContent = `${a.length} películas`;
+  document.getElementById("n-porver").textContent = `${b.length} pendientes`;
+  document.getElementById("n-porver-btn").textContent = b.length;
+  ordenes = { vistas: a, porver: b };
+  document.querySelectorAll(".lomo .img:not(.ok)").forEach(el => io.observe(el));
 }
+let ordenes = {}, orden = [], abierta = null;
 render();
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(render, 120); });
+document.fonts?.ready.then(() => document.querySelectorAll(".scroller").forEach(sc => sc.scrollLeft = sc.scrollWidth));
 
 document.getElementById("q").addEventListener("input", e => { q = e.target.value; render(); });
 document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
@@ -251,31 +385,222 @@ document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () =
   document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
   render();
 }));
-
-const sheet = document.getElementById("sheet");
-document.addEventListener("click", e => {
-  const t = e.target.closest("[data-id]"); if(!t) return;
-  const b = PELIS[+t.dataset.id];
-  const filas = (b.d1 ? `<dt>Vista</dt><dd>${fecha(b.d1)}</dd>` : "") +
-    (b.r === undefined ? "" : `<dt>¿La volvería a ver?</dt><dd>${b.r ? "Sí" : "No"}</dd>`);
-  sheet.innerHTML = `<div class="sheet">${cover(b)}<div><h3 id="sheet-title">${esc(b.t)}</h3><p>${esc(b.a || "")}</p>${b.s ? `<div>${stars(b.s)}</div>` : ""}</div>
-    ${b.sin ? `<p style="grid-column:1/-1;margin:0;color:var(--ink)">${esc(b.sin)}</p>` : ""}
-    ${filas ? `<dl>${filas}</dl>` : ""}
-    <div class="actions"><button class="btn btn-sec" id="close">Cerrar</button></div></div>`;
-  sheet.showModal();
-  sheet.querySelector("#close").onclick = () => sheet.close();
+if (location.hash === "#porver") document.getElementById("porver").scrollIntoView();
+document.getElementById("go-porver").addEventListener("click", e => {
+  e.preventDefault();
+  document.getElementById("porver").scrollIntoView({ behavior: reducido ? "auto" : "smooth" });
 });
-sheet.addEventListener("click", e => { if (e.target === sheet) sheet.close(); });
-</script>
-<button class="to-top" id="to-top" type="button" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<script>
-(() => {
-  const b = document.getElementById("to-top");
-  const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const revisar = () => b.classList.toggle("show", scrollY > innerHeight * 1.2);
-  addEventListener("scroll", revisar, { passive: true }); revisar();
-  b.addEventListener("click", () => scrollTo({ top: 0, behavior: reducido ? "auto" : "smooth" }));
-})();
+
+/* Rueda sobre el estante: solo mueve el estante. Fuera de él, baja la página. */
+const tag = document.getElementById("tag");
+document.querySelectorAll(".scroller").forEach(sc => {
+  sc.addEventListener("wheel", e => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const max = sc.scrollWidth - sc.clientWidth;
+    if (max <= 0) return;
+    e.preventDefault();
+    sc.scrollLeft = Math.max(0, Math.min(max, sc.scrollLeft - e.deltaY));
+  }, { passive: false });
+  let x0 = 0, s0 = 0, arrastrando = false, movido = false;
+  sc.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" || e.button !== 0) return; arrastrando = true; movido = false; x0 = e.clientX; s0 = sc.scrollLeft; });
+  addEventListener("pointermove", e => {
+    if (!arrastrando) return;
+    const dx = e.clientX - x0;
+    if (!movido && Math.abs(dx) > 6) { movido = true; sc.classList.add("drag"); tag.classList.remove("show"); }
+    if (movido) sc.scrollLeft = s0 - dx;
+  });
+  addEventListener("pointerup", () => { if (!arrastrando) return; arrastrando = false; setTimeout(() => sc.classList.remove("drag"), 0); });
+  sc.addEventListener("click", e => { if (movido) { e.stopPropagation(); e.preventDefault(); movido = false; } }, true);
+});
+
+/* ---------- Etiqueta ---------- */
+const puedeHover = matchMedia("(hover:hover)").matches;
+
+/* ---------- Pasar el cursor por las cajas ----------
+   La caja bajo el cursor gira de frente desde su centro y las vecinas se apartan la mitad a cada lado.
+   Calculamos nosotros cuál está bajo el cursor (con las posiciones sin mover), así nada brinca. */
+function activar(row, idx){
+  const piezas = [...row.children];
+  if (activas.get(row) === idx) return;
+  activas.set(row, idx);
+  if (idx == null) { row.classList.remove("hay-activa"); piezas.forEach(el => el.classList.remove("activa", "izq", "der")); tag.classList.remove("show"); return; }
+  const act = piezas[idx];
+  const d = (parseFloat(act.style.getPropertyValue("--cw")) - act.offsetWidth) / 2 + 8;
+  row.style.setProperty("--d", d + "px");
+  row.classList.add("hay-activa");
+  piezas.forEach((el, i) => { el.classList.toggle("activa", i === idx); el.classList.toggle("izq", i < idx); el.classList.toggle("der", i > idx); });
+  mostrarEtiqueta(act);
+}
+function piezaBajo(row, clientX){
+  const x = clientX - row.getBoundingClientRect().left;
+  const piezas = [...row.children], actual = activas.get(row);
+  if (actual != null) {
+    const a = piezas[actual], c = a.offsetLeft + a.offsetWidth / 2, mitad = parseFloat(a.style.getPropertyValue("--cw")) / 2;
+    if (Math.abs(x - c) <= mitad) return actual;                     // sigue sobre el póster de frente
+    const d = parseFloat(row.style.getPropertyValue("--d")) || 0;
+    for (let i = 0; i < piezas.length; i++) {                          // posición visual de las vecinas
+      const el = piezas[i]; if (i === actual) continue;
+      const izq = el.offsetLeft + (i < actual ? -d : d);
+      if (x >= izq && x < izq + el.offsetWidth) return el.classList.contains("bk") ? i : actual;
+    }
+    return actual;                                                      // en un hueco: se queda la actual
+  }
+  for (let i = 0; i < piezas.length; i++) {
+    const el = piezas[i];
+    if (x >= el.offsetLeft && x < el.offsetLeft + el.offsetWidth) return el.classList.contains("bk") ? i : null;
+  }
+  return null;
+}
+if (puedeHover) document.querySelectorAll(".scroller").forEach(sc => {
+  const row = sc.firstElementChild;
+  sc.addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || abierta || sc.classList.contains("drag")) return; activar(row, piezaBajo(row, e.clientX)); });
+  sc.addEventListener("pointerleave", () => activar(row, null));
+  sc.addEventListener("scroll", () => activar(row, null), { passive: true });
+});
+function textoEtiqueta(p){
+  const est = p.s ? "★".repeat(p.s) + "☆".repeat(5 - p.s) : "";
+  const cuando = p.e === "por_ver" ? "Por ver" : p.d1 ? `Vista en ${p.d1.slice(0,4)}` : "Vista antes del registro";
+  return `<b>${esc(p.t)}</b><i>${esc([p.a, p.y].filter(Boolean).join(" · "))}</i><small>${[est, cuando].filter(Boolean).join(" · ")}</small>`;
+}
+function mostrarEtiqueta(el){
+  tag.innerHTML = textoEtiqueta(PELIS[+el.dataset.id]);
+  const r = el.getBoundingClientRect(), tw = tag.offsetWidth, th = tag.offsetHeight;
+  const cx = r.left + el.offsetWidth / 2;
+  tag.style.left = Math.max(12, Math.min(innerWidth - tw - 12, cx - tw/2)) + "px";
+  tag.style.top = Math.max(12, r.top - th - 24) + "px";
+  tag.classList.add("show");
+}
+
+/* ---------- Sacar una película del estante ---------- */
+const overlay = document.getElementById("overlay"), stage = document.getElementById("stage"), info = document.getElementById("info");
+const ROT_FINAL = -22;   // vista desde la derecha, para ver la caja entreabierta y el disco
+let caja = null, dims = null, parallax = { x: 0, y: 0 };
+
+function tamaño3D(){
+  const H = Math.round(innerWidth <= 760 ? Math.min(innerHeight * .42, 340) : Math.min(innerHeight * .62, 480));
+  return { W: Math.round(H * ANCHO), H, D: Math.max(18, Math.round(H * GROSOR)) };
+}
+function construir3D(p){
+  const { W, H, D } = dims = tamaño3D();
+  const cara = (cls, w, h, t, extra = "") => `<div class="f ${cls}" style="width:${w}px;height:${h}px;margin:${-h/2}px 0 0 ${-w/2}px;transform:${t}">${extra}</div>`;
+  const img = poster(p, "w500");
+  const fondo = img ? `style="background-image:url('${esc(img)}')"` : "";
+  stage.innerHTML = `<div class="b3" id="b3" style="width:${W}px;height:${H}px;--r:${Math.round(W * .045)}px">
+    ${cara("pl-back", W, H, `rotateY(180deg) translateZ(${D/2}px)`)}
+    ${cara("tray", W - 4, H - 4, `translateZ(${-D/2 + 1.5}px)`, `<span class="hub"></span>`)}
+    ${cara("", W - 4, H - 4, `translateZ(${-D/2 + 4}px)`, `<span class="disc"><i ${fondo}></i></span>`)}
+    ${cara("solid", D, H, `rotateY(-90deg) translateZ(${W/2}px)`, lomo(p, D, H))}
+    ${cara("pl", D, H, `rotateY(90deg) translateZ(${W/2}px)`)}
+    ${cara("pl", W, D, `rotateX(90deg) translateZ(${H/2}px)`)}
+    ${cara("pl", W, D, `rotateX(-90deg) translateZ(${H/2}px)`)}
+    ${cara("", W, H, `translateZ(${D/2}px)`, `<div class="lid"><div class="face front"><span class="band"></span><span class="insert" ${fondo}></span><span class="gloss"></span></div><div class="face inside"></div></div>`)}
+    <div class="shadow3"></div></div>`;
+  caja = document.getElementById("b3");
+  const li = stage.querySelector(".lomo .img"); if (li) { li.style.backgroundImage = `url("${li.dataset.src}")`; li.classList.add("ok"); }
+}
+/* Al aterrizar, la caja se entreabre sola y deja ver el disco */
+function entreabrir(retraso){ clearTimeout(entreabrir.t); entreabrir.t = setTimeout(() => caja?.classList.add("entreabierta"), retraso); }
+function fichaHTML(p){
+  const est = p.s ? `<div class="stars" aria-label="${p.s} de 5 estrellas">${"★".repeat(p.s)}<span class="off">${"★".repeat(5-p.s)}</span></div>` : "";
+  let filas = "";
+  if (p.d1) filas += `<dt>La vi</dt><dd>${fecha(p.d1)}</dd>`;
+  if (p.r !== undefined) filas += `<dt>¿La volvería a ver?</dt><dd>${p.r ? "Sí" : "No"}</dd>`;
+  const estado = p.e === "por_ver" ? "Por ver" : "Vista";
+  return `<div class="txt"><div class="state">${estado}</div><h3 id="b-title">${esc(p.t)}</h3>
+    <p class="author">${esc([p.a, p.y].filter(Boolean).join(" · "))}</p>${est}
+    ${p.sin ? `<p class="sin">${esc(p.sin)}</p>` : ""}
+    ${filas ? `<dl>${filas}</dl>` : ""}
+    </div><div class="nav">
+      <button class="btn btn-sec" id="prev" type="button">← Anterior</button>
+      <button class="btn btn-sec" id="next" type="button">Siguiente →</button>
+      <button class="btn btn-main" id="abrir" type="button">Abrir la caja</button>
+    </div>`;
+}
+const pose = rot => `rotateY(${rot + parallax.x}deg) rotateX(${parallax.y}deg)`;
+function enlazar(){
+  document.getElementById("prev").onclick = () => cambiar(-1);
+  document.getElementById("next").onclick = () => cambiar(1);
+  const ab = document.getElementById("abrir");
+  ab.onclick = () => { const o = caja.classList.toggle("abierta"); ab.textContent = o ? "Cerrar un poco" : "Abrir la caja"; };
+}
+function abrir(p, desde){
+  tag.classList.remove("show");
+  abierta = p;
+  construir3D(p); info.style.height = dims.H + "px"; info.innerHTML = fichaHTML(p); enlazar();
+  overlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+  const spine = desde || document.querySelector(`.bk[data-id="${p.id}"]`);
+  if (spine && !reducido) {
+    const s = spine.getBoundingClientRect(), f = caja.getBoundingClientRect();
+    const k = s.height / dims.H;
+    const deFrente = spine.classList.contains("activa");
+    const dx = (s.left + s.width/2) - (f.left + f.width/2), dy = (s.top + s.height/2) - (f.top + f.height/2);
+    caja.animate([
+      { transform: `translate(${dx}px,${dy}px) scale(${k}) rotateY(${deFrente ? 0 : 90}deg)` },
+      { transform: `translate(${dx*.35}px,${dy*.35 - 40}px) scale(${(k+1)/2}) rotateY(60deg)`, offset: .45 },
+      { transform: pose(ROT_FINAL) },
+    ], { duration: 820, easing: "cubic-bezier(.2,.75,.15,1)" });
+    info.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: 380, fill: "backwards", easing: "ease-out" });
+  }
+  spine?.classList.add("out");
+  document.querySelectorAll(".row").forEach(r => activar(r, null));
+  caja.style.transform = pose(ROT_FINAL);
+  entreabrir(reducido ? 0 : 760);
+  document.getElementById("close").focus({ preventScroll: true });
+}
+function cerrar(){
+  if (!abierta) return;
+  const p = abierta, spine = document.querySelector(`.bk[data-id="${p.id}"]`);
+  if (spine) { const sc = spine.closest(".scroller"), r = spine.getBoundingClientRect(), rs = sc.getBoundingClientRect();
+    if (r.left < rs.left + 40 || r.right > rs.right - 40) sc.scrollLeft += (r.left + r.width/2) - (rs.left + rs.width/2); }
+  const fin = () => {
+    // Quitar la capa sin transición para que no aparezca un destello del fondo difuminado
+    overlay.style.transition = "none"; overlay.classList.remove("open"); void overlay.offsetWidth;
+    overlay.style.background = overlay.style.backdropFilter = overlay.style.webkitBackdropFilter = ""; info.style.opacity = "";
+    requestAnimationFrame(() => overlay.style.transition = "");
+    document.body.style.overflow = ""; spine?.classList.remove("out"); abierta = null; stage.innerHTML = ""; spine?.focus({ preventScroll: true });
+  };
+  const s = spine?.getBoundingClientRect();
+  clearTimeout(entreabrir.t);
+  caja.classList.remove("abierta", "entreabierta");
+  if (!reducido && s && s.bottom > 0 && s.top < innerHeight) {
+    const f = caja.getBoundingClientRect(), k = s.height / dims.H;
+    const dx = (s.left + s.width/2) - (f.left + f.width/2), dy = (s.top + s.height/2) - (f.top + f.height/2);
+    overlay.style.background = "transparent"; overlay.style.backdropFilter = overlay.style.webkitBackdropFilter = "none";
+    info.style.opacity = 0;
+    caja.animate([{ transform: caja.style.transform }, { transform: `translate(${dx}px,${dy}px) scale(${k}) rotateY(90deg)` }],
+      { duration: 560, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" })
+      .onfinish = fin;
+  } else fin();
+}
+function cambiar(paso){
+  const i = orden.indexOf(abierta); if (i < 0) return;
+  const p = orden[(i + paso + orden.length) % orden.length];
+  document.querySelector(`.bk[data-id="${abierta.id}"]`)?.classList.remove("out");
+  document.querySelector(`.bk[data-id="${p.id}"]`)?.classList.add("out");
+  abierta = p; construir3D(p); info.style.height = dims.H + "px"; info.innerHTML = fichaHTML(p); enlazar();
+  caja.style.transform = pose(ROT_FINAL);
+  if (!reducido) caja.animate([{ transform: pose(ROT_FINAL + paso * -70), opacity: 0 }, { transform: pose(ROT_FINAL), opacity: 1 }], { duration: 480, easing: "cubic-bezier(.2,.75,.15,1)" });
+  entreabrir(reducido ? 0 : 420);
+}
+document.querySelectorAll(".scroller").forEach(sc => sc.addEventListener("click", e => {
+  const row = sc.firstElementChild, idx = activas.get(row);
+  const el = idx != null ? row.children[idx] : e.target.closest(".bk"); if (!el?.classList.contains("bk")) return;
+  orden = ordenes[sc.dataset.shelf]; abrir(PELIS[+el.dataset.id], el);
+}));
+document.getElementById("close").addEventListener("click", cerrar);
+overlay.addEventListener("click", e => { if (e.target === overlay || e.target.classList.contains("view")) cerrar(); });
+addEventListener("keydown", e => {
+  if (!abierta) return;
+  if (e.key === "Escape") cerrar();
+  if (e.key === "ArrowRight") cambiar(1);
+  if (e.key === "ArrowLeft") cambiar(-1);
+});
+if (puedeHover && !reducido) overlay.addEventListener("pointermove", e => {
+  if (!caja) return;
+  parallax = { x: (e.clientX / innerWidth - .5) * 22, y: -(e.clientY / innerHeight - .5) * 10 };
+  caja.style.transform = pose(ROT_FINAL);
+});
 </script>
 </body>
 </html>
