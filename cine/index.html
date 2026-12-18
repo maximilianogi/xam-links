@@ -99,10 +99,17 @@ h1{margin:0;font-size:clamp(64px,15vw,150px);font-weight:800;letter-spacing:-.06
 /* Caja en el estante */
 .bk{
   position:relative;flex:none;padding:0;border:0;background:none;cursor:pointer;margin-left:-1px;
-  transform-style:preserve-3d;transform-origin:50% 100%;
-  transform:var(--rest);transition:transform .32s cubic-bezier(.2,.7,.2,1);
+  width:var(--w);transform-style:preserve-3d;transform-origin:50% 100%;
+  transform:var(--rest);
+  transition:width .42s cubic-bezier(.25,.8,.25,1),transform .42s cubic-bezier(.25,.8,.25,1),margin .42s;
 }
-.bk:hover,.bk:focus-visible{transform:translate3d(0,-30px,80px) rotateY(-32deg)}
+.obj{position:absolute;left:0;bottom:0;width:var(--w);height:100%;transform-style:preserve-3d;
+  transform-origin:var(--w) 50%;transition:transform .42s cubic-bezier(.25,.8,.25,1)}
+/* Al pasar el cursor: la caja se abre espacio y gira hasta mostrar el póster de frente */
+@media (hover:hover){
+  .bk:hover,.bk:focus-visible{width:var(--cw);margin:0 10px;transform:translateZ(30px)}
+  .bk:hover .obj,.bk:focus-visible .obj{transform:translateX(calc(var(--w) * -1)) rotateY(-90deg)}
+}
 .bk.out{visibility:hidden}
 .bk:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
 
@@ -164,8 +171,10 @@ h1{margin:0;font-size:clamp(64px,15vw,150px);font-weight:800;letter-spacing:-.06
   box-shadow:0 2px 8px rgba(0,0,0,.35);
   -webkit-mask:radial-gradient(circle,transparent 0 7.5%,#000 8%);mask:radial-gradient(circle,transparent 0 7.5%,#000 8%);
 }
-.disc i{position:absolute;inset:15%;border-radius:50%;background:center/cover no-repeat;opacity:.92}
-.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 21%,rgba(255,255,255,.4) 22% 23%,transparent 24%),conic-gradient(from 200deg,transparent,rgba(255,255,255,.4),transparent 30%)}
+.disc i{position:absolute;inset:2.5%;border-radius:50%;background:#2a2d33 center/cover no-repeat;
+  -webkit-mask:radial-gradient(circle,transparent 0 19.5%,#000 20%);mask:radial-gradient(circle,transparent 0 19.5%,#000 20%)}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,transparent 0 17%,rgba(255,255,255,.55) 17.5% 18%,transparent 18.5%),conic-gradient(from 210deg,transparent,rgba(255,255,255,.28),transparent 25%,transparent 55%,rgba(255,255,255,.18),transparent 75%)}
 /* Tapa: plástico con la portada de papel adentro */
 .lid{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:0 50%;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
 .lid .face{position:absolute;inset:0;border-radius:5px}
@@ -311,8 +320,8 @@ function pintarEstante(nombre, grupos){
   const w = Math.max(innerWidth < 520 ? 18 : 24, Math.round(base * GROSOR * 1.15)), h = base;
   sc.firstElementChild.innerHTML = grupos.map(g => g.items.map(p => {
     const r = hash(p.t), giro = -((r >> 3) % 10), recargada = r % 11 === 0 ? " rotate(-3deg)" : "";
-    return `<button class="bk${p === abierta ? " out" : ""}" data-id="${p.id}" style="width:${w}px;height:${h}px;--rest:rotateY(${giro}deg)${recargada}" aria-label="${esc(p.t)}${p.a ? ", " + esc(p.a) : ""}">
-      <span class="cv" style="width:${Math.round(h * ANCHO)}px"><i></i></span>${lomo(p, w, h)}</button>`;
+    return `<button class="bk${p === abierta ? " out" : ""}" data-id="${p.id}" style="--w:${w}px;--cw:${Math.round(h * ANCHO)}px;height:${h}px;--rest:rotateY(${giro}deg)${recargada}" aria-label="${esc(p.t)}${p.a ? ", " + esc(p.a) : ""}">
+      <span class="obj"><span class="cv" style="width:${Math.round(h * ANCHO)}px"><i></i></span>${lomo(p, w, h)}</span></button>`;
   }).join("") + (g.corto ? `<div class="sep" style="width:${sepW}px;height:${Math.round(base * .64)}px"><span>${esc(g.corto)}</span><small>${g.items.length}</small></div>` : "")).join("");
   sc.scrollLeft = sc.scrollWidth - sc.clientWidth - desdeDerecha;
   sc.dataset.listo = "1";
@@ -478,9 +487,10 @@ function abrir(p, desde){
   if (spine && !reducido) {
     const s = spine.getBoundingClientRect(), f = caja.getBoundingClientRect();
     const k = s.height / dims.H;
+    const deFrente = spine.matches(":hover");
     const dx = (s.left + s.width/2) - (f.left + f.width/2), dy = (s.top + s.height/2) - (f.top + f.height/2);
     caja.animate([
-      { transform: `translate(${dx}px,${dy}px) scale(${k}) rotateY(90deg)` },
+      { transform: `translate(${dx}px,${dy}px) scale(${k}) rotateY(${deFrente ? 0 : 90}deg)` },
       { transform: `translate(${dx*.35}px,${dy*.35 - 40}px) scale(${(k+1)/2}) rotateY(60deg)`, offset: .45 },
       { transform: pose(ROT_FINAL) },
     ], { duration: 820, easing: "cubic-bezier(.2,.75,.15,1)" });
