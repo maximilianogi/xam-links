@@ -133,7 +133,74 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--ink);outline-offs
 @media (prefers-reduced-motion: reduce){.toast{transition:none}}
 
 /* Piezas que solo existen en computadora */
-.mini,.solo-pc{display:none}
+.solo-pc{display:none}
+
+/* Estante chico con repisa */
+.mini{display:flex;align-items:flex-end;justify-content:flex-end;height:168px;padding:0 8px;position:relative;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
+.mini::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;border-radius:2px;
+  background:linear-gradient(var(--ledge),var(--ledge-edge))}
+.mini > *{flex:none;margin-bottom:9px;transition:transform .35s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--n) * 16ms)}
+
+/* Libro: el mismo lomo de Mi librero */
+.sp{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  width:var(--w);height:var(--h);background:var(--c);color:var(--k);border-radius:2px 2px 1px 1px;overflow:hidden;
+  box-shadow:inset 2px 0 3px rgba(255,255,255,.12),inset -3px 0 4px rgba(0,0,0,.18),0 2px 6px -2px var(--book-shadow);
+  padding:calc(var(--h)*.06) 0;margin-right:-1px}
+.sp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.14) 24%,rgba(255,255,255,0) 50%,rgba(0,0,0,.2))}
+.sp-img{position:absolute;inset:-4px;background:var(--c) left center/cover no-repeat;filter:blur(1.6px) saturate(.8);transform:scale(1.04);opacity:.58}
+.sp-img::after{content:"";position:absolute;inset:0;background:var(--scrim)}
+.sp.img{text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.sp.img.claro{text-shadow:0 1px 1px rgba(255,255,255,.4)}
+.sp.bands::after{z-index:1;content:"";position:absolute;left:0;right:0;top:9%;bottom:9%;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;opacity:.35}
+.sp-t,.sp-a{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  max-height:calc(var(--h)*.68);line-height:1;position:relative;z-index:2}
+.sp-t{font-size:var(--fs);font-weight:800;letter-spacing:-.01em}
+.sp-a{font-size:calc(var(--fs)*.62);opacity:.75;font-weight:600;max-height:calc(var(--h)*.24)}
+.sp.serif .sp-t{font-family:"Instrument Serif","Iowan Old Style",Georgia,serif;font-weight:400;letter-spacing:0;font-size:calc(var(--fs)*1.15)}
+.sp.caps .sp-t{text-transform:uppercase;font-size:calc(var(--fs)*.82);letter-spacing:.06em}
+.sp.lean{transform:rotate(-7deg);transform-origin:0 100%;margin-left:16px}
+
+/* Película: caja Blu-ray azul, como en Mis películas */
+.lomo{position:relative;display:block;width:var(--w);height:var(--h);overflow:hidden;margin-right:1px;
+  border-radius:calc(var(--w) * .2);background:linear-gradient(90deg,#1d5fbf,#2f78d8 45%,#1d5fbf);
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(0,0,0,.25),0 2px 6px -2px var(--book-shadow)}
+.lomo .band{position:absolute;left:0;right:0;top:0;height:11%;background:linear-gradient(90deg,#4f8fe8,#7db1f4 45%,#4f8fe8)}
+.lomo .ins{position:absolute;left:14%;right:14%;top:12%;bottom:2.5%;overflow:hidden;border-radius:1px;background:#15171c}
+.lomo .ins i{position:absolute;inset:-4px;background:center/cover no-repeat;filter:blur(1.4px) saturate(.85);opacity:.7;transform:scale(1.05)}
+.lomo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,0) 35%,rgba(0,0,0,.15))}
+.cv{position:relative;width:var(--cw);height:var(--h);margin-left:6px;border-radius:calc(var(--cw) * .045);overflow:hidden;
+  background:linear-gradient(135deg,#6aa6f2,#3a7fdc);box-shadow:inset 0 0 0 1px rgba(190,220,255,.75),inset 0 0 12px rgba(20,70,170,.35),0 10px 22px -12px var(--book-shadow)}
+.cv .band{position:absolute;left:0;right:0;top:0;height:12.5%;background:linear-gradient(180deg,rgba(170,210,255,.95),rgba(120,175,245,.9));box-shadow:inset 0 -1px 0 rgba(30,90,200,.35)}
+.cv i{position:absolute;left:3.2%;right:2.2%;top:13.4%;bottom:1.8%;background:#15171c center/cover no-repeat;border-radius:2px}
+.cv .gl{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.32),rgba(255,255,255,.05) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.12) 80%,rgba(255,255,255,0))}
+
+
+/* ================= Celular: la misma familia que la PC ================= */
+@media (max-width:959px){
+  /* Mosaicos: estante chico arriba, texto abajo, sin caja gris */
+  .tiles{gap:18px;margin-top:22px}
+  .tile{background:none;padding:0 4px;min-height:0;border-radius:0;display:block;min-width:0}
+  .tile > .glyph,.tile > .stack{display:none}
+  .mini{zoom:.74}
+  .tile .go{display:none}
+  .tile strong{display:block;font-size:17px;letter-spacing:-.015em}
+  .tile .txt{margin-top:12px}
+  .tile .now{font-size:13px}
+  .tile .count{font-size:12px}
+  /* Lo más reciente: miniaturas sueltas */
+  .recent{gap:14px;margin:0 16px}
+  .recent a{background:none;border-radius:0;overflow:visible}
+  .recent img{border-radius:12px}
+  .recent .txt{padding:8px 0 0}
+  /* Spotify y proyectos: lista con líneas finas */
+  .rows{background:none;border-radius:0;margin:10px 20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .rows > *{padding:14px 0}
+  .rows .glyph{width:20px;height:20px;color:var(--muted)}
+  #rows{margin-top:26px}
+  .projects{margin-top:0}
+  @media (hover:hover){ .tile:hover,.rows a:hover,.recent a:hover{background:none} }
+}
 
 /* ================= Computadora: dos columnas con aire, todo a la vista ================= */
 @media (min-width:960px){
@@ -169,46 +236,6 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--ink);outline-offs
   .tile .txt{margin-top:18px}
   .tile .now{font-size:13px;color:var(--ink);margin-top:4px;-webkit-line-clamp:1}
   .tile .count{font-size:12px}
-
-  /* Estante chico con repisa */
-  .mini{display:flex;align-items:flex-end;justify-content:flex-end;height:168px;padding:0 8px;position:relative;overflow:hidden;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
-  .mini::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;border-radius:2px;
-    background:linear-gradient(var(--ledge),var(--ledge-edge))}
-  .mini > *{flex:none;margin-bottom:9px;transition:transform .35s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--n) * 16ms)}
-
-  /* Libro: el mismo lomo de Mi librero */
-  .sp{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-    width:var(--w);height:var(--h);background:var(--c);color:var(--k);border-radius:2px 2px 1px 1px;overflow:hidden;
-    box-shadow:inset 2px 0 3px rgba(255,255,255,.12),inset -3px 0 4px rgba(0,0,0,.18),0 2px 6px -2px var(--book-shadow);
-    padding:calc(var(--h)*.06) 0;margin-right:-1px}
-  .sp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.14) 24%,rgba(255,255,255,0) 50%,rgba(0,0,0,.2))}
-  .sp-img{position:absolute;inset:-4px;background:var(--c) left center/cover no-repeat;filter:blur(1.6px) saturate(.8);transform:scale(1.04);opacity:.58}
-  .sp-img::after{content:"";position:absolute;inset:0;background:var(--scrim)}
-  .sp.img{text-shadow:0 1px 2px rgba(0,0,0,.35)}
-  .sp.img.claro{text-shadow:0 1px 1px rgba(255,255,255,.4)}
-  .sp.bands::after{z-index:1;content:"";position:absolute;left:0;right:0;top:9%;bottom:9%;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;opacity:.35}
-  .sp-t,.sp-a{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    max-height:calc(var(--h)*.68);line-height:1;position:relative;z-index:2}
-  .sp-t{font-size:var(--fs);font-weight:800;letter-spacing:-.01em}
-  .sp-a{font-size:calc(var(--fs)*.62);opacity:.75;font-weight:600;max-height:calc(var(--h)*.24)}
-  .sp.serif .sp-t{font-family:"Instrument Serif","Iowan Old Style",Georgia,serif;font-weight:400;letter-spacing:0;font-size:calc(var(--fs)*1.15)}
-  .sp.caps .sp-t{text-transform:uppercase;font-size:calc(var(--fs)*.82);letter-spacing:.06em}
-  .sp.lean{transform:rotate(-7deg);transform-origin:0 100%;margin-left:16px}
-
-  /* Película: caja Blu-ray azul, como en Mis películas */
-  .lomo{position:relative;display:block;width:var(--w);height:var(--h);overflow:hidden;margin-right:1px;
-    border-radius:calc(var(--w) * .2);background:linear-gradient(90deg,#1d5fbf,#2f78d8 45%,#1d5fbf);
-    box-shadow:inset 1px 0 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(0,0,0,.25),0 2px 6px -2px var(--book-shadow)}
-  .lomo .band{position:absolute;left:0;right:0;top:0;height:11%;background:linear-gradient(90deg,#4f8fe8,#7db1f4 45%,#4f8fe8)}
-  .lomo .ins{position:absolute;left:14%;right:14%;top:12%;bottom:2.5%;overflow:hidden;border-radius:1px;background:#15171c}
-  .lomo .ins i{position:absolute;inset:-4px;background:center/cover no-repeat;filter:blur(1.4px) saturate(.85);opacity:.7;transform:scale(1.05)}
-  .lomo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,0) 35%,rgba(0,0,0,.15))}
-  .cv{position:relative;width:var(--cw);height:var(--h);margin-left:6px;border-radius:calc(var(--cw) * .045);overflow:hidden;
-    background:linear-gradient(135deg,#6aa6f2,#3a7fdc);box-shadow:inset 0 0 0 1px rgba(190,220,255,.75),inset 0 0 12px rgba(20,70,170,.35),0 10px 22px -12px var(--book-shadow)}
-  .cv .band{position:absolute;left:0;right:0;top:0;height:12.5%;background:linear-gradient(180deg,rgba(170,210,255,.95),rgba(120,175,245,.9));box-shadow:inset 0 -1px 0 rgba(30,90,200,.35)}
-  .cv i{position:absolute;left:3.2%;right:2.2%;top:13.4%;bottom:1.8%;background:#15171c center/cover no-repeat;border-radius:2px}
-  .cv .gl{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.32),rgba(255,255,255,.05) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.12) 80%,rgba(255,255,255,0))}
 
   /* Lo más reciente */
   .section-title{margin:40px 0 12px;font-size:13px;font-weight:500;color:var(--ink);letter-spacing:.01em}
