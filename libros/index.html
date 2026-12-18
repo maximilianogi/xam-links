@@ -205,6 +205,10 @@ h1{margin:0;font-size:clamp(52px,13vw,136px);font-weight:500;letter-spacing:-.05
   .row{gap:2px;padding:0 24px}
   .scroller{padding-top:38px}
 }
+/* Pantallas táctiles: siempre hay un libro de frente en el centro y deslizas para cambiarlo */
+@media (hover:none){
+  .row{padding:0 calc(50vw - 20px)}
+}
 @media (prefers-reduced-motion: reduce){
   .bk{transition:none}
   .overlay{transition:none}
@@ -317,7 +321,7 @@ function lomo(b, w, h){
 const leidos = LIBROS.filter(b => b.e === "leido");
 const esteAño = String(new Date().getFullYear());
 document.getElementById("lede").innerHTML =
-  `<b>${leidos.length} libros leídos</b>, ${leidos.filter(b => (b.d1||"").startsWith(esteAño)).length} en ${esteAño}. Pasa el cursor por los lomos o toca uno para sacarlo del estante.`;
+  `<b>${leidos.length} libros leídos</b>, ${leidos.filter(b => (b.d1||"").startsWith(esteAño)).length} en ${esteAño}. ${matchMedia("(hover:hover)").matches ? "Pasa el cursor por los lomos o toca uno para sacarlo del estante." : "Desliza por el estante y toca el libro de frente para abrirlo."}`;
 
 /* ---------- Estantes ----------
    Leídos: lo más antiguo a la izquierda, lo de hoy a la derecha; arranca en el presente.
@@ -448,7 +452,7 @@ function textoEtiqueta(b){
 function mostrarEtiqueta(el){
   tag.innerHTML = textoEtiqueta(LIBROS[+el.dataset.id]);
   const r = el.getBoundingClientRect(), tw = tag.offsetWidth, th = tag.offsetHeight;
-  const cx = r.left + el.offsetWidth / 2;
+  const cx = puedeHover ? r.left + el.offsetWidth / 2 : innerWidth / 2;   // en celular el libro de frente siempre está al centro
   tag.style.left = Math.max(12, Math.min(innerWidth - tw - 12, cx - tw/2)) + "px";
   tag.style.top = Math.max(12, r.top - th - 24) + "px";
   tag.classList.add("show");
@@ -495,6 +499,61 @@ if (puedeHover) document.querySelectorAll(".scroller").forEach(sc => {
   sc.addEventListener("pointerleave", () => activar(row, null));
   sc.addEventListener("scroll", () => activar(row, null), { passive: true });
 });
+const ABIERTO = () => !!abierto;
+/* ---------- Celular: la pieza del centro siempre está de frente ----------
+   Al deslizar, la que queda en medio gira de frente; al soltar, el estante se acomoda para centrarla. */
+function centroDe(sc){ const r = sc.getBoundingClientRect(); return r.left + r.width / 2; }
+function piezaCentral(sc){
+  const row = sc.firstElementChild, x = centroDe(sc) - row.getBoundingClientRect().left;
+  let mejor = null, dist = Infinity;
+  [...row.children].forEach((el, i) => {
+    if (!el.classList.contains("bk")) return;
+    const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - x);
+    if (d < dist) { dist = d; mejor = i; }
+  });
+  return mejor;
+}
+function centrar(sc, el, suave = true){
+  const row = sc.firstElementChild;
+  const destino = row.getBoundingClientRect().left + el.offsetLeft + el.offsetWidth / 2 - centroDe(sc);
+  sc.scrollTo({ left: sc.scrollLeft + destino, behavior: suave && !reducido ? "smooth" : "auto" });
+}
+function enfocarCentro(sc){
+  const row = sc.firstElementChild, idx = piezaCentral(sc);
+  if (idx != null && !row.children[idx].classList.contains("activa")) activas.delete(row);   // el estante se volvió a pintar
+  activar(row, idx); etiquetaVisible();
+}
+/* La etiqueta acompaña a la pieza de frente del estante que estás viendo; si sales del estante, se esconde */
+function etiquetaVisible(){
+  if (puedeHover || ABIERTO()) return;
+  let mejor = null, dist = Infinity;
+  document.querySelectorAll(".scroller").forEach(sc => {
+    const idx = activas.get(sc.firstElementChild); if (idx == null) return;
+    const el = sc.firstElementChild.children[idx], r = el.getBoundingClientRect();
+    const d = Math.abs(r.top + r.height / 2 - innerHeight / 2);
+    if (r.top - (tag.offsetHeight || 80) - 24 >= 8 && r.bottom <= innerHeight && d < dist) { dist = d; mejor = el; }
+  });
+  if (!mejor) { tag.classList.remove("show"); return; }
+  mostrarEtiqueta(mejor);
+}
+if (!puedeHover) {
+  document.querySelectorAll(".scroller").forEach(sc => {
+    let raf = 0, quieto = 0;
+    sc.addEventListener("scroll", () => {
+      if (ABIERTO()) return;
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(() => enfocarCentro(sc));
+      clearTimeout(quieto); quieto = setTimeout(() => {               // al soltar: centra la pieza de frente
+        const idx = activas.get(sc.firstElementChild);
+        if (idx != null) { const el = sc.firstElementChild.children[idx]; const r = el.getBoundingClientRect();
+          if (Math.abs(r.left + r.width / 2 - centroDe(sc)) > 2) centrar(sc, el); }
+      }, 140);
+    }, { passive: true });
+    requestAnimationFrame(() => enfocarCentro(sc));
+  });
+  let rafV = 0;
+  addEventListener("scroll", () => { cancelAnimationFrame(rafV); rafV = requestAnimationFrame(etiquetaVisible); }, { passive: true });
+  addEventListener("resize", () => requestAnimationFrame(etiquetaVisible));
+}
 
 /* ---------- Sacar un libro del estante ---------- */
 const overlay = document.getElementById("overlay"), stage = document.getElementById("stage"), info = document.getElementById("info");
@@ -605,6 +664,7 @@ function enlazarNav(){
 
 document.querySelectorAll(".scroller").forEach(sc => sc.addEventListener("click", e => {
   const row = sc.firstElementChild, idx = activas.get(row);
+  if (!puedeHover) { const t = e.target.closest(".bk"); if (t && t !== row.children[idx]) { centrar(sc, t); return; } }
   const el = idx != null ? row.children[idx] : e.target.closest(".bk"); if (!el?.classList.contains("bk")) return;
   orden = [...row.querySelectorAll(".bk")].map(e => LIBROS[+e.dataset.id]); // mismo orden que se ve: izquierda → derecha
   abrir(LIBROS[+el.dataset.id], el);

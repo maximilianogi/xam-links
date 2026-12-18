@@ -461,8 +461,8 @@ if (puedeHover) document.querySelectorAll(".scroller").forEach(sc => {
   sc.addEventListener("pointerleave", () => activar(row, null));
   sc.addEventListener("scroll", () => activar(row, null), { passive: true });
 });
-
-/* ---------- Celular: la caja del centro siempre está de frente ----------
+const ABIERTO = () => !!abierta;
+/* ---------- Celular: la pieza del centro siempre está de frente ----------
    Al deslizar, la que queda en medio gira de frente; al soltar, el estante se acomoda para centrarla. */
 function centroDe(sc){ const r = sc.getBoundingClientRect(); return r.left + r.width / 2; }
 function piezaCentral(sc){
@@ -483,21 +483,40 @@ function centrar(sc, el, suave = true){
 function enfocarCentro(sc){
   const row = sc.firstElementChild, idx = piezaCentral(sc);
   if (idx != null && !row.children[idx].classList.contains("activa")) activas.delete(row);   // el estante se volvió a pintar
-  activar(row, idx);
+  activar(row, idx); etiquetaVisible();
 }
-if (!puedeHover) document.querySelectorAll(".scroller").forEach(sc => {
-  let raf = 0, quieto = 0;
-  sc.addEventListener("scroll", () => {
-    if (abierta) return;
-    cancelAnimationFrame(raf); raf = requestAnimationFrame(() => enfocarCentro(sc));
-    clearTimeout(quieto); quieto = setTimeout(() => {                 // al soltar: centra la caja de frente
-      const idx = activas.get(sc.firstElementChild);
-      if (idx != null) { const el = sc.firstElementChild.children[idx]; const r = el.getBoundingClientRect();
-        if (Math.abs(r.left + r.width / 2 - centroDe(sc)) > 2) centrar(sc, el); }
-    }, 140);
-  }, { passive: true });
-  requestAnimationFrame(() => enfocarCentro(sc));
-});
+/* La etiqueta acompaña a la pieza de frente del estante que estás viendo; si sales del estante, se esconde */
+function etiquetaVisible(){
+  if (puedeHover || ABIERTO()) return;
+  let mejor = null, dist = Infinity;
+  document.querySelectorAll(".scroller").forEach(sc => {
+    const idx = activas.get(sc.firstElementChild); if (idx == null) return;
+    const el = sc.firstElementChild.children[idx], r = el.getBoundingClientRect();
+    const d = Math.abs(r.top + r.height / 2 - innerHeight / 2);
+    if (r.top - (tag.offsetHeight || 80) - 24 >= 8 && r.bottom <= innerHeight && d < dist) { dist = d; mejor = el; }
+  });
+  if (!mejor) { tag.classList.remove("show"); return; }
+  mostrarEtiqueta(mejor);
+}
+if (!puedeHover) {
+  document.querySelectorAll(".scroller").forEach(sc => {
+    let raf = 0, quieto = 0;
+    sc.addEventListener("scroll", () => {
+      if (ABIERTO()) return;
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(() => enfocarCentro(sc));
+      clearTimeout(quieto); quieto = setTimeout(() => {               // al soltar: centra la pieza de frente
+        const idx = activas.get(sc.firstElementChild);
+        if (idx != null) { const el = sc.firstElementChild.children[idx]; const r = el.getBoundingClientRect();
+          if (Math.abs(r.left + r.width / 2 - centroDe(sc)) > 2) centrar(sc, el); }
+      }, 140);
+    }, { passive: true });
+    requestAnimationFrame(() => enfocarCentro(sc));
+  });
+  let rafV = 0;
+  addEventListener("scroll", () => { cancelAnimationFrame(rafV); rafV = requestAnimationFrame(etiquetaVisible); }, { passive: true });
+  addEventListener("resize", () => requestAnimationFrame(etiquetaVisible));
+}
+
 function textoEtiqueta(p){
   const est = p.s ? "★".repeat(p.s) + "☆".repeat(5 - p.s) : "";
   const cuando = p.e === "por_ver" ? "Por ver" : p.d1 ? `Vista en ${p.d1.slice(0,4)}` : "Vista antes del registro";
