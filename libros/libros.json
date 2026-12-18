@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17",
+ "actualizado": "2026-12-18",
  "items": [
   {
    "t": "El mesías de Dune",
@@ -211,7 +211,7 @@
    "d1": "2026-10-19",
    "r": true,
    "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/bb/1f/bb1f2daa9d7fdb7bc9caf1006b329ca5.jpg",
-   "pg": 256
+   "pg": 779
   },
   {
    "t": "La Iliada",
@@ -1080,7 +1080,7 @@
    "d1": "2024-03-20",
    "r": true,
    "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/bb/1f/bb1f2daa9d7fdb7bc9caf1006b329ca5.jpg",
-   "pg": 256
+   "pg": 779
   },
   {
    "t": "La brevedad de la vida",
@@ -1568,7 +1568,8 @@
    "d0": "2025-04-05",
    "d1": "2025-06-08",
    "r": true,
-   "c": "/libros/portadas/9786073148122.jpg"
+   "c": "/libros/portadas/9786073148122.jpg",
+   "pg": 1004
   },
   {
    "t": "Deja de ser tu",
