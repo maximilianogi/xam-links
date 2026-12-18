@@ -1,6 +1,16 @@
 {
- "actualizado": "2026-12-08",
+ "actualizado": "2026-12-17",
  "items": [
+  {
+   "t": "Dune: Part Three",
+   "a": "Denis Villeneuve",
+   "s": 5,
+   "e": "vista",
+   "d1": "2026-12-09",
+   "r": true,
+   "p": "/qvbjgZjq4DPNHX2LGaXO6wGrchm.jpg",
+   "sin": "Como emperador, Paul Atreides se enfrenta a las consecuencias de su ascenso al poder, mientras conspiraciones políticas y una guerra santa que abarca toda la galaxia amenazan el futuro que solo él puede prever."
+  },
   {
    "t": "The Boys",
    "s": 4,
@@ -849,6 +859,7 @@
    "s": 3,
    "e": "vista",
    "d1": "2026-12-05",
+   "r": false,
    "p": "/jFAi1Uv3JjNPEgjKuneG5mBlAvA.jpg",
    "sin": "Una acción épica que gira en torno al espionaje internacional, los viajes en el tiempo y la evolución, en la que un agente secreto debe evitar la Tercera Guerra Mundial."
   },

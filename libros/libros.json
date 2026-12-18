@@ -1,6 +1,18 @@
 {
- "actualizado": "2026-10-22",
+ "actualizado": "2026-12-17",
  "items": [
+  {
+   "t": "El mesías de Dune",
+   "a": "Frank Herbert",
+   "u": "https://www.buscalibre.com.mx/libro-el-mesias-de-dune-dune-messiah/9786073197267/p/53065358?afiliado=987b2a6de1fbecc3eab6",
+   "i": "9786073197267",
+   "s": 5,
+   "e": "leyendo",
+   "d0": "2026-11-21",
+   "r": true,
+   "re": true,
+   "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/f3/7d/f37d7104ca03cde5250d5b6b55cc298b.jpg"
+  },
   {
    "t": "El Mito de Sísifo",
    "a": "Albert Camus",
@@ -8,7 +20,8 @@
    "i": "9786073826334",
    "e": "leyendo",
    "d0": "2026-10-22",
-   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/16/73/1673d72f2b4e8629444b2d44b5352afa.jpg"
+   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/16/73/1673d72f2b4e8629444b2d44b5352afa.jpg",
+   "pg": 152
   },
   {
    "t": "Asi Hablo Zaratustra",
@@ -17,6 +30,7 @@
    "i": "9788437625027",
    "e": "librero",
    "c": "https://images.cdn2.buscalibre.com/fit-in/660x660/47/0a/470af2fb3d35456b1b6e3ca837aaf341.jpg",
+   "pg": 520,
    "n": "2026-10-16"
   },
   {
@@ -35,6 +49,7 @@
    "i": "9788420650807",
    "e": "librero",
    "c": "https://images.cdn2.buscalibre.com/fit-in/660x660/3b/15/3b15c04f413b238a43898e6af9d8fd89.jpg",
+   "pg": 554,
    "n": "2026-10-16"
   },
   {
@@ -44,6 +59,7 @@
    "i": "9788419075789",
    "e": "librero",
    "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/e6/b0/e6b04e63df85e1ff132b4775f88a3ef7.jpg",
+   "pg": 112,
    "n": "2026-10-16"
   },
   {
@@ -62,6 +78,7 @@
    "i": "9789508891761",
    "e": "librero",
    "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/76/7f/767f5ed7b8d00b5b48274d778d4b67d4.jpg",
+   "pg": 144,
    "n": "2026-10-16"
   },
   {
@@ -71,6 +88,7 @@
    "i": "9789588925424",
    "e": "librero",
    "c": "https://images.cdn2.buscalibre.com/fit-in/660x660/35/36/35369ab90ae1fe51dc66171b44a3ecaf.jpg",
+   "pg": 452,
    "n": "2026-10-16"
   },
   {
@@ -80,6 +98,7 @@
    "i": "9788420671741",
    "e": "librero",
    "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/08/21/082128b058d8a9e5327beb778fa5b469.jpg",
+   "pg": 256,
    "n": "2026-10-16"
   },
   {
@@ -89,6 +108,7 @@
    "i": "9788420664453",
    "e": "librero",
    "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/f0/77/f0774ecb9de27d24d44c15b96ea91dfb.jpg",
+   "pg": 912,
    "n": "2026-10-16"
   },
   {
@@ -98,6 +118,7 @@
    "i": "9788437632186",
    "e": "librero",
    "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/79/04/79043950f959dd78bbd009480de64e47.jpg",
+   "pg": 792,
    "n": "2026-10-16"
   },
   {
@@ -107,6 +128,7 @@
    "i": "9788494662065",
    "e": "librero",
    "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/2b/dd/2bdd9bb382ef4cc0f85589b491c4fcf8.jpg",
+   "pg": 384,
    "n": "2026-10-16"
   },
   {
@@ -125,6 +147,7 @@
    "i": "9788437606408",
    "e": "librero",
    "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/5c/33/5c337b26de938115fccec446822cb4eb.jpg",
+   "pg": 416,
    "n": "2026-10-16"
   },
   {
@@ -134,6 +157,7 @@
    "i": "9788437606774",
    "e": "librero",
    "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/a4/2e/a42e969220a7db3318835fc6baec135e.jpg",
+   "pg": 448,
    "n": "2026-10-16"
   },
   {
@@ -143,6 +167,7 @@
    "i": "9788491050438",
    "e": "librero",
    "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/b1/e4/b1e47f9b2a9d581edddb58d585724345.jpg",
+   "pg": 360,
    "n": "2026-10-16"
   },
   {
@@ -152,6 +177,7 @@
    "i": "9786076410929",
    "e": "librero",
    "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/da/51/da514454f8439c271fe58335349c2b66.jpg",
+   "pg": 224,
    "n": "2026-10-16"
   },
   {
@@ -161,6 +187,7 @@
    "i": "9788483837061",
    "e": "librero",
    "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/8b/60/8b608d2919f16ccd203b32f13e97b58e.jpg",
+   "pg": 208,
    "n": "2026-10-16"
   },
   {
@@ -170,6 +197,7 @@
    "i": "9786076410882",
    "e": "librero",
    "c": "https://images.cdn2.buscalibre.com/fit-in/660x660/29/17/29177309d24f09911d056ea14b04c7c0.jpg",
+   "pg": 800,
    "n": "2026-10-16"
   },
   {
@@ -178,11 +206,12 @@
    "u": "https://www.buscalibre.com.mx/libro-dune/9786073194648/p/52904284?afiliado=987b2a6de1fbecc3eab6",
    "i": "9786073194648",
    "s": 5,
-   "e": "leyendo",
+   "e": "leido",
    "d0": "2026-09-06",
+   "d1": "2026-10-19",
    "r": true,
-   "re": true,
-   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/bb/1f/bb1f2daa9d7fdb7bc9caf1006b329ca5.jpg"
+   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/bb/1f/bb1f2daa9d7fdb7bc9caf1006b329ca5.jpg",
+   "pg": 256
   },
   {
    "t": "La Iliada",
@@ -191,7 +220,8 @@
    "i": "9788437621975",
    "e": "leyendo",
    "d0": "2026-09-06",
-   "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/1a/df/1adf91977b8b1d11dd345edfcd6693b6.jpg"
+   "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/1a/df/1adf91977b8b1d11dd345edfcd6693b6.jpg",
+   "pg": 1080
   },
   {
    "t": "La muerte de Iván Ilich. Jadzhí Murat",
@@ -215,7 +245,8 @@
    "d0": "2026-06-27",
    "d1": "2026-07-25",
    "r": true,
-   "c": "https://images.cdn2.buscalibre.com/fit-in/660x660/83/69/836949cdb117b01aa3ca8bdf427a688e.jpg"
+   "c": "https://images.cdn2.buscalibre.com/fit-in/660x660/83/69/836949cdb117b01aa3ca8bdf427a688e.jpg",
+   "pg": 150
   },
   {
    "t": "Apuntes del Subsuelo",
@@ -239,7 +270,8 @@
    "d0": "2026-09-10",
    "d1": "2026-10-05",
    "r": true,
-   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/02/29/0229c8061ed530a6e6ffc9aef10e5073.jpg"
+   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/02/29/0229c8061ed530a6e6ffc9aef10e5073.jpg",
+   "pg": 208
   },
   {
    "t": "DE RATONES Y HOMBRES",
@@ -398,7 +430,8 @@
    "d0": "2026-04-15",
    "d1": "2026-05-31",
    "r": true,
-   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/ad/39/ad391318846638588ae1194a9a066c28.jpg"
+   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/ad/39/ad391318846638588ae1194a9a066c28.jpg",
+   "pg": 452
   },
   {
    "t": "Nuestra señora de París",
@@ -410,7 +443,8 @@
    "d0": "2026-02-16",
    "d1": "2026-04-14",
    "r": true,
-   "c": "/libros/portadas/9788437605548.jpg"
+   "c": "/libros/portadas/9788437605548.jpg",
+   "pg": 552
   },
   {
    "t": "Las aventuras de Pinocho",
@@ -605,13 +639,15 @@
    "d0": "2026-03-11",
    "d1": "2026-06-09",
    "r": true,
-   "c": "/libros/portadas/9786073816120.jpg"
+   "c": "/libros/portadas/9786073816120.jpg",
+   "pg": 160
   },
   {
    "t": "El manantial",
    "a": "Ayn Rand",
    "e": "librero",
    "c": "/libros/portadas/el-manantial-ayn-rand-75cdc1c6.jpg",
+   "pg": 864,
    "n": "2025-12-29"
   },
   {
@@ -621,6 +657,7 @@
    "i": "9788418145735",
    "e": "librero",
    "c": "/libros/portadas/9788418145735-001dc0c9.jpg",
+   "pg": 168,
    "n": "2025-12-29"
   },
   {
@@ -667,6 +704,7 @@
    "i": "9788420437484",
    "e": "librero",
    "c": "/libros/portadas/9788420437484-e359ace7.jpg",
+   "pg": 1026,
    "n": "2025-12-15"
   },
   {
@@ -755,7 +793,8 @@
    "d0": "2026-01-08",
    "d1": "2026-01-13",
    "r": true,
-   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/ca/ce/caceac5bbb0c794b921e63ce552193d0.jpg"
+   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/ca/ce/caceac5bbb0c794b921e63ce552193d0.jpg",
+   "pg": 96
   },
   {
    "t": "La Fontana de Oro",
@@ -864,7 +903,8 @@
    "d0": "2026-01-24",
    "d1": "2026-02-13",
    "r": true,
-   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/b8/7d/b87d4a28c97ff60bd7ccddcf2470cf8b.jpg"
+   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/b8/7d/b87d4a28c97ff60bd7ccddcf2470cf8b.jpg",
+   "pg": 256
   },
   {
    "t": "La gratitudes",
@@ -886,7 +926,8 @@
    "d0": "2025-09-12",
    "d1": "2025-10-11",
    "r": true,
-   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/cc/84/cc84256ad2517f7413f9f3e24088f3ce.jpg"
+   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/cc/84/cc84256ad2517f7413f9f3e24088f3ce.jpg",
+   "pg": 190
   },
   {
    "t": "1984",
@@ -944,7 +985,8 @@
    "d0": "2026-01-14",
    "d1": "2026-01-24",
    "r": true,
-   "c": "https://images.cdn2.buscalibre.com/fit-in/660x660/5d/e0/5de0ba51a87faa3ad35fb311fbd2b64c.jpg"
+   "c": "https://images.cdn2.buscalibre.com/fit-in/660x660/5d/e0/5de0ba51a87faa3ad35fb311fbd2b64c.jpg",
+   "pg": 464
   },
   {
    "t": "El lugar",
@@ -1024,7 +1066,8 @@
    "s": 2,
    "e": "leido",
    "r": false,
-   "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/0b/fa/0bfac80a363211751eeb5ac8d57f123b.jpg"
+   "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/0b/fa/0bfac80a363211751eeb5ac8d57f123b.jpg",
+   "pg": 264
   },
   {
    "t": "Dune",
@@ -1036,7 +1079,8 @@
    "d0": "2024-03-05",
    "d1": "2024-03-20",
    "r": true,
-   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/bb/1f/bb1f2daa9d7fdb7bc9caf1006b329ca5.jpg"
+   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/bb/1f/bb1f2daa9d7fdb7bc9caf1006b329ca5.jpg",
+   "pg": 256
   },
   {
    "t": "La brevedad de la vida",
@@ -1065,7 +1109,8 @@
    "d0": "2025-08-11",
    "d1": "2025-08-27",
    "r": false,
-   "c": "/libros/portadas/9786070733123.jpg"
+   "c": "/libros/portadas/9786070733123.jpg",
+   "pg": 256
   },
   {
    "t": "A Sangre fria",
@@ -1080,7 +1125,8 @@
    "s": 3,
    "e": "leido",
    "r": true,
-   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/d4/8c/d48c77f53ac46f88edd2c1538d3dd099.jpg"
+   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/d4/8c/d48c77f53ac46f88edd2c1538d3dd099.jpg",
+   "pg": 269
   },
   {
    "t": "Este dolor no es mio",
@@ -1092,7 +1138,8 @@
    "d0": "2024-12-31",
    "d1": "2025-01-25",
    "r": false,
-   "c": "/libros/portadas/9788484456810.jpg"
+   "c": "/libros/portadas/9788484456810.jpg",
+   "pg": 286
   },
   {
    "t": "Habitos Atomicos",
@@ -1102,7 +1149,8 @@
    "s": 5,
    "e": "leido",
    "r": true,
-   "c": "/libros/portadas/9786077476719.jpg"
+   "c": "/libros/portadas/9786077476719.jpg",
+   "pg": 328
   },
   {
    "t": "Hail Mary",
@@ -1114,7 +1162,8 @@
    "d0": "2024-11-15",
    "d1": "2024-12-02",
    "r": true,
-   "c": "/libros/portadas/9786073802536.jpg"
+   "c": "/libros/portadas/9786073802536.jpg",
+   "pg": 543
   },
   {
    "t": "Historias de cronopios y de famas",
@@ -1124,7 +1173,8 @@
    "s": 3,
    "e": "leido",
    "r": true,
-   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/2d/ed/2ded013889603dc201e33566178aaf5e.jpg"
+   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/2d/ed/2ded013889603dc201e33566178aaf5e.jpg",
+   "pg": 155
   },
   {
    "t": "Las batallas en el desierto",
@@ -1134,7 +1184,8 @@
    "s": 3,
    "e": "leido",
    "r": true,
-   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/20/ca/20cad114fa2e0398f55e5e12f8b731d8.jpg"
+   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/20/ca/20cad114fa2e0398f55e5e12f8b731d8.jpg",
+   "pg": 80
   },
   {
    "t": "Rebelion de la granja",
@@ -1146,7 +1197,8 @@
    "d0": "2024-01-01",
    "d1": "2024-01-06",
    "r": true,
-   "c": "/libros/portadas/9786073115773.jpg"
+   "c": "/libros/portadas/9786073115773.jpg",
+   "pg": 144
   },
   {
    "t": "Pequeño cerdo capitalista",
@@ -1156,7 +1208,8 @@
    "s": 2,
    "e": "leido",
    "r": false,
-   "c": "/libros/portadas/9786073184786.jpg"
+   "c": "/libros/portadas/9786073184786.jpg",
+   "pg": 312
   },
   {
    "t": "Dune Herejes de Dune",
@@ -1197,13 +1250,15 @@
    "d0": "2026-08-03",
    "d1": "2026-09-10",
    "r": true,
-   "c": "https://images.cdn2.buscalibre.com/fit-in/660x660/e9/54/e9543dd1aa73963f5d9f6529cd587c65.jpg"
+   "c": "https://images.cdn2.buscalibre.com/fit-in/660x660/e9/54/e9543dd1aa73963f5d9f6529cd587c65.jpg",
+   "pg": 166
   },
   {
    "t": "Como acercarse al ajedrez",
    "s": 2,
    "e": "leido",
-   "r": false
+   "r": false,
+   "pg": 108
   },
   {
    "t": "La biblioteca de la media noche",
@@ -1245,7 +1300,8 @@
    "s": 4,
    "e": "leido",
    "r": true,
-   "c": "https://images.cdn2.buscalibre.com/fit-in/660x660/c8/3c/c83cbe279525fc93d56bea7e15601598.jpg"
+   "c": "https://images.cdn2.buscalibre.com/fit-in/660x660/c8/3c/c83cbe279525fc93d56bea7e15601598.jpg",
+   "pg": 208
   },
   {
    "t": "El drama del niño dotado",
@@ -1271,6 +1327,7 @@
    "i": "9788491050018",
    "e": "librero",
    "c": "/libros/portadas/9788491050018-61e64455.jpg",
+   "pg": 500,
    "n": "2024-12-29"
   },
   {
@@ -1314,7 +1371,8 @@
    "d0": "2024-03-20",
    "d1": "2024-03-21",
    "r": false,
-   "c": "https://images.cdn2.buscalibre.com/fit-in/660x660/a5/13/a5132a3bacdc4c993411c33655af4652.jpg"
+   "c": "https://images.cdn2.buscalibre.com/fit-in/660x660/a5/13/a5132a3bacdc4c993411c33655af4652.jpg",
+   "pg": 432
   },
   {
    "t": "Falso",
@@ -1326,7 +1384,8 @@
    "d0": "2024-01-16",
    "d1": "2024-01-27",
    "r": true,
-   "c": "/libros/portadas/9786073179980.jpg"
+   "c": "/libros/portadas/9786073179980.jpg",
+   "pg": 536
   },
   {
    "t": "Como ganar amigos e influir en las personas",
@@ -1336,7 +1395,8 @@
    "s": 5,
    "e": "leido",
    "r": true,
-   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/b5/70/b570052e2ce7cb1ba62273d4509bc646.jpg"
+   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/b5/70/b570052e2ce7cb1ba62273d4509bc646.jpg",
+   "pg": 138
   },
   {
    "t": "Nacidos para ser héroes",
@@ -1368,14 +1428,16 @@
    "d0": "2024-07-31",
    "d1": "2024-08-07",
    "r": false,
-   "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/8c/4d/8c4d7c9bb4099f68be3fda112090c7dc.jpg"
+   "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/8c/4d/8c4d7c9bb4099f68be3fda112090c7dc.jpg",
+   "pg": 256
   },
   {
    "t": "los atomos",
    "s": 2,
    "e": "leido",
    "r": false,
-   "c": "/libros/portadas/los-atomos.jpg"
+   "c": "/libros/portadas/los-atomos.jpg",
+   "pg": 24
   },
   {
    "t": "roba como un artista",
@@ -1387,7 +1449,8 @@
    "d0": "2025-02-12",
    "d1": "2025-02-19",
    "r": true,
-   "c": "/libros/portadas/9786071120854.jpg"
+   "c": "/libros/portadas/9786071120854.jpg",
+   "pg": 151
   },
   {
    "t": "Como hacer que te pasen cosas buenas",
@@ -1399,7 +1462,8 @@
    "d0": "2024-01-07",
    "d1": "2024-01-15",
    "r": false,
-   "c": "/libros/portadas/9786073903356.jpg"
+   "c": "/libros/portadas/9786073903356.jpg",
+   "pg": 232
   },
   {
    "t": "Autobiografía de un yogui",
@@ -1414,7 +1478,8 @@
    "s": 2,
    "e": "leido",
    "r": false,
-   "c": "/libros/portadas/9786079513962.jpg"
+   "c": "/libros/portadas/9786079513962.jpg",
+   "pg": 160
   },
   {
    "t": "Como piensan los ricos",
@@ -1426,7 +1491,8 @@
    "d0": "2024-02-16",
    "d1": "2024-02-18",
    "r": true,
-   "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/94/ae/94ae2b7ee3cd169e5c73b2ba698b6ef1.jpg"
+   "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/94/ae/94ae2b7ee3cd169e5c73b2ba698b6ef1.jpg",
+   "pg": 312
   },
   {
    "t": "Make Time",
@@ -1438,7 +1504,8 @@
    "d0": "2024-02-27",
    "d1": "2024-03-04",
    "r": true,
-   "c": "/libros/portadas/9788417963040.jpg"
+   "c": "/libros/portadas/9788417963040.jpg",
+   "pg": 324
   },
   {
    "t": "El caballero de la armadura oxidada",
@@ -1488,7 +1555,8 @@
    "s": 5,
    "e": "leido",
    "r": true,
-   "c": "/libros/portadas/9780143129400.jpg"
+   "c": "/libros/portadas/9780143129400.jpg",
+   "pg": 336
   },
   {
    "t": "Tan poca vida",
@@ -1520,7 +1588,8 @@
    "s": 5,
    "e": "leido",
    "r": true,
-   "c": "https://images.cdn2.buscalibre.com/fit-in/660x660/38/34/3834640ae049641ec3e501ae091a8ef8.jpg"
+   "c": "https://images.cdn2.buscalibre.com/fit-in/660x660/38/34/3834640ae049641ec3e501ae091a8ef8.jpg",
+   "pg": 482
   },
   {
    "t": "Sin novedad en el frente",
@@ -1537,7 +1606,8 @@
    "d0": "2024-03-13",
    "d1": "2024-03-13",
    "r": true,
-   "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/d6/34/d6349ef456fd11a34ff8f1fdc09ef0c5.jpg"
+   "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/d6/34/d6349ef456fd11a34ff8f1fdc09ef0c5.jpg",
+   "pg": 216
   },
   {
    "t": "Un mundo feliz",
@@ -1549,7 +1619,8 @@
    "d0": "2025-10-12",
    "d1": "2025-11-22",
    "r": true,
-   "c": "/libros/portadas/9789588773612.jpg"
+   "c": "/libros/portadas/9789588773612.jpg",
+   "pg": 248
   },
   {
    "t": "Como hacerse inolvidable",
@@ -1573,7 +1644,8 @@
    "d0": "2024-06-25",
    "d1": "2024-11-16",
    "r": false,
-   "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/69/ae/69aeff7aad4db2951bd7b6bf8333f555.jpg"
+   "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/69/ae/69aeff7aad4db2951bd7b6bf8333f555.jpg",
+   "pg": 451
   },
   {
    "t": "Hijos de Dune",
@@ -1610,7 +1682,8 @@
    "s": 5,
    "e": "leido",
    "r": true,
-   "c": "https://images.cdn2.buscalibre.com/fit-in/660x660/f8/29/f829fca1859bdec71bf68b7bd202d13e.jpg"
+   "c": "https://images.cdn2.buscalibre.com/fit-in/660x660/f8/29/f829fca1859bdec71bf68b7bd202d13e.jpg",
+   "pg": 184
   },
   {
    "t": "El poder del ahora",
@@ -1622,7 +1695,8 @@
    "d0": "2024-10-01",
    "d1": "2024-10-09",
    "r": false,
-   "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/87/20/87203cbd4641dd3beb01e09585afcbd2.jpg"
+   "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/87/20/87203cbd4641dd3beb01e09585afcbd2.jpg",
+   "pg": 242
   },
   {
    "t": "El enigma de la habitación 622",
@@ -1634,7 +1708,8 @@
    "d0": "2025-01-25",
    "d1": "2025-02-12",
    "r": true,
-   "c": "/libros/portadas/9789585118300.jpg"
+   "c": "/libros/portadas/9789585118300.jpg",
+   "pg": 624
   },
   {
    "t": "El diario de Anne Frank",
@@ -1651,7 +1726,8 @@
    "d0": "2025-07-01",
    "d1": "2025-07-31",
    "r": true,
-   "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/50/a3/50a33f98323772d2c61aa4b5b2e9c9c4.jpg"
+   "c": "https://images.cdn3.buscalibre.com/fit-in/660x660/50/a3/50a33f98323772d2c61aa4b5b2e9c9c4.jpg",
+   "pg": 432
   },
   {
    "t": "The Second World War",
@@ -1678,7 +1754,8 @@
    "d0": "2024-12-19",
    "d1": "2025-01-15",
    "r": false,
-   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/86/a4/86a49a2c5db0473966a0295d26d03a9c.jpg"
+   "c": "https://images.cdn1.buscalibre.com/fit-in/660x660/86/a4/86a49a2c5db0473966a0295d26d03a9c.jpg",
+   "pg": 240
   },
   {
    "t": "Elon Musk",
@@ -1702,7 +1779,8 @@
    "d0": "2024-08-05",
    "d1": "2024-08-16",
    "r": false,
-   "c": "/libros/portadas/9786077481232.jpg"
+   "c": "/libros/portadas/9786077481232.jpg",
+   "pg": 352
   }
  ]
 }
