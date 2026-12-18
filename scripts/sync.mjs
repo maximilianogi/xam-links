@@ -319,7 +319,7 @@ function idManualTMDB(v) {
   return undefined;
 }
 
-const VERSION_TMDB = 2; // subir este número obliga a volver a buscar todas las películas
+const VERSION_TMDB = 3; // subir este número obliga a volver a buscar todas las películas
 const nombreClave = s => sinAcentos((s || "").toLowerCase()).replace(/[^a-z]/g, "");
 
 async function buscarTMDB(p) {
@@ -354,10 +354,9 @@ async function datosTMDB(pelis) {
   const cacheFile = path.join(ROOT, "peliculas", "tmdb.json");
   const cache = await leerJSON(cacheFile, {});
   for (const p of pelis) {
-    if (p.e !== "vista") continue;
     const c = cache[p.k];
     const cacheValido = c && c.v === VERSION_TMDB && (!p.manual || c.id === p.manual.id);
-    if (cacheValido && !c.miss) { Object.assign(p, { p: c.p, sin: c.sin }); continue; }
+    if (cacheValido && !c.miss) { Object.assign(p, { p: c.p, sin: c.sin, y: c.y }); continue; }
     if (cacheValido && c.miss && !FORZAR && diasDesde(c.miss) < REINTENTAR_DIAS) continue;
     try {
       const m = p.manual ? { id: p.manual.id, tipo: p.manual.tipo } : await buscarTMDB(p);
@@ -365,8 +364,9 @@ async function datosTMDB(pelis) {
       const det = await tmdb(`${m.tipo}/${m.id}?language=es-MX`);
       let sin = det.overview;
       if (!sin) sin = (await tmdb(`${m.tipo}/${m.id}?language=en-US`)).overview;
-      cache[p.k] = quitarVacios({ v: VERSION_TMDB, id: m.id, tipo: m.tipo, p: det.poster_path, sin });
-      Object.assign(p, { p: det.poster_path || undefined, sin: sin || undefined });
+      const y = (det.release_date || det.first_air_date || "").slice(0, 4) || undefined;
+      cache[p.k] = quitarVacios({ v: VERSION_TMDB, id: m.id, tipo: m.tipo, p: det.poster_path, sin, y });
+      Object.assign(p, { p: det.poster_path || undefined, sin: sin || undefined, y });
       console.log(`TMDB${p.manual ? " (manual)" : ""}: ${p.t} → ${det.title || det.name} (${(det.release_date || det.first_air_date || "").slice(0, 4)})`);
       await esperar(250);
     } catch (e) { console.log(`Error TMDB con ${p.t}: ${e.message}`); }
