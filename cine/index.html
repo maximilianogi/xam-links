@@ -112,7 +112,7 @@ h1{margin:0;font-size:clamp(64px,15vw,150px);font-weight:800;letter-spacing:-.06
   border-radius:3px;background:linear-gradient(90deg,var(--plastic),var(--plastic-2) 45%,var(--plastic));
   box-shadow:inset 1px 0 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(0,0,0,.25),0 2px 6px -2px var(--book-shadow);
 }
-.lomo .band{position:absolute;left:0;right:0;top:0;height:11%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:calc(var(--w)*.3);font-weight:800;letter-spacing:.02em}
+.lomo .band{position:absolute;left:0;right:0;top:0;height:11%;background:linear-gradient(90deg,#4f8fe8,#7db1f4 45%,#4f8fe8);display:flex;align-items:center;justify-content:center;color:#fff;font-size:calc(var(--w)*.3);font-weight:800;letter-spacing:.02em}
 .lomo .ins{
   position:absolute;left:12%;right:12%;top:12%;bottom:2.5%;overflow:hidden;border-radius:1px;
   background:#15171c;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8% 0;color:#F6F1E9;
@@ -150,29 +150,32 @@ h1{margin:0;font-size:clamp(64px,15vw,150px);font-weight:800;letter-spacing:-.06
 .stage{perspective:1800px;display:grid;place-items:center}
 .close{position:fixed;top:16px;right:16px;z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:20px;line-height:1}
 
-.b3{position:relative;transform-style:preserve-3d;will-change:transform}
+.b3{position:relative;transform-style:preserve-3d;will-change:transform;transition:translate .9s cubic-bezier(.3,.7,.2,1),scale .9s cubic-bezier(.3,.7,.2,1)}
 .b3 .f{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
 .b3 .solid{backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.plastic{background:linear-gradient(135deg,var(--plastic-2),var(--plastic));border-radius:4px}
-.tray{background:linear-gradient(135deg,#2a6fd0,#184f9f);border-radius:4px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
-.tray .hub{position:absolute;left:50%;top:50%;width:84%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.2) 0 9%,transparent 10%),rgba(0,0,0,.12)}
+/* Plástico translúcido */
+.pl{background:rgba(52,128,232,.34);box-shadow:inset 0 0 0 1px rgba(170,210,255,.55);border-radius:2px}
+.pl-back{background:linear-gradient(135deg,rgba(60,135,235,.55),rgba(30,95,200,.62));border-radius:5px;box-shadow:inset 0 0 0 1px rgba(170,210,255,.5)}
+.tray{background:linear-gradient(135deg,rgba(55,128,228,.72),rgba(28,88,190,.78));border-radius:5px;box-shadow:inset 0 0 0 2px rgba(190,220,255,.35)}
+.tray .hub{position:absolute;left:52%;top:50%;width:86%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35) 0 8%,rgba(0,0,0,.18) 9% 12%,transparent 13%),rgba(0,0,0,.10);box-shadow:inset 0 0 0 2px rgba(190,220,255,.25)}
 .disc{
-  position:absolute;left:50%;top:50%;width:80%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;
+  position:absolute;left:52%;top:50%;width:82%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;
   background:conic-gradient(from 20deg,#dfe7ef,#f7f2e8,#d7e9f6,#efe0f2,#e6f1df,#dfe7ef);
   box-shadow:0 2px 8px rgba(0,0,0,.35);
   -webkit-mask:radial-gradient(circle,transparent 0 7.5%,#000 8%);mask:radial-gradient(circle,transparent 0 7.5%,#000 8%);
 }
-.disc i{position:absolute;inset:16%;border-radius:50%;background:center/cover no-repeat;opacity:.92}
-.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 22%,rgba(255,255,255,.35) 23% 24%,transparent 25%),conic-gradient(from 200deg,transparent,rgba(255,255,255,.35),transparent 30%)}
-/* Tapa: el póster bajo el plástico */
-.lid{transform-origin:0 50%;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
-.lid .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px}
-.lid .front{background:var(--plastic);padding:2.2% 2.2% 2.2% 3.5%}
-.lid .front i{display:block;width:100%;height:100%;background:#15171c center/cover no-repeat;border-radius:2px}
-.lid .front::after{content:"";position:absolute;inset:0;border-radius:4px;background:linear-gradient(120deg,rgba(255,255,255,.28),rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.12));pointer-events:none}
-.lid .inside{transform:rotateY(180deg);background:linear-gradient(135deg,#2a6fd0,#184f9f)}
+.disc i{position:absolute;inset:15%;border-radius:50%;background:center/cover no-repeat;opacity:.92}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 21%,rgba(255,255,255,.4) 22% 23%,transparent 24%),conic-gradient(from 200deg,transparent,rgba(255,255,255,.4),transparent 30%)}
+/* Tapa: plástico con la portada de papel adentro */
+.lid{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:0 50%;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.lid .face{position:absolute;inset:0;border-radius:5px}
+.lid .front{backface-visibility:hidden;-webkit-backface-visibility:hidden;background:rgba(52,128,232,.42);box-shadow:inset 0 0 0 1px rgba(190,220,255,.7),inset 0 0 14px rgba(20,70,170,.35)}
+.lid .band{position:absolute;left:0;right:0;top:0;height:12.5%;border-radius:5px 5px 0 0;background:linear-gradient(180deg,rgba(150,198,255,.85),rgba(105,165,245,.75));box-shadow:inset 0 -1px 0 rgba(30,90,200,.35)}
+.lid .insert{position:absolute;left:3.2%;right:2.2%;top:13.4%;bottom:1.8%;background:#15171c center/cover no-repeat;border-radius:1px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.lid .gloss{position:absolute;inset:0;border-radius:5px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.14) 80%,rgba(255,255,255,0))}
+.lid .inside{transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:rgba(52,128,232,.5);box-shadow:inset 0 0 0 1px rgba(170,210,255,.5)}
+.b3.entreabierta .lid{transform:rotateY(-28deg)}
 .b3.abierta .lid{transform:rotateY(-176deg)}
-.b3{transition:translate .9s cubic-bezier(.3,.7,.2,1),scale .9s cubic-bezier(.3,.7,.2,1)}
 .b3.abierta{translate:22% 0;scale:.72}
 .shadow3{position:absolute;left:8%;right:8%;bottom:-24px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);filter:blur(4px)}
 
@@ -259,8 +262,8 @@ const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const poster = (p, w = "w342") => p.p ? `https://image.tmdb.org/t/p/${w}${p.p}` : "";
 const director = p => (p.a || "").split(/,| y /)[0].trim();
 
-/* Proporciones de una caja de Blu-ray: 148 × 171 × 13 mm */
-const ANCHO = 148 / 171, GROSOR = 13 / 171;
+/* Proporciones de una caja de Blu-ray: 135 × 171.5 × 13 mm */
+const ANCHO = 135 / 171.5, GROSOR = 13 / 171.5;
 
 function lomo(p, w, h){
   const fs = Math.max(9, Math.min(w * .32, h * .06, 15));
@@ -414,7 +417,7 @@ if (puedeHover) {
 
 /* ---------- Sacar una película del estante ---------- */
 const overlay = document.getElementById("overlay"), stage = document.getElementById("stage"), info = document.getElementById("info");
-const ROT_FINAL = 18;
+const ROT_FINAL = -22;   // vista desde la derecha, para ver la caja entreabierta y el disco
 let caja = null, dims = null, parallax = { x: 0, y: 0 };
 
 function tamaño3D(){
@@ -427,17 +430,20 @@ function construir3D(p){
   const img = poster(p, "w500");
   const fondo = img ? `style="background-image:url('${esc(img)}')"` : "";
   stage.innerHTML = `<div class="b3" id="b3" style="width:${W}px;height:${H}px">
-    ${cara("solid plastic", W, H, `rotateY(180deg) translateZ(${D/2}px)`)}
-    ${cara("solid tray", W - 2, H - 2, `translateZ(${-D/2 + 2}px)`, `<span class="hub"></span><span class="disc"><i ${fondo}></i></span>`)}
+    ${cara("pl-back", W, H, `rotateY(180deg) translateZ(${D/2}px)`)}
+    ${cara("tray", W - 4, H - 4, `translateZ(${-D/2 + 1.5}px)`, `<span class="hub"></span>`)}
+    ${cara("", W - 4, H - 4, `translateZ(${-D/2 + 4}px)`, `<span class="disc"><i ${fondo}></i></span>`)}
     ${cara("solid", D, H, `rotateY(-90deg) translateZ(${W/2}px)`, lomo(p, D, H))}
-    ${cara("solid plastic", D, H, `rotateY(90deg) translateZ(${W/2}px)`)}
-    ${cara("solid plastic", W, D, `rotateX(90deg) translateZ(${H/2}px)`)}
-    ${cara("solid plastic", W, D, `rotateX(-90deg) translateZ(${H/2}px)`)}
-    ${cara("", W, H, `translateZ(${D/2}px)`, `<div class="lid" style="position:absolute;inset:0;transform-style:preserve-3d"><div class="face front"><i ${fondo}></i></div><div class="face inside"></div></div>`)}
+    ${cara("pl", D, H, `rotateY(90deg) translateZ(${W/2}px)`)}
+    ${cara("pl", W, D, `rotateX(90deg) translateZ(${H/2}px)`)}
+    ${cara("pl", W, D, `rotateX(-90deg) translateZ(${H/2}px)`)}
+    ${cara("", W, H, `translateZ(${D/2}px)`, `<div class="lid"><div class="face front"><span class="band"></span><span class="insert" ${fondo}></span><span class="gloss"></span></div><div class="face inside"></div></div>`)}
     <div class="shadow3"></div></div>`;
   caja = document.getElementById("b3");
   const li = stage.querySelector(".lomo .img"); if (li) { li.style.backgroundImage = `url("${li.dataset.src}")`; li.classList.add("ok"); }
 }
+/* Al aterrizar, la caja se entreabre sola y deja ver el disco */
+function entreabrir(retraso){ clearTimeout(entreabrir.t); entreabrir.t = setTimeout(() => caja?.classList.add("entreabierta"), retraso); }
 function fichaHTML(p){
   const est = p.s ? `<div class="stars" aria-label="${p.s} de 5 estrellas">${"★".repeat(p.s)}<span class="off">${"★".repeat(5-p.s)}</span></div>` : "";
   let filas = "";
@@ -459,7 +465,7 @@ function enlazar(){
   document.getElementById("prev").onclick = () => cambiar(-1);
   document.getElementById("next").onclick = () => cambiar(1);
   const ab = document.getElementById("abrir");
-  ab.onclick = () => { const o = caja.classList.toggle("abierta"); ab.textContent = o ? "Cerrar la caja" : "Abrir la caja"; };
+  ab.onclick = () => { const o = caja.classList.toggle("abierta"); ab.textContent = o ? "Cerrar un poco" : "Abrir la caja"; };
 }
 function abrir(p, desde){
   tag.classList.remove("show");
@@ -481,6 +487,7 @@ function abrir(p, desde){
     info.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: 380, fill: "backwards", easing: "ease-out" });
   }
   caja.style.transform = pose(ROT_FINAL);
+  entreabrir(reducido ? 0 : 760);
   document.getElementById("close").focus({ preventScroll: true });
 }
 function cerrar(){
@@ -490,7 +497,8 @@ function cerrar(){
     if (r.left < rs.left + 40 || r.right > rs.right - 40) sc.scrollLeft += (r.left + r.width/2) - (rs.left + rs.width/2); }
   const fin = () => { overlay.classList.remove("open"); document.body.style.overflow = ""; spine?.classList.remove("out"); abierta = null; stage.innerHTML = ""; spine?.focus({ preventScroll: true }); };
   const s = spine?.getBoundingClientRect();
-  caja.classList.remove("abierta");
+  clearTimeout(entreabrir.t);
+  caja.classList.remove("abierta", "entreabierta");
   if (!reducido && s && s.bottom > 0 && s.top < innerHeight) {
     const f = caja.getBoundingClientRect(), k = s.height / dims.H;
     const dx = (s.left + s.width/2) - (f.left + f.width/2), dy = (s.top + s.height/2) - (f.top + f.height/2);
@@ -509,6 +517,7 @@ function cambiar(paso){
   abierta = p; construir3D(p); info.innerHTML = fichaHTML(p); enlazar();
   caja.style.transform = pose(ROT_FINAL);
   if (!reducido) caja.animate([{ transform: pose(ROT_FINAL + paso * -70), opacity: 0 }, { transform: pose(ROT_FINAL), opacity: 1 }], { duration: 480, easing: "cubic-bezier(.2,.75,.15,1)" });
+  entreabrir(reducido ? 0 : 420);
 }
 document.querySelectorAll(".scroller").forEach(sc => sc.addEventListener("click", e => {
   const el = e.target.closest(".bk"); if (!el) return;
