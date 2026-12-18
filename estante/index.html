@@ -7,7 +7,7 @@
 <meta name="description" content="El estante de xam: los libros que leo, los que he leído y los que tengo esperando.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 /* Paleta neutra: grises claros en modo claro, casi negro en modo oscuro */
 :root{
@@ -20,18 +20,12 @@
   color-scheme:light dark;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
+  :root{
     --bg:#111111; --bg-hi:#1C1C1C; --surface:#1E1E1E; --surface-2:#262626; --ink:#ECECEA; --muted:#8E8D89;
     --line:rgba(255,255,255,.10);
     --ledge:#262626; --ledge-edge:#1D1D1D; --book-shadow:rgba(0,0,0,.6);
     --overlay:rgba(14,14,14,.82);
   }
-}
-:root[data-theme="dark"]{
-  --bg:#111111; --bg-hi:#1C1C1C; --surface:#1E1E1E; --surface-2:#262626; --ink:#ECECEA; --muted:#8E8D89;
-  --line:rgba(255,255,255,.10);
-  --ledge:#262626; --ledge-edge:#1D1D1D; --book-shadow:rgba(0,0,0,.6);
-  --overlay:rgba(14,14,14,.82);
 }
 *,*::before,*::after{box-sizing:border-box}
 body{
@@ -54,7 +48,7 @@ a{color:inherit}
 /* Primera pantalla: título arriba, estante de leídos al fondo */
 .first{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .hello{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 0 24px}
-h1{margin:0;font-size:clamp(64px,15vw,150px);font-weight:800;letter-spacing:-.06em;line-height:.82;font-variation-settings:"opsz" 96}
+h1{margin:0;font-size:clamp(64px,15vw,150px);font-weight:500;letter-spacing:-.05em;line-height:.82;font-variation-settings:"opsz" 96}
 .lede{margin:16px auto 0;color:var(--muted);max-width:46ch;font-size:15px;line-height:1.55}
 .lede b{color:var(--ink);font-weight:500}
 .controls{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:30px;width:100%}
@@ -83,7 +77,7 @@ h1{margin:0;font-size:clamp(64px,15vw,150px);font-weight:800;letter-spacing:-.06
 .scroller.drag{cursor:grabbing}
 .scroller.drag .bk{pointer-events:none}
 .scroller{perspective:1700px;perspective-origin:50% 40%}
-.row{display:flex;align-items:flex-end;gap:0;width:max-content;padding:0 48px;margin:0 auto;transform-style:preserve-3d}
+.row{position:relative;display:flex;align-items:flex-end;gap:0;width:max-content;padding:0 48px;margin:0 auto;transform-style:preserve-3d}
 .ledge{height:14px;border-radius:2px;background:linear-gradient(var(--ledge),var(--ledge-edge));box-shadow:0 12px 22px -12px var(--book-shadow)}
 .hint{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--muted)}
 .first .shelf-block{padding-bottom:28px}
@@ -106,10 +100,17 @@ h1{margin:0;font-size:clamp(64px,15vw,150px);font-weight:800;letter-spacing:-.06
 
 .bk{
   position:relative;flex:none;padding:0;border:0;background:none;cursor:pointer;margin-left:-1px;
-  transform-style:preserve-3d;transform-origin:50% 100%;
-  transform:var(--rest);transition:transform .32s cubic-bezier(.2,.7,.2,1);
+  width:var(--w);transform-style:preserve-3d;transform-origin:50% 100%;
+  transform:var(--rest);transition:transform .45s cubic-bezier(.22,.8,.24,1);
 }
-.bk:hover,.bk:focus-visible{transform:translate3d(0,-28px,70px) rotateY(-30deg)}
+.sep{transition:transform .45s cubic-bezier(.22,.8,.24,1)}
+.row.hay-activa .izq{transform:translateX(calc(var(--d) * -1)) var(--rest,)}
+.row.hay-activa .der{transform:translateX(var(--d)) var(--rest,)}
+.bk.activa{transform:translateZ(40px);z-index:2}
+.obj{position:absolute;left:0;bottom:0;width:var(--w);height:100%;transform-style:preserve-3d;
+  transform-origin:var(--w) 50%;transition:transform .45s cubic-bezier(.22,.8,.24,1)}
+/* Libro activo: gira hasta mostrar la portada de frente, centrado sobre su lugar en el estante */
+.bk.activa .obj{transform:translateX(calc((var(--w) + var(--cw)) / -2)) rotateY(-90deg)}
 /* La portada vive en el costado derecho del lomo, hacia el fondo del estante */
 .cv{
   position:absolute;left:100%;top:0;height:100%;transform-origin:0 50%;transform:rotateY(90deg);
@@ -213,7 +214,7 @@ h1{margin:0;font-size:clamp(64px,15vw,150px);font-weight:800;letter-spacing:-.06
 <body>
 <main class="page">
   <section class="first">
-    <div class="wrap"><div class="top"><a href="/">← xam</a><button class="theme" id="theme" type="button">Modo claro</button></div></div>
+    <div class="wrap"><div class="top"><a href="/">← xam</a></div></div>
     <div class="wrap hello">
       <h1>Lecturas</h1>
       <p class="lede" id="lede">Cargando el estante…</p>
@@ -311,6 +312,7 @@ document.getElementById("lede").innerHTML =
    Leídos: lo más antiguo a la izquierda, lo de hoy a la derecha; arranca en el presente.
    Cada grupo (Antes, 2024, 2025, 2026, Ahora) cierra con un separador a su derecha. */
 let filtro = "todos", q = "";
+const activas = new Map();     // fila -> índice del libro de frente
 const norm = s => (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const coincide = b => !q || norm(b.t + " " + b.a).includes(norm(q));
 
@@ -346,9 +348,9 @@ function pintarEstante(nombre, grupos){
   sc.firstElementChild.innerHTML = grupos.map(g => g.libros.map(b => {
     const w = Math.max(innerWidth < 520 ? 16 : 26, Math.round(base * b.look.grosor)), h = Math.round(base * b.look.alto);
     const r = hash(b.t), giro = -((r >> 3) % 10), recargado = r % 13 === 0 ? " rotate(-3.5deg)" : "";
-    return `<button class="bk${b === abierto ? " out" : ""}" data-id="${b.id}" style="width:${w}px;height:${h}px;--rest:rotateY(${giro}deg)${recargado}" aria-label="${esc(b.t)}, ${esc(b.a)}">
-      <span class="cv" style="width:${Math.round(h * .66)}px;--c:${b.look.c}"></span>
-      ${b.e === "leyendo" ? '<span class="ribbon"></span>' : ""}${b.e === "librero" && esNuevo(b) ? '<span class="badge">Nuevo</span>' : ""}${lomo(b, w, h)}</button>`;
+    return `<button class="bk${b === abierto ? " out" : ""}" data-id="${b.id}" style="--w:${w}px;--cw:${Math.round(h * .66)}px;height:${h}px;--rest:rotateY(${giro}deg)${recargado}" aria-label="${esc(b.t)}, ${esc(b.a)}">
+      <span class="obj"><span class="cv" style="width:${Math.round(h * .66)}px;--c:${b.look.c}"></span>
+      ${b.e === "leyendo" ? '<span class="ribbon"></span>' : ""}${lomo(b, w, h)}</span>${b.e === "librero" && esNuevo(b) ? '<span class="badge">Nuevo</span>' : ""}</button>`;
   }).join("") + (g.corto ? `<div class="sep" style="width:${sepW}px;height:${Math.round(base * .64)}px"><span>${esc(g.corto)}</span><small>${g.libros.length}</small></div>` : "")).join("");
   // Arrancar en el presente (extremo derecho) y conservar la posición al redibujar
   sc.scrollLeft = sc.scrollWidth - sc.clientWidth - desdeDerecha;
@@ -374,6 +376,7 @@ const io = new IntersectionObserver(ents => ents.forEach(en => {
 function cargarLomos(root = document){ root.querySelectorAll(".sp-img:not(.ok)").forEach(el => io.observe(el)); }
 
 function render(){
+  activas.clear();
   const a = pintarEstante("leidos", gruposLeidos());
   const b = pintarEstante("librero", gruposLibrero());
   document.getElementById("n-leidos").textContent = `${a.length} libros`;
@@ -423,20 +426,6 @@ document.querySelectorAll(".scroller").forEach(sc => {
   sc.addEventListener("click", e => { if (movido) { e.stopPropagation(); e.preventDefault(); movido = false; } }, true);
 });
 
-/* ---------- Tema claro / oscuro (para comparar) ---------- */
-const temaBtn = document.getElementById("theme");
-const oscuroSistema = matchMedia("(prefers-color-scheme: dark)");
-function temaActual(){ return document.documentElement.dataset.theme || (oscuroSistema.matches ? "dark" : "light"); }
-function pintarTema(){ temaBtn.textContent = temaActual() === "dark" ? "Modo claro" : "Modo oscuro"; }
-try { const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t; } catch {}
-pintarTema();
-temaBtn.addEventListener("click", () => {
-  const t = temaActual() === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = t;
-  try { localStorage.setItem("tema", t); } catch {}
-  pintarTema();
-});
-
 /* ---------- Etiqueta al pasar el cursor ---------- */
 const tag = document.getElementById("tag");
 const puedeHover = matchMedia("(hover:hover)").matches;
@@ -445,17 +434,56 @@ function textoEtiqueta(b){
   const cuando = b.e === "leyendo" ? `Leyendo desde el ${fecha(b.d0, false)}` : b.e === "librero" ? "En mi librero" : b.d1 ? `Leído en ${b.d1.slice(0,4)}` : "Leído antes del registro";
   return `<b>${esc(b.t)}</b><i>${esc(b.a)}</i><small>${[est, cuando].filter(Boolean).join(" · ")}</small>`;
 }
-if (puedeHover) {
-  document.addEventListener("pointerover", e => {
-    const el = e.target.closest(".bk"); if (!el || abierto) return;
-    const b = LIBROS[+el.dataset.id]; tag.innerHTML = textoEtiqueta(b);
-    const r = el.getBoundingClientRect(), tw = tag.offsetWidth, th = tag.offsetHeight;
-    tag.style.left = Math.max(12, Math.min(innerWidth - tw - 12, r.left + r.width/2 - tw/2)) + "px";
-    tag.style.top = Math.max(12, r.top - th - 26) + "px";
-    tag.classList.add("show");
-  });
-  document.addEventListener("pointerout", e => { if (e.target.closest?.(".bk")) tag.classList.remove("show"); });
+function mostrarEtiqueta(el){
+  tag.innerHTML = textoEtiqueta(LIBROS[+el.dataset.id]);
+  const r = el.getBoundingClientRect(), tw = tag.offsetWidth, th = tag.offsetHeight;
+  const cx = r.left + el.offsetWidth / 2;
+  tag.style.left = Math.max(12, Math.min(innerWidth - tw - 12, cx - tw/2)) + "px";
+  tag.style.top = Math.max(12, r.top - th - 24) + "px";
+  tag.classList.add("show");
 }
+
+/* ---------- Pasar el cursor por los libros ----------
+   El libro bajo el cursor gira de frente desde su centro y los vecinos se apartan la mitad a cada lado.
+   Calculamos nosotros cuál está bajo el cursor (con las posiciones sin mover), así nada brinca. */
+function activar(row, idx){
+  const piezas = [...row.children];
+  if (activas.get(row) === idx) return;
+  activas.set(row, idx);
+  if (idx == null) { row.classList.remove("hay-activa"); piezas.forEach(el => el.classList.remove("activa", "izq", "der")); tag.classList.remove("show"); return; }
+  const act = piezas[idx];
+  const d = (parseFloat(act.style.getPropertyValue("--cw")) - act.offsetWidth) / 2 + 8;
+  row.style.setProperty("--d", d + "px");
+  row.classList.add("hay-activa");
+  piezas.forEach((el, i) => { el.classList.toggle("activa", i === idx); el.classList.toggle("izq", i < idx); el.classList.toggle("der", i > idx); });
+  mostrarEtiqueta(act);
+}
+function piezaBajo(row, clientX){
+  const x = clientX - row.getBoundingClientRect().left;
+  const piezas = [...row.children], actual = activas.get(row);
+  if (actual != null) {
+    const a = piezas[actual], c = a.offsetLeft + a.offsetWidth / 2, mitad = parseFloat(a.style.getPropertyValue("--cw")) / 2;
+    if (Math.abs(x - c) <= mitad) return actual;
+    const d = parseFloat(row.style.getPropertyValue("--d")) || 0;
+    for (let i = 0; i < piezas.length; i++) {
+      const el = piezas[i]; if (i === actual) continue;
+      const izq = el.offsetLeft + (i < actual ? -d : d);
+      if (x >= izq && x < izq + el.offsetWidth) return el.classList.contains("bk") ? i : actual;
+    }
+    return actual;
+  }
+  for (let i = 0; i < piezas.length; i++) {
+    const el = piezas[i];
+    if (x >= el.offsetLeft && x < el.offsetLeft + el.offsetWidth) return el.classList.contains("bk") ? i : null;
+  }
+  return null;
+}
+if (puedeHover) document.querySelectorAll(".scroller").forEach(sc => {
+  const row = sc.firstElementChild;
+  sc.addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || abierto || sc.classList.contains("drag")) return; activar(row, piezaBajo(row, e.clientX)); });
+  sc.addEventListener("pointerleave", () => activar(row, null));
+  sc.addEventListener("scroll", () => activar(row, null), { passive: true });
+});
 
 /* ---------- Sacar un libro del estante ---------- */
 const overlay = document.getElementById("overlay"), stage = document.getElementById("stage"), info = document.getElementById("info");
@@ -511,17 +539,19 @@ function abrir(b, desde){
   document.body.style.overflow = "hidden";
   const spine = desde || document.querySelector(`.bk[data-id="${b.id}"]`);
   if (spine && !reducido) {
-    spine.classList.add("out");
     const s = spine.getBoundingClientRect(), f = book3.getBoundingClientRect();
     const k = s.height / dims.H;
+    const deFrente = spine.classList.contains("activa");
     const dx = (s.left + s.width/2) - (f.left + f.width/2), dy = (s.top + s.height/2) - (f.top + f.height/2);
     book3.animate([
-      { transform: `translate(${dx}px,${dy}px) scale(${k}) rotateY(90deg)` },
+      { transform: `translate(${dx}px,${dy}px) scale(${k}) rotateY(${deFrente ? 0 : 90}deg)` },
       { transform: `translate(${dx*.35}px,${dy*.35 - 40}px) scale(${(k+1)/2}) rotateY(60deg)`, offset: .45 },
       { transform: pose(ROT_FINAL) },
     ], { duration: 820, easing: "cubic-bezier(.2,.75,.15,1)" });
     info.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: 380, fill: "backwards", easing: "ease-out" });
-  } else spine?.classList.add("out");
+  }
+  spine?.classList.add("out");
+  document.querySelectorAll(".row").forEach(r => activar(r, null));
   book3.style.transform = pose(ROT_FINAL);
   document.getElementById("close").focus({ preventScroll: true });
 }
@@ -563,7 +593,8 @@ function enlazarNav(){
 }
 
 document.querySelectorAll(".scroller").forEach(sc => sc.addEventListener("click", e => {
-  const el = e.target.closest(".bk"); if (!el) return;
+  const row = sc.firstElementChild, idx = activas.get(row);
+  const el = idx != null ? row.children[idx] : e.target.closest(".bk"); if (!el?.classList.contains("bk")) return;
   orden = ordenes[sc.dataset.shelf]; abrir(LIBROS[+el.dataset.id], el);
 }));
 document.getElementById("close").addEventListener("click", cerrar);

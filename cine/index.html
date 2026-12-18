@@ -7,7 +7,7 @@
 <meta name="description" content="La videoteca de xam: las películas que he visto y las que tengo pendientes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 /* Paleta neutra: grises claros en modo claro, casi negro en modo oscuro */
 :root{
@@ -21,18 +21,12 @@
   color-scheme:light dark;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
+  :root{
     --bg:#111111; --bg-hi:#1C1C1C; --surface:#1E1E1E; --surface-2:#262626; --ink:#ECECEA; --muted:#8E8D89;
     --line:rgba(255,255,255,.10);
     --ledge:#262626; --ledge-edge:#1D1D1D; --book-shadow:rgba(0,0,0,.6);
     --overlay:rgba(14,14,14,.82);
   }
-}
-:root[data-theme="dark"]{
-  --bg:#111111; --bg-hi:#1C1C1C; --surface:#1E1E1E; --surface-2:#262626; --ink:#ECECEA; --muted:#8E8D89;
-  --line:rgba(255,255,255,.10);
-  --ledge:#262626; --ledge-edge:#1D1D1D; --book-shadow:rgba(0,0,0,.6);
-  --overlay:rgba(14,14,14,.82);
 }
 *,*::before,*::after{box-sizing:border-box}
 body{
@@ -54,7 +48,7 @@ a{color:inherit}
 
 .first{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .hello{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 0 24px}
-h1{margin:0;font-size:clamp(64px,15vw,150px);font-weight:800;letter-spacing:-.06em;line-height:.82;font-variation-settings:"opsz" 96}
+h1{margin:0;font-size:clamp(64px,15vw,150px);font-weight:500;letter-spacing:-.05em;line-height:.82;font-variation-settings:"opsz" 96}
 .lede{margin:16px auto 0;color:var(--muted);max-width:46ch;font-size:15px;line-height:1.55}
 .lede b{color:var(--ink);font-weight:500}
 .controls{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:30px;width:100%}
@@ -230,7 +224,7 @@ h1{margin:0;font-size:clamp(64px,15vw,150px);font-weight:800;letter-spacing:-.06
 <body>
 <main class="page">
   <section class="first">
-    <div class="wrap"><div class="top"><a href="/">← xam</a><button class="theme" id="theme" type="button">Modo claro</button></div></div>
+    <div class="wrap"><div class="top"><a href="/">← xam</a></div></div>
     <div class="wrap hello">
       <h1>Películas</h1>
       <p class="lede" id="lede">Cargando la videoteca…</p>
@@ -406,20 +400,6 @@ document.querySelectorAll(".scroller").forEach(sc => {
   });
   addEventListener("pointerup", () => { if (!arrastrando) return; arrastrando = false; setTimeout(() => sc.classList.remove("drag"), 0); });
   sc.addEventListener("click", e => { if (movido) { e.stopPropagation(); e.preventDefault(); movido = false; } }, true);
-});
-
-/* ---------- Tema ---------- */
-const temaBtn = document.getElementById("theme");
-const oscuroSistema = matchMedia("(prefers-color-scheme: dark)");
-const temaActual = () => document.documentElement.dataset.theme || (oscuroSistema.matches ? "dark" : "light");
-const pintarTema = () => temaBtn.textContent = temaActual() === "dark" ? "Modo claro" : "Modo oscuro";
-try { const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t; } catch {}
-pintarTema();
-temaBtn.addEventListener("click", () => {
-  const t = temaActual() === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = t;
-  try { localStorage.setItem("tema", t); } catch {}
-  pintarTema();
 });
 
 /* ---------- Etiqueta ---------- */
