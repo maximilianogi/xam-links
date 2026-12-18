@@ -135,7 +135,7 @@ a:focus-visible,button:focus-visible,.search:focus-visible,summary:focus-visible
 .more:hover{background:var(--surface)}
 
 /* Botón para volver arriba */
-.to-top{position:fixed;right:max(16px,calc(50vw - 380px + 16px));bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:20;
+.to-top{position:fixed;right:max(16px,calc(50vw - 380px + 16px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:20;
   width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--ink);color:var(--bg);
   display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);
   opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
@@ -144,18 +144,17 @@ a:focus-visible,button:focus-visible,.search:focus-visible,summary:focus-visible
 @media (prefers-reduced-motion: reduce){.to-top{transition:none}}
 
 /* Botón para cambiar de vista */
-.vista{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;
-  display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;text-decoration:none;
-  font-size:13px;font-weight:500;color:var(--ink);background:color-mix(in srgb,var(--surface) 88%,transparent);
-  border:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.vista:hover{background:var(--surface)}
-.vista:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
-.vista svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.vista{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-size:13px;transition:color .15s}
+.vista:hover{color:var(--ink)}
+.vista:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.vista svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.top-r{display:inline-flex;align-items:center;gap:16px}
+@media (max-width:520px){.top-r #updated{display:none}}
 </style>
 </head>
 <body>
 <main class="page">
-  <div class="top"><a href="/">← xam</a><span id="updated"></span></div>
+  <div class="top"><a href="/">← xam</a><span class="top-r"><span id="updated"></span><a class="vista" href="/libros/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 20V6h3v14M9 20V4h3v16M13.5 20l2.5-13 3 .6-2.4 12.4"/></svg>Ver estante</a></span></div>
 
   <h1>Mi librero</h1>
   <p class="lede" id="lede"></p>
@@ -192,7 +191,6 @@ a:focus-visible,button:focus-visible,.search:focus-visible,summary:focus-visible
   <p class="foot">Registro personal de xam. Las calificaciones son a gusto propio.</p>
 </main>
 
-<a class="vista" href="/libros/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 20V6h3v14M9 20V4h3v16M13.5 20l2.5-13 3 .6-2.4 12.4"/></svg>Ver estante</a>
 
 <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
 

@@ -215,19 +215,16 @@ h1{margin:0;font-size:clamp(52px,13vw,136px);font-weight:500;letter-spacing:-.05
 }
 
 /* Botón para cambiar de vista */
-.vista{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;
-  display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;text-decoration:none;
-  font-size:13px;font-weight:500;color:var(--ink);background:color-mix(in srgb,var(--surface) 88%,transparent);
-  border:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.vista:hover{background:var(--surface)}
-.vista:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
-.vista svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.vista{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-size:13px;transition:color .15s}
+.vista:hover{color:var(--ink)}
+.vista:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.vista svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
 <main class="page">
   <section class="first">
-    <div class="wrap"><div class="top"><a href="/">← xam</a></div></div>
+    <div class="wrap"><div class="top"><a href="/">← xam</a><a class="vista" href="/libros/lista/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg>Ver en lista</a></div></div>
     <div class="wrap hello">
       <h1>Mi librero</h1>
       <p class="lede" id="lede">Cargando el estante…</p>
@@ -259,7 +256,6 @@ h1{margin:0;font-size:clamp(52px,13vw,136px);font-weight:500;letter-spacing:-.05
   </section>
 </main>
 
-<a class="vista" href="/libros/lista/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg>Ver en lista</a>
 
 <div class="tag" id="tag" aria-hidden="true"></div>
 
@@ -321,7 +317,7 @@ function lomo(b, w, h){
 const leidos = LIBROS.filter(b => b.e === "leido");
 const esteAño = String(new Date().getFullYear());
 document.getElementById("lede").innerHTML =
-  `<b>${leidos.length} libros leídos</b>, ${leidos.filter(b => (b.d1||"").startsWith(esteAño)).length} en ${esteAño}. ${matchMedia("(hover:hover)").matches ? "Pasa el cursor por los lomos o toca uno para sacarlo del estante." : "Desliza por el estante y toca el libro de frente para abrirlo."}`;
+  `<b>${leidos.length} libros leídos</b>, ${leidos.filter(b => (b.d1||"").startsWith(esteAño)).length} en ${esteAño}. ${matchMedia("(hover:hover)").matches ? "Pasa el cursor por los lomos o toca uno para sacarlo del estante." : ""}`;
 
 /* ---------- Estantes ----------
    Leídos: lo más antiguo a la izquierda, lo de hoy a la derecha; arranca en el presente.
@@ -456,6 +452,8 @@ function mostrarEtiqueta(el){
   tag.style.left = Math.max(12, Math.min(innerWidth - tw - 12, cx - tw/2)) + "px";
   tag.style.top = Math.max(12, r.top - th - 24) + "px";
   tag.classList.add("show");
+  // En celular la etiqueta se esconde sola si no haces nada
+  if (!puedeHover) { clearTimeout(mostrarEtiqueta.t); mostrarEtiqueta.t = setTimeout(() => tag.classList.remove("show"), 2500); }
 }
 
 /* ---------- Pasar el cursor por los libros ----------
