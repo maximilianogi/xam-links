@@ -77,7 +77,7 @@ h1{margin:0;font-size:clamp(64px,15vw,150px);font-weight:800;letter-spacing:-.06
 .scroller::-webkit-scrollbar{display:none}
 .scroller.drag{cursor:grabbing}
 .scroller.drag .bk{pointer-events:none}
-.row{display:flex;align-items:flex-end;gap:0;width:max-content;padding:0 48px;margin:0 auto;transform-style:preserve-3d}
+.row{position:relative;display:flex;align-items:flex-end;gap:0;width:max-content;padding:0 48px;margin:0 auto;transform-style:preserve-3d}
 .ledge{height:14px;border-radius:2px;background:linear-gradient(var(--ledge),var(--ledge-edge));box-shadow:0 12px 22px -12px var(--book-shadow)}
 .hint{display:flex;justify-content:space-between;margin-top:12px;font-size:13px;color:var(--muted)}
 .first .shelf-block{padding-bottom:28px}
@@ -101,22 +101,23 @@ h1{margin:0;font-size:clamp(64px,15vw,150px);font-weight:800;letter-spacing:-.06
   position:relative;flex:none;padding:0;border:0;background:none;cursor:pointer;margin-left:-1px;
   width:var(--w);transform-style:preserve-3d;transform-origin:50% 100%;
   transform:var(--rest);
-  transition:width .42s cubic-bezier(.25,.8,.25,1),transform .42s cubic-bezier(.25,.8,.25,1),margin .42s;
+  transition:transform .45s cubic-bezier(.22,.8,.24,1);
 }
+.sep{transition:transform .45s cubic-bezier(.22,.8,.24,1)}
+.row.hay-activa .izq{transform:translateX(calc(var(--d) * -1)) var(--rest,)}
+.row.hay-activa .der{transform:translateX(var(--d)) var(--rest,)}
+.bk.activa{transform:translateZ(40px);z-index:2}
 .obj{position:absolute;left:0;bottom:0;width:var(--w);height:100%;transform-style:preserve-3d;
-  transform-origin:var(--w) 50%;transition:transform .42s cubic-bezier(.25,.8,.25,1)}
-/* Al pasar el cursor: la caja se abre espacio y gira hasta mostrar el póster de frente */
-@media (hover:hover){
-  .bk:hover,.bk:focus-visible{width:var(--cw);margin:0 10px;transform:translateZ(30px)}
-  .bk:hover .obj,.bk:focus-visible .obj{transform:translateX(calc(var(--w) * -1)) rotateY(-90deg)}
-}
+  transform-origin:var(--w) 50%;transition:transform .45s cubic-bezier(.22,.8,.24,1)}
+/* Caja activa: gira hasta mostrar el póster de frente, centrada sobre su lugar en el estante */
+.bk.activa .obj{transform:translateX(calc((var(--w) + var(--cw)) / -2)) rotateY(-90deg)}
 .bk.out{visibility:hidden}
 .bk:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
 
 /* Lomo de la caja: plástico azul, banda superior con el año y la tira del póster */
 .lomo{
   position:relative;display:block;width:var(--w);height:var(--h);overflow:hidden;
-  border-radius:3px;background:linear-gradient(90deg,var(--plastic),var(--plastic-2) 45%,var(--plastic));
+  border-radius:calc(var(--w) * .2);background:linear-gradient(90deg,var(--plastic),var(--plastic-2) 45%,var(--plastic));
   box-shadow:inset 1px 0 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(0,0,0,.25),0 2px 6px -2px var(--book-shadow);
 }
 .lomo .band{position:absolute;left:0;right:0;top:0;height:11%;background:linear-gradient(90deg,#4f8fe8,#7db1f4 45%,#4f8fe8);display:flex;align-items:center;justify-content:center;color:#fff;font-size:calc(var(--w)*.3);font-weight:800;letter-spacing:.02em}
@@ -138,10 +139,10 @@ h1{margin:0;font-size:clamp(64px,15vw,150px);font-weight:800;letter-spacing:-.06
 /* El costado derecho de la caja es la portada (póster) */
 .cv{
   position:absolute;left:100%;top:0;height:100%;transform-origin:0 50%;transform:rotateY(90deg);
-  backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:0 4px 4px 0;
-  background:var(--plastic);padding:3%;box-shadow:inset 6px 0 10px -4px rgba(0,0,0,.35);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:0 calc(var(--cw) * .045) calc(var(--cw) * .045) 0;
+  background:linear-gradient(135deg,#5b9bf0,#2f74d6);padding:3% 3% 2% 3%;box-shadow:inset 6px 0 10px -4px rgba(0,0,0,.35);
 }
-.cv i{display:block;width:100%;height:100%;background:#15171c center/cover no-repeat;border-radius:1px}
+.cv i{display:block;width:100%;height:100%;background:#15171c center/cover no-repeat;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
 
 /* Etiqueta */
 .tag{position:fixed;z-index:20;pointer-events:none;max-width:260px;background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;box-shadow:0 12px 30px -12px rgba(0,0,0,.4);opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s}
@@ -162,8 +163,8 @@ h1{margin:0;font-size:clamp(64px,15vw,150px);font-weight:800;letter-spacing:-.06
 .b3 .solid{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 /* Plástico translúcido */
 .pl{background:rgba(52,128,232,.34);box-shadow:inset 0 0 0 1px rgba(170,210,255,.55);border-radius:2px}
-.pl-back{background:linear-gradient(135deg,rgba(60,135,235,.55),rgba(30,95,200,.62));border-radius:5px;box-shadow:inset 0 0 0 1px rgba(170,210,255,.5)}
-.tray{background:linear-gradient(135deg,rgba(55,128,228,.72),rgba(28,88,190,.78));border-radius:5px;box-shadow:inset 0 0 0 2px rgba(190,220,255,.35)}
+.pl-back{background:linear-gradient(135deg,rgba(60,135,235,.55),rgba(30,95,200,.62));border-radius:var(--r);box-shadow:inset 0 0 0 1px rgba(170,210,255,.5)}
+.tray{background:linear-gradient(135deg,rgba(55,128,228,.72),rgba(28,88,190,.78));border-radius:var(--r);box-shadow:inset 0 0 0 2px rgba(190,220,255,.35)}
 .tray .hub{position:absolute;left:52%;top:50%;width:86%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35) 0 8%,rgba(0,0,0,.18) 9% 12%,transparent 13%),rgba(0,0,0,.10);box-shadow:inset 0 0 0 2px rgba(190,220,255,.25)}
 .disc{
   position:absolute;left:52%;top:50%;width:82%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;
@@ -177,11 +178,11 @@ h1{margin:0;font-size:clamp(64px,15vw,150px);font-weight:800;letter-spacing:-.06
   background:radial-gradient(circle,transparent 0 17%,rgba(255,255,255,.55) 17.5% 18%,transparent 18.5%),conic-gradient(from 210deg,transparent,rgba(255,255,255,.28),transparent 25%,transparent 55%,rgba(255,255,255,.18),transparent 75%)}
 /* Tapa: plástico con la portada de papel adentro */
 .lid{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:0 50%;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
-.lid .face{position:absolute;inset:0;border-radius:5px}
+.lid .face{position:absolute;inset:0;border-radius:var(--r)}
 .lid .front{backface-visibility:hidden;-webkit-backface-visibility:hidden;background:rgba(52,128,232,.42);box-shadow:inset 0 0 0 1px rgba(190,220,255,.7),inset 0 0 14px rgba(20,70,170,.35)}
-.lid .band{position:absolute;left:0;right:0;top:0;height:12.5%;border-radius:5px 5px 0 0;background:linear-gradient(180deg,rgba(150,198,255,.85),rgba(105,165,245,.75));box-shadow:inset 0 -1px 0 rgba(30,90,200,.35)}
+.lid .band{position:absolute;left:0;right:0;top:0;height:12.5%;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(180deg,rgba(150,198,255,.85),rgba(105,165,245,.75));box-shadow:inset 0 -1px 0 rgba(30,90,200,.35)}
 .lid .insert{position:absolute;left:3.2%;right:2.2%;top:13.4%;bottom:1.8%;background:#15171c center/cover no-repeat;border-radius:1px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
-.lid .gloss{position:absolute;inset:0;border-radius:5px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.14) 80%,rgba(255,255,255,0))}
+.lid .gloss{position:absolute;inset:0;border-radius:var(--r);pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.14) 80%,rgba(255,255,255,0))}
 .lid .inside{transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:rgba(52,128,232,.5);box-shadow:inset 0 0 0 1px rgba(170,210,255,.5)}
 .b3.entreabierta .lid{transform:rotateY(-28deg)}
 .b3.abierta .lid{transform:rotateY(-176deg)}
@@ -290,6 +291,7 @@ document.getElementById("lede").innerHTML =
 
 /* ---------- Estantes ---------- */
 let filtro = "todas", q = "";
+const activas = new Map();     // fila -> índice de la caja de frente
 const norm = s => (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const coincide = p => !q || norm(p.t + " " + (p.a||"")).includes(norm(q));
 
@@ -344,6 +346,7 @@ const io = new IntersectionObserver(ents => ents.forEach(en => {
 }), { rootMargin: "300px 900px" });
 
 function render(){
+  activas.clear();
   const a = pintarEstante("vistas", gruposVistas());
   const b = pintarEstante("porver", gruposPorVer());
   document.getElementById("n-vistas").textContent = `${a.length} películas`;
@@ -407,21 +410,60 @@ temaBtn.addEventListener("click", () => {
 
 /* ---------- Etiqueta ---------- */
 const puedeHover = matchMedia("(hover:hover)").matches;
+
+/* ---------- Pasar el cursor por las cajas ----------
+   La caja bajo el cursor gira de frente desde su centro y las vecinas se apartan la mitad a cada lado.
+   Calculamos nosotros cuál está bajo el cursor (con las posiciones sin mover), así nada brinca. */
+function activar(row, idx){
+  const piezas = [...row.children];
+  if (activas.get(row) === idx) return;
+  activas.set(row, idx);
+  if (idx == null) { row.classList.remove("hay-activa"); piezas.forEach(el => el.classList.remove("activa", "izq", "der")); tag.classList.remove("show"); return; }
+  const act = piezas[idx];
+  const d = (parseFloat(act.style.getPropertyValue("--cw")) - act.offsetWidth) / 2 + 8;
+  row.style.setProperty("--d", d + "px");
+  row.classList.add("hay-activa");
+  piezas.forEach((el, i) => { el.classList.toggle("activa", i === idx); el.classList.toggle("izq", i < idx); el.classList.toggle("der", i > idx); });
+  mostrarEtiqueta(act);
+}
+function piezaBajo(row, clientX){
+  const x = clientX - row.getBoundingClientRect().left;
+  const piezas = [...row.children], actual = activas.get(row);
+  if (actual != null) {
+    const a = piezas[actual], c = a.offsetLeft + a.offsetWidth / 2, mitad = parseFloat(a.style.getPropertyValue("--cw")) / 2;
+    if (Math.abs(x - c) <= mitad) return actual;                     // sigue sobre el póster de frente
+    const d = parseFloat(row.style.getPropertyValue("--d")) || 0;
+    for (let i = 0; i < piezas.length; i++) {                          // posición visual de las vecinas
+      const el = piezas[i]; if (i === actual) continue;
+      const izq = el.offsetLeft + (i < actual ? -d : d);
+      if (x >= izq && x < izq + el.offsetWidth) return el.classList.contains("bk") ? i : actual;
+    }
+    return actual;                                                      // en un hueco: se queda la actual
+  }
+  for (let i = 0; i < piezas.length; i++) {
+    const el = piezas[i];
+    if (x >= el.offsetLeft && x < el.offsetLeft + el.offsetWidth) return el.classList.contains("bk") ? i : null;
+  }
+  return null;
+}
+if (puedeHover) document.querySelectorAll(".scroller").forEach(sc => {
+  const row = sc.firstElementChild;
+  sc.addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || abierta || sc.classList.contains("drag")) return; activar(row, piezaBajo(row, e.clientX)); });
+  sc.addEventListener("pointerleave", () => activar(row, null));
+  sc.addEventListener("scroll", () => activar(row, null), { passive: true });
+});
 function textoEtiqueta(p){
   const est = p.s ? "★".repeat(p.s) + "☆".repeat(5 - p.s) : "";
   const cuando = p.e === "por_ver" ? "Por ver" : p.d1 ? `Vista en ${p.d1.slice(0,4)}` : "Vista antes del registro";
   return `<b>${esc(p.t)}</b><i>${esc([p.a, p.y].filter(Boolean).join(" · "))}</i><small>${[est, cuando].filter(Boolean).join(" · ")}</small>`;
 }
-if (puedeHover) {
-  document.addEventListener("pointerover", e => {
-    const el = e.target.closest(".bk"); if (!el || abierta) return;
-    tag.innerHTML = textoEtiqueta(PELIS[+el.dataset.id]);
-    const r = el.getBoundingClientRect(), tw = tag.offsetWidth, th = tag.offsetHeight;
-    tag.style.left = Math.max(12, Math.min(innerWidth - tw - 12, r.left + r.width/2 - tw/2)) + "px";
-    tag.style.top = Math.max(12, r.top - th - 34) + "px";
-    tag.classList.add("show");
-  });
-  document.addEventListener("pointerout", e => { if (e.target.closest?.(".bk")) tag.classList.remove("show"); });
+function mostrarEtiqueta(el){
+  tag.innerHTML = textoEtiqueta(PELIS[+el.dataset.id]);
+  const r = el.getBoundingClientRect(), tw = tag.offsetWidth, th = tag.offsetHeight;
+  const cx = r.left + el.offsetWidth / 2;
+  tag.style.left = Math.max(12, Math.min(innerWidth - tw - 12, cx - tw/2)) + "px";
+  tag.style.top = Math.max(12, r.top - th - 24) + "px";
+  tag.classList.add("show");
 }
 
 /* ---------- Sacar una película del estante ---------- */
@@ -438,7 +480,7 @@ function construir3D(p){
   const cara = (cls, w, h, t, extra = "") => `<div class="f ${cls}" style="width:${w}px;height:${h}px;margin:${-h/2}px 0 0 ${-w/2}px;transform:${t}">${extra}</div>`;
   const img = poster(p, "w500");
   const fondo = img ? `style="background-image:url('${esc(img)}')"` : "";
-  stage.innerHTML = `<div class="b3" id="b3" style="width:${W}px;height:${H}px">
+  stage.innerHTML = `<div class="b3" id="b3" style="width:${W}px;height:${H}px;--r:${Math.round(W * .045)}px">
     ${cara("pl-back", W, H, `rotateY(180deg) translateZ(${D/2}px)`)}
     ${cara("tray", W - 4, H - 4, `translateZ(${-D/2 + 1.5}px)`, `<span class="hub"></span>`)}
     ${cara("", W - 4, H - 4, `translateZ(${-D/2 + 4}px)`, `<span class="disc"><i ${fondo}></i></span>`)}
@@ -483,11 +525,10 @@ function abrir(p, desde){
   overlay.classList.add("open");
   document.body.style.overflow = "hidden";
   const spine = desde || document.querySelector(`.bk[data-id="${p.id}"]`);
-  spine?.classList.add("out");
   if (spine && !reducido) {
     const s = spine.getBoundingClientRect(), f = caja.getBoundingClientRect();
     const k = s.height / dims.H;
-    const deFrente = spine.matches(":hover");
+    const deFrente = spine.classList.contains("activa");
     const dx = (s.left + s.width/2) - (f.left + f.width/2), dy = (s.top + s.height/2) - (f.top + f.height/2);
     caja.animate([
       { transform: `translate(${dx}px,${dy}px) scale(${k}) rotateY(${deFrente ? 0 : 90}deg)` },
@@ -496,6 +537,8 @@ function abrir(p, desde){
     ], { duration: 820, easing: "cubic-bezier(.2,.75,.15,1)" });
     info.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: 380, fill: "backwards", easing: "ease-out" });
   }
+  spine?.classList.add("out");
+  document.querySelectorAll(".row").forEach(r => activar(r, null));
   caja.style.transform = pose(ROT_FINAL);
   entreabrir(reducido ? 0 : 760);
   document.getElementById("close").focus({ preventScroll: true });
@@ -530,7 +573,8 @@ function cambiar(paso){
   entreabrir(reducido ? 0 : 420);
 }
 document.querySelectorAll(".scroller").forEach(sc => sc.addEventListener("click", e => {
-  const el = e.target.closest(".bk"); if (!el) return;
+  const row = sc.firstElementChild, idx = activas.get(row);
+  const el = idx != null ? row.children[idx] : e.target.closest(".bk"); if (!el?.classList.contains("bk")) return;
   orden = ordenes[sc.dataset.shelf]; abrir(PELIS[+el.dataset.id], el);
 }));
 document.getElementById("close").addEventListener("click", cerrar);
