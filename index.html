@@ -129,13 +129,61 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--ink);outline-offs
 }
 .toast.show{opacity:1}
 @media (prefers-reduced-motion: reduce){.toast{transition:none}}
+
+/* ================= Computadora: dos columnas ================= */
+@media (min-width:960px){
+  body{font-size:17px}
+  .page{
+    max-width:1160px;padding:48px 48px 64px;
+    display:grid;grid-template-columns:420px minmax(0,1fr);column-gap:72px;align-items:start;
+  }
+  /* Izquierda: foto, nombre y redes, fija mientras deslizas */
+  .intro{position:sticky;top:48px}
+  .hero{border-radius:28px 28px 0 0}
+  .name{font-size:156px}
+  .bio{font-size:18px}
+  /* Derecha: el contenido con espacio para respirar */
+  .content{padding-top:8px;max-width:640px}
+  .brands{margin:0;padding:28px}
+  .brands h2{font-size:30px}
+  .brands p{font-size:16px}
+  .tiles,.recent,.rows{margin-left:0;margin-right:0}
+  .tiles{gap:14px;margin-top:14px}
+  .tile{min-height:220px;padding:20px;border-radius:22px}
+  .tile strong{font-size:22px}
+  .tile .now{font-size:15px}
+  .stack{height:84px}
+  .stack img{width:56px;height:84px}
+  .stack img + img{margin-left:-20px}
+  .section-title{margin:40px 4px 12px;font-size:16px}
+  .recent{gap:14px}
+  .recent a{border-radius:22px}
+  .recent .txt{padding:14px 16px 16px}
+  .recent .ttl{font-size:15px}
+  .rows{margin-top:14px;border-radius:22px}
+  .rows > *{padding:18px 20px}
+  .projects{margin-top:0}
+  .foot{margin:48px 4px 0}
+  @media (hover:hover){
+    .tile,.recent a,.rows a{transition:background-color .15s}
+    .tile:hover .go{color:var(--ink)}
+  }
+}
+/* Pantallas bajitas: la columna izquierda no se queda fija para no cortarse */
+@media (min-width:960px) and (max-height:820px){
+  .intro{position:static}
+}
+@media (min-width:1280px){
+  .page{max-width:1240px;grid-template-columns:460px minmax(0,1fr);column-gap:96px}
+}
 </style>
 </head>
 <body>
 <main class="page">
+  <div class="intro">
   <header>
     <div class="hero"><picture>
-      <source type="image/webp" srcset="img/foto-800.webp 800w, img/foto-1400.webp 1400w" sizes="(min-width:460px) 460px, 100vw">
+      <source type="image/webp" srcset="img/foto-800.webp 800w, img/foto-1400.webp 1400w" sizes="(min-width:960px) 420px, (min-width:460px) 460px, 100vw">
       <img src="img/foto-800.jpg" width="800" height="875" alt="xam mirando a la cámara desde arriba, con piso de grava de fondo" fetchpriority="high" decoding="async">
     </picture></div>
     <h1 class="name">xam</h1>
@@ -143,6 +191,9 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--ink);outline-offs
   </header>
 
   <ul class="socials" id="socials" aria-label="Redes sociales"></ul>
+  </div>
+
+  <div class="content">
 
   <section class="brands" aria-labelledby="brands-title">
     <h2 id="brands-title">¿Eres marca?</h2>
@@ -168,6 +219,7 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--ink);outline-offs
   </section>
 
   <p class="foot">© xam</p>
+  </div>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
