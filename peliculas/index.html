@@ -218,6 +218,10 @@ h1{margin:0;font-size:clamp(52px,13vw,136px);font-weight:500;letter-spacing:-.05
   .row{padding:0 24px}
   .scroller{padding-top:44px}
 }
+/* Pantallas táctiles: siempre hay una caja de frente en el centro y deslizas para cambiarla */
+@media (hover:none){
+  .row{padding:0 calc(50vw - 20px)}
+}
 @media (prefers-reduced-motion: reduce){.bk,.overlay,.lid{transition:none}}
 
 /* Botón para cambiar de vista */
@@ -306,7 +310,7 @@ function lomo(p, w, h){
 const vistas = PELIS.filter(p => p.e === "vista");
 const esteAño = String(new Date().getFullYear());
 document.getElementById("lede").innerHTML =
-  `<b>${vistas.length} películas vistas</b>, ${vistas.filter(p => (p.d1||"").startsWith(esteAño)).length} en ${esteAño}. Pasa el cursor por las cajas o toca una para sacarla del estante.`;
+  `<b>${vistas.length} películas vistas</b>, ${vistas.filter(p => (p.d1||"").startsWith(esteAño)).length} en ${esteAño}. ${matchMedia("(hover:hover)").matches ? "Pasa el cursor por las cajas o toca una para sacarla del estante." : "Desliza por el estante y toca la caja de frente para abrirla."}`;
 
 /* ---------- Estantes ---------- */
 let filtro = "todas", q = "";
@@ -457,6 +461,43 @@ if (puedeHover) document.querySelectorAll(".scroller").forEach(sc => {
   sc.addEventListener("pointerleave", () => activar(row, null));
   sc.addEventListener("scroll", () => activar(row, null), { passive: true });
 });
+
+/* ---------- Celular: la caja del centro siempre está de frente ----------
+   Al deslizar, la que queda en medio gira de frente; al soltar, el estante se acomoda para centrarla. */
+function centroDe(sc){ const r = sc.getBoundingClientRect(); return r.left + r.width / 2; }
+function piezaCentral(sc){
+  const row = sc.firstElementChild, x = centroDe(sc) - row.getBoundingClientRect().left;
+  let mejor = null, dist = Infinity;
+  [...row.children].forEach((el, i) => {
+    if (!el.classList.contains("bk")) return;
+    const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - x);
+    if (d < dist) { dist = d; mejor = i; }
+  });
+  return mejor;
+}
+function centrar(sc, el, suave = true){
+  const row = sc.firstElementChild;
+  const destino = row.getBoundingClientRect().left + el.offsetLeft + el.offsetWidth / 2 - centroDe(sc);
+  sc.scrollTo({ left: sc.scrollLeft + destino, behavior: suave && !reducido ? "smooth" : "auto" });
+}
+function enfocarCentro(sc){
+  const row = sc.firstElementChild, idx = piezaCentral(sc);
+  if (idx != null && !row.children[idx].classList.contains("activa")) activas.delete(row);   // el estante se volvió a pintar
+  activar(row, idx);
+}
+if (!puedeHover) document.querySelectorAll(".scroller").forEach(sc => {
+  let raf = 0, quieto = 0;
+  sc.addEventListener("scroll", () => {
+    if (abierta) return;
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(() => enfocarCentro(sc));
+    clearTimeout(quieto); quieto = setTimeout(() => {                 // al soltar: centra la caja de frente
+      const idx = activas.get(sc.firstElementChild);
+      if (idx != null) { const el = sc.firstElementChild.children[idx]; const r = el.getBoundingClientRect();
+        if (Math.abs(r.left + r.width / 2 - centroDe(sc)) > 2) centrar(sc, el); }
+    }, 140);
+  }, { passive: true });
+  requestAnimationFrame(() => enfocarCentro(sc));
+});
 function textoEtiqueta(p){
   const est = p.s ? "★".repeat(p.s) + "☆".repeat(5 - p.s) : "";
   const cuando = p.e === "por_ver" ? "Por ver" : p.d1 ? `Vista en ${p.d1.slice(0,4)}` : "Vista antes del registro";
@@ -465,7 +506,7 @@ function textoEtiqueta(p){
 function mostrarEtiqueta(el){
   tag.innerHTML = textoEtiqueta(PELIS[+el.dataset.id]);
   const r = el.getBoundingClientRect(), tw = tag.offsetWidth, th = tag.offsetHeight;
-  const cx = r.left + el.offsetWidth / 2;
+  const cx = puedeHover ? r.left + el.offsetWidth / 2 : innerWidth / 2;   // en celular la caja de frente siempre está al centro
   tag.style.left = Math.max(12, Math.min(innerWidth - tw - 12, cx - tw/2)) + "px";
   tag.style.top = Math.max(12, r.top - th - 24) + "px";
   tag.classList.add("show");
@@ -585,6 +626,7 @@ function cambiar(paso){
 }
 document.querySelectorAll(".scroller").forEach(sc => sc.addEventListener("click", e => {
   const row = sc.firstElementChild, idx = activas.get(row);
+  if (!puedeHover) { const t = e.target.closest(".bk"); if (t && t !== row.children[idx]) { centrar(sc, t); return; } }
   const el = idx != null ? row.children[idx] : e.target.closest(".bk"); if (!el?.classList.contains("bk")) return;
   orden = [...row.querySelectorAll(".bk")].map(e => PELIS[+e.dataset.id]); // mismo orden que se ve: izquierda → derecha
   abrir(PELIS[+el.dataset.id], el);
