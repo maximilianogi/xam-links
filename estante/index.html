@@ -72,7 +72,7 @@ h1{
 .shelf-head h2 b{color:var(--ink)}
 .shelf-head span{font-size:14px;color:var(--muted)}
 .scroller{
-  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;
+  display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;
   padding:44px 0 0;cursor:grab;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);
           mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);
@@ -80,7 +80,7 @@ h1{
 .scroller::-webkit-scrollbar{display:none}
 .scroller.drag{cursor:grabbing}
 .scroller.drag .bk{pointer-events:none}
-.row{display:flex;align-items:flex-end;gap:3px;width:max-content;padding:0 48px}
+.row{display:flex;align-items:flex-end;gap:3px;width:max-content;padding:0 48px;margin:0 auto}
 .ledge{height:14px;border-radius:2px;background:linear-gradient(var(--ledge),var(--ledge-edge));box-shadow:0 12px 22px -12px var(--book-shadow)}
 .hint{display:flex;justify-content:space-between;margin-top:12px;font-size:13px;color:var(--muted)}
 .first .shelf-block{padding-bottom:36px}
@@ -92,7 +92,7 @@ h1{
   background:var(--surface);color:var(--muted);border-radius:4px 4px 0 0;margin:0 6px;
   box-shadow:0 2px 6px -2px var(--book-shadow);padding-top:10px;
 }
-.sep span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:13px;letter-spacing:.02em;color:var(--ink);white-space:nowrap}
+.sep span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:clamp(12px,1.1vh,16px);letter-spacing:.02em;color:var(--ink);white-space:nowrap}
 .sep small{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted)}
 
 .bk{
@@ -113,11 +113,16 @@ h1{
   box-shadow:inset 2px 0 3px rgba(255,255,255,.12),inset -3px 0 4px rgba(0,0,0,.18),0 2px 6px -2px var(--book-shadow);
   padding:calc(var(--h)*.06) 0;
 }
-.sp::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.14),rgba(255,255,255,.08) 30%,rgba(255,255,255,0) 55%,rgba(0,0,0,.12));pointer-events:none}
-.sp.bands::after{content:"";position:absolute;left:0;right:0;top:9%;bottom:9%;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;opacity:.35;pointer-events:none}
+.sp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.14) 24%,rgba(255,255,255,0) 50%,rgba(0,0,0,.2));pointer-events:none}
+.sp-img{position:absolute;inset:-4px;background:var(--c) center/cover no-repeat;filter:blur(1.4px) saturate(1.08);transform:scale(1.04);opacity:0;transition:opacity .4s}
+.sp-img.ok{opacity:1}
+.sp-img::after{content:"";position:absolute;inset:0;background:var(--scrim)}
+.sp.img{text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.sp.img.claro{text-shadow:0 1px 1px rgba(255,255,255,.4)}
+.sp.bands::after{z-index:1;content:"";position:absolute;left:0;right:0;top:9%;bottom:9%;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;opacity:.35;pointer-events:none}
 .sp-t,.sp-a{
   writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  max-height:calc(var(--h)*.68);line-height:1;position:relative;
+  max-height:calc(var(--h)*.68);line-height:1;position:relative;z-index:2;
 }
 .sp-t{font-size:var(--fs);font-weight:800;letter-spacing:-.01em}
 .sp-a{font-size:calc(var(--fs)*.62);opacity:.75;font-weight:600;max-height:calc(var(--h)*.24)}
@@ -250,18 +255,25 @@ const PALETA = ["#1F2A44","#7A2E2A","#2F4A3A","#C9A227","#EDE6D8","#1C1C1C","#B8
 function luz(hex){ const n = parseInt(hex.slice(1), 16); const [r,g,b] = [n>>16&255, n>>8&255, n&255].map(v => { v/=255; return v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4; }); return .2126*r + .7152*g + .0722*b; }
 function aspecto(b){
   const h = hash(b.t + b.a);
-  const c = colores[b.c] || PALETA[h % PALETA.length];
-  const k = luz(c) > .45 ? "#1E1B19" : "#F6F1E9";
-  const estilo = ["", "serif", "caps", "serif"][h % 4] + (h % 3 === 0 ? " bands" : "");
-  return { c, k, estilo, alto: .86 + (h % 19) / 100, grosor: .10 + ((h >> 5) % 13) / 100 };
+  // Si hay portada pero no sabemos su color, el color de respaldo es oscuro para que la letra clara se lea
+  const OSCUROS = PALETA.filter(x => luz(x) < .2);
+  const c = colores[b.c] || (b.c ? OSCUROS[h % OSCUROS.length] : PALETA[h % PALETA.length]);
+  // Con portada: si sabemos que es clara, tinta oscura; si no, tinta clara sobre un velo oscuro
+  const claro = luz(c) > .45 && (!b.c || colores[b.c]);
+  const k = claro ? "#1E1B19" : "#F6F1E9";
+  const estilo = ["", "serif", "caps", "serif"][h % 4] + (h % 3 === 0 ? " bands" : "") + (b.c ? " img" + (claro ? " claro" : "") : "");
+  const scrim = claro ? "rgba(255,255,255,.18)" : "rgba(0,0,0,.30)";
+  return { c, k, estilo, scrim, alto: .86 + (h % 19) / 100, grosor: .10 + ((h >> 5) % 13) / 100 };
 }
+// Para los lomos pedimos una versión chica de la portada cuando el servidor lo permite
+const portadaChica = u => u && /buscalibre\.com\/fit-in\/\d+x\d+\//.test(u) ? u.replace(/fit-in\/\d+x\d+\//, "fit-in/260x260/") : u;
 LIBROS.forEach(b => b.look = aspecto(b));
 
 function lomo(b, w, h){
   const L = b.look;
   const fs = Math.max(9, Math.min(w * .44, h * .075, 16));
-  return `<span class="sp ${L.estilo}" style="--w:${w}px;--h:${h}px;--c:${L.c};--k:${L.k};--fs:${fs}px">
-    <span class="sp-t">${esc(b.t)}</span>${w >= 20 && b.a ? `<span class="sp-a">${esc(b.a.split(/,| y /)[0])}</span>` : ""}</span>`;
+  return `<span class="sp ${L.estilo}" style="--w:${w}px;--h:${h}px;--c:${L.c};--k:${L.k};--fs:${fs}px;--scrim:${L.scrim}">
+    ${b.c ? `<span class="sp-img" data-src="${esc(b.c)}"></span>` : ""}<span class="sp-t">${esc(b.t)}</span>${w >= 20 && b.a ? `<span class="sp-a">${esc(b.a.split(/,| y /)[0])}</span>` : ""}</span>`;
 }
 
 /* ---------- Encabezado ---------- */
@@ -295,15 +307,19 @@ const DIAS_NUEVO = 45;
 const esNuevo = b => b.n && (Date.now() - new Date(b.n)) / 864e5 <= DIAS_NUEVO;
 
 function medidas(){
-  const ancho = innerWidth;
-  return { base: ancho < 520 ? 150 : ancho < 900 ? 190 : 232, sepW: ancho < 520 ? 22 : 28 };
+  // El alto del libro sigue al alto de la ventana: en un monitor grande, libros grandes
+  const ancho = innerWidth, alto = innerHeight;
+  let base = Math.round(Math.max(150, Math.min(alto * .32, 360)));
+  if (ancho < 520) base = Math.min(base, 172);
+  else if (ancho < 900) base = Math.min(base, 220);
+  return { base, sepW: ancho < 520 ? 22 : Math.round(base * .12) };
 }
 function pintarEstante(nombre, grupos){
   const { base, sepW } = medidas();
   const sc = document.querySelector(`.scroller[data-shelf="${nombre}"]`);
   const desdeDerecha = sc.dataset.listo ? sc.scrollWidth - sc.clientWidth - sc.scrollLeft : 0;
   sc.firstElementChild.innerHTML = grupos.map(g => g.libros.map(b => {
-    const w = Math.round(base * b.look.grosor), h = Math.round(base * b.look.alto);
+    const w = Math.max(innerWidth < 520 ? 16 : 26, Math.round(base * b.look.grosor)), h = Math.round(base * b.look.alto);
     return `<button class="bk${b === abierto ? " out" : ""}" data-id="${b.id}" style="width:${w}px;height:${h}px" aria-label="${esc(b.t)}, ${esc(b.a)}">
       ${b.e === "leyendo" ? '<span class="ribbon"></span>' : ""}${b.e === "librero" && esNuevo(b) ? '<span class="badge">Nuevo</span>' : ""}${lomo(b, w, h)}</button>`;
   }).join("") + (g.corto ? `<div class="sep" style="width:${sepW}px;height:${Math.round(base * .64)}px"><span>${esc(g.corto)}</span><small>${g.libros.length}</small></div>` : "")).join("");
@@ -314,12 +330,26 @@ function pintarEstante(nombre, grupos){
   document.getElementById("empty-" + nombre).hidden = n > 0;
   return grupos.flatMap(g => g.libros).reverse();   // del presente hacia atrás
 }
+/* Las portadas de los lomos se cargan solo cuando el libro está cerca de verse */
+const io = new IntersectionObserver(ents => ents.forEach(en => {
+  if (!en.isIntersecting) return;
+  const el = en.target; io.unobserve(el);
+  const original = el.dataset.src, chica = portadaChica(original);
+  const usar = u => { el.style.backgroundImage = `url("${u}")`; el.classList.add("ok"); };
+  const img = new Image(); img.referrerPolicy = "no-referrer";
+  img.onload = () => usar(chica);
+  img.onerror = () => { if (chica !== original) { const i2 = new Image(); i2.referrerPolicy = "no-referrer"; i2.onload = () => usar(original); i2.src = original; } };
+  img.src = chica;
+}), { rootMargin: "300px 900px" });
+function cargarLomos(root = document){ root.querySelectorAll(".sp-img:not(.ok)").forEach(el => io.observe(el)); }
+
 function render(){
   const a = pintarEstante("leidos", gruposLeidos());
   const b = pintarEstante("librero", gruposLibrero());
   document.getElementById("n-leidos").textContent = `${a.length} libros`;
   document.getElementById("n-librero").textContent = `${b.length} por leer`;
   ordenes = { leidos: a, librero: b };
+  cargarLomos();
 }
 let ordenes = {}, orden = [], abierto = null;
 render();
@@ -418,6 +448,7 @@ function construir3D(b){
     ${cara("topf", W - 4, D, `rotateX(-90deg) translateZ(${H/2 - 2}px)`)}
     <div class="shadow3"></div></div>`;
   book3 = document.getElementById("b3");
+  stage.querySelectorAll(".sp-img").forEach(el => { el.style.backgroundImage = `url("${el.dataset.src}")`; el.classList.add("ok"); });
 }
 function fichaHTML(b){
   const est = b.s ? `<div class="stars" aria-label="${b.s} de 5 estrellas">${"★".repeat(b.s)}<span class="off">${"★".repeat(5-b.s)}</span></div>` : "";
