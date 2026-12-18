@@ -606,7 +606,8 @@ function enlazarNav(){
 document.querySelectorAll(".scroller").forEach(sc => sc.addEventListener("click", e => {
   const row = sc.firstElementChild, idx = activas.get(row);
   const el = idx != null ? row.children[idx] : e.target.closest(".bk"); if (!el?.classList.contains("bk")) return;
-  orden = ordenes[sc.dataset.shelf]; abrir(LIBROS[+el.dataset.id], el);
+  orden = [...row.querySelectorAll(".bk")].map(e => LIBROS[+e.dataset.id]); // mismo orden que se ve: izquierda → derecha
+  abrir(LIBROS[+el.dataset.id], el);
 }));
 document.getElementById("close").addEventListener("click", cerrar);
 overlay.addEventListener("click", e => { if (e.target === overlay || e.target.classList.contains("view")) cerrar(); });
