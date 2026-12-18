@@ -84,7 +84,13 @@ h1{
 .row{display:flex;align-items:flex-end;gap:0;width:max-content;padding:0 48px;margin:0 auto;transform-style:preserve-3d}
 .ledge{height:14px;border-radius:2px;background:linear-gradient(var(--ledge),var(--ledge-edge));box-shadow:0 12px 22px -12px var(--book-shadow)}
 .hint{display:flex;justify-content:space-between;margin-top:12px;font-size:13px;color:var(--muted)}
-.first .shelf-block{padding-bottom:36px}
+.first .shelf-block{padding-bottom:28px}
+.go-wrap{display:flex;justify-content:center;margin-top:14px}
+.go-down{font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.go-down span{font-weight:400;color:var(--muted)}
+.go-down:hover{background:var(--surface)}
+.go-down:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+#librero{scroll-margin-top:24px}
 .second{margin-top:72px}
 .empty{margin:24px 0 0;color:var(--muted);text-align:center}
 
@@ -218,6 +224,7 @@ h1{
       <div class="scroller" data-shelf="leidos"><div class="row"></div></div>
       <div class="ledge"></div>
       <div class="wrap hint"><span>← Desliza para ir al pasado</span><span>Hoy</span></div>
+      <div class="wrap go-wrap"><a class="go-down" href="#librero" id="go-librero">En mi librero <span id="n-librero-btn"></span> ↓</a></div>
       <p class="wrap empty" id="empty-leidos" hidden>Ningún libro leído coincide con la búsqueda.</p>
     </div>
   </section>
@@ -362,6 +369,7 @@ function render(){
   const b = pintarEstante("librero", gruposLibrero());
   document.getElementById("n-leidos").textContent = `${a.length} libros`;
   document.getElementById("n-librero").textContent = `${b.length} por leer`;
+  document.getElementById("n-librero-btn").textContent = b.length;
   ordenes = { leidos: a, librero: b };
   cargarLomos();
 }
@@ -377,16 +385,20 @@ document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () =
   render();
 }));
 if (location.hash === "#librero") document.getElementById("librero").scrollIntoView();
+document.getElementById("go-librero").addEventListener("click", e => {
+  e.preventDefault();
+  document.getElementById("librero").scrollIntoView({ behavior: reducido ? "auto" : "smooth" });
+});
 
 /* Rueda del mouse sobre la franja del estante: mueve el estante (abajo = hacia el pasado).
-   Fuera de la franja, o al llegar al final del estante, la página baja normal. */
+   Fuera de la franja, la página baja normal. */
 document.querySelectorAll(".scroller").forEach(sc => {
   sc.addEventListener("wheel", e => {
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;          // trackpad de lado: lo maneja el navegador
     const max = sc.scrollWidth - sc.clientWidth;
     const destino = sc.scrollLeft - e.deltaY;
-    if ((e.deltaY > 0 && sc.scrollLeft <= 0) || (e.deltaY < 0 && sc.scrollLeft >= max - 1)) return;
-    e.preventDefault();
+    if (max <= 0) return;      // si todo el estante cabe, la rueda baja la página
+    e.preventDefault();         // sobre el estante, la rueda solo mueve el estante (aunque llegue al final)
     sc.scrollLeft = Math.max(0, Math.min(max, destino));
   }, { passive: false });
   // Arrastrar con el mouse
