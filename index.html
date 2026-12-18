@@ -39,7 +39,7 @@ a{color:inherit;text-decoration:none}
 
 /* Hero: la foto es el momento memorable */
 .hero{position:relative;overflow:hidden}
-.hero img{width:100%;aspect-ratio:700/765;object-fit:cover;transform:scale(1.25);transform-origin:50% 35%}
+.hero img{width:100%;height:auto;aspect-ratio:700/765;object-fit:cover}
 .hero::after{
   content:"";position:absolute;inset:0;
   background:linear-gradient(to bottom, transparent 38%, var(--bg) 90%);
@@ -134,7 +134,10 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--ink);outline-offs
 <body>
 <main class="page">
   <header>
-    <div class="hero"><img src="IMG_5601.png" alt="xam mirando a la cámara desde arriba, con piso de grava de fondo"></div>
+    <div class="hero"><picture>
+      <source type="image/webp" srcset="img/foto-800.webp 800w, img/foto-1400.webp 1400w" sizes="(min-width:460px) 460px, 100vw">
+      <img src="img/foto-800.jpg" width="800" height="875" alt="xam mirando a la cámara desde arriba, con piso de grava de fondo" fetchpriority="high" decoding="async">
+    </picture></div>
     <h1 class="name">xam</h1>
     <p class="bio">Hago videos y podcast sobre entretenimiento, libros y cultura digital.</p>
   </header>
