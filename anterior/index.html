@@ -3,17 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>xam</title>
+<title>xam (vista anterior)</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="xam: TikTok, Instagram, YouTube, podcast, música, lecturas, películas, proyectos y contacto para marcas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#E9E8E4; --surface:#F7F6F3; --surface-2:#EFEEEA; --ink:#1B1B1A; --muted:#7A7872;
   --line:rgba(20,20,18,.10); --signal:#F2E15B; --signal-ink:#1E1B19;
-  --bg-hi:#F6F5F2; --ledge:#DCDAD4; --ledge-edge:#CFCCC5; --book-shadow:rgba(20,20,18,.20);
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -22,7 +21,6 @@
   :root:not([data-theme="light"]){
     --bg:#111111; --surface:#1E1E1E; --surface-2:#262626; --ink:#ECECEA; --muted:#8E8D89;
     --line:rgba(255,255,255,.10); --signal:#F2E15B; --signal-ink:#1E1B19;
-    --bg-hi:#1C1C1C; --ledge:#262626; --ledge-edge:#1D1D1D; --book-shadow:rgba(0,0,0,.6);
   }
 }
 :root[data-theme="dark"]{
@@ -133,145 +131,60 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--ink);outline-offs
 .toast.show{opacity:1}
 @media (prefers-reduced-motion: reduce){.toast{transition:none}}
 
-/* Piezas que solo existen en computadora */
-.mini,.brand-pill,.solo-pc{display:none}
-
-/* ================= Computadora: dos columnas con aire, todo a la vista ================= */
+/* ================= Computadora: dos columnas ================= */
 @media (min-width:960px){
-  html{background:var(--bg)}
-  body{background:radial-gradient(120% 70% at 50% 0%,var(--bg-hi),var(--bg) 62%) fixed;font-size:16px}
-  .page{position:relative;max-width:1240px;padding:40px 56px 40px;
-    display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);column-gap:88px;align-items:start}
-
-  /* Marcas: píldora amarilla arriba a la derecha y su globo */
-  .brand-pill{display:inline-flex;position:absolute;top:22px;right:56px;z-index:5;align-items:center;
-    font:inherit;font-size:13px;font-weight:600;color:var(--signal-ink);background:var(--signal);border:0;border-radius:999px;padding:8px 15px;cursor:pointer;transition:filter .15s,transform .15s}
-  .brands{position:absolute;top:62px;right:56px;z-index:6;width:300px;margin:0;padding:20px;border-radius:18px;
-    background:var(--signal);color:var(--signal-ink);box-shadow:0 18px 40px -18px rgba(0,0,0,.45);
-    opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility 0s .18s}
-  .brands.open{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}
-  .brands h2{font-size:19px;font-weight:600;letter-spacing:-.01em}
-  .brands p{font-size:14px;opacity:.75;margin:4px 0 14px}
-  .brands .btn{font-size:14px;padding:9px 14px;border-radius:10px}
-
-  /* Izquierda: la foto grande, el nombre delgado y las redes */
-  .intro{position:sticky;top:40px;text-align:center}
-  .hero{border-radius:26px 26px 0 0}
-  .hero img{aspect-ratio:700/700;object-position:50% 30%}
-  .hero::after{background:linear-gradient(to bottom, transparent 45%, var(--bg) 96%)}
-  .name{margin:-.52em 0 0;padding:0;font-size:168px;font-weight:500;letter-spacing:-.055em;line-height:.82}
-  .bio{margin:18px auto 0;max-width:36ch;font-size:15px}
-  .socials{justify-content:center;flex-wrap:nowrap;gap:14px;margin:14px -40px 0}
-  .socials a{padding:4px 0;border:0;border-radius:0;font-weight:500;font-size:13.5px;white-space:nowrap;transition:color .15s}
-  .socials small{font-size:12px}
-
-  /* Derecha */
-  .content{padding-top:64px}
-  .tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin:0}
-  .tile{background:none;border-radius:0;padding:0;min-height:0;display:block;min-width:0}
-  .tile > .glyph,.tile > .stack{display:none}
-  .tile .go{position:static;display:inline-block;margin-left:8px;font-size:14px;transition:transform .2s,color .2s}
-  .tile strong{display:inline;font-size:18px;font-weight:500;letter-spacing:-.015em}
-  .tile .txt{margin-top:18px}
-  .tile .now{font-size:13px;color:var(--ink);margin-top:4px;-webkit-line-clamp:1}
-  .tile .count{font-size:12px}
-
-  /* Estante chico con repisa */
-  .mini{display:flex;align-items:flex-end;justify-content:flex-end;height:168px;padding:0 8px;position:relative;overflow:hidden;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
-  .mini::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;border-radius:2px;
-    background:linear-gradient(var(--ledge),var(--ledge-edge))}
-  .mini > *{flex:none;margin-bottom:9px;transition:transform .35s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--n) * 16ms)}
-
-  /* Libro: el mismo lomo de Mi librero */
-  .sp{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
-    width:var(--w);height:var(--h);background:var(--c);color:var(--k);border-radius:2px 2px 1px 1px;overflow:hidden;
-    box-shadow:inset 2px 0 3px rgba(255,255,255,.12),inset -3px 0 4px rgba(0,0,0,.18),0 2px 6px -2px var(--book-shadow);
-    padding:calc(var(--h)*.06) 0;margin-right:-1px}
-  .sp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.14) 24%,rgba(255,255,255,0) 50%,rgba(0,0,0,.2))}
-  .sp-img{position:absolute;inset:-4px;background:var(--c) left center/cover no-repeat;filter:blur(1.6px) saturate(.8);transform:scale(1.04);opacity:.58}
-  .sp-img::after{content:"";position:absolute;inset:0;background:var(--scrim)}
-  .sp.img{text-shadow:0 1px 2px rgba(0,0,0,.35)}
-  .sp.img.claro{text-shadow:0 1px 1px rgba(255,255,255,.4)}
-  .sp.bands::after{z-index:1;content:"";position:absolute;left:0;right:0;top:9%;bottom:9%;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;opacity:.35}
-  .sp-t,.sp-a{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    max-height:calc(var(--h)*.68);line-height:1;position:relative;z-index:2}
-  .sp-t{font-size:var(--fs);font-weight:800;letter-spacing:-.01em}
-  .sp-a{font-size:calc(var(--fs)*.62);opacity:.75;font-weight:600;max-height:calc(var(--h)*.24)}
-  .sp.serif .sp-t{font-family:"Instrument Serif","Iowan Old Style",Georgia,serif;font-weight:400;letter-spacing:0;font-size:calc(var(--fs)*1.15)}
-  .sp.caps .sp-t{text-transform:uppercase;font-size:calc(var(--fs)*.82);letter-spacing:.06em}
-  .sp.lean{transform:rotate(-7deg);transform-origin:0 100%;margin-left:16px}
-
-  /* Película: caja Blu-ray azul, como en Mis películas */
-  .lomo{position:relative;display:block;width:var(--w);height:var(--h);overflow:hidden;margin-right:1px;
-    border-radius:calc(var(--w) * .2);background:linear-gradient(90deg,#1d5fbf,#2f78d8 45%,#1d5fbf);
-    box-shadow:inset 1px 0 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(0,0,0,.25),0 2px 6px -2px var(--book-shadow)}
-  .lomo .band{position:absolute;left:0;right:0;top:0;height:11%;background:linear-gradient(90deg,#4f8fe8,#7db1f4 45%,#4f8fe8)}
-  .lomo .ins{position:absolute;left:14%;right:14%;top:12%;bottom:2.5%;overflow:hidden;border-radius:1px;background:#15171c}
-  .lomo .ins i{position:absolute;inset:-4px;background:center/cover no-repeat;filter:blur(1.4px) saturate(.85);opacity:.7;transform:scale(1.05)}
-  .lomo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,0) 35%,rgba(0,0,0,.15))}
-  .cv{position:relative;width:var(--cw);height:var(--h);margin-left:6px;border-radius:calc(var(--cw) * .045);overflow:hidden;
-    background:linear-gradient(135deg,#6aa6f2,#3a7fdc);box-shadow:inset 0 0 0 1px rgba(190,220,255,.75),inset 0 0 12px rgba(20,70,170,.35),0 10px 22px -12px var(--book-shadow)}
-  .cv .band{position:absolute;left:0;right:0;top:0;height:12.5%;background:linear-gradient(180deg,rgba(170,210,255,.95),rgba(120,175,245,.9));box-shadow:inset 0 -1px 0 rgba(30,90,200,.35)}
-  .cv i{position:absolute;left:3.2%;right:2.2%;top:13.4%;bottom:1.8%;background:#15171c center/cover no-repeat;border-radius:2px}
-  .cv .gl{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.32),rgba(255,255,255,.05) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.12) 80%,rgba(255,255,255,0))}
-
-  /* Lo más reciente */
-  .section-title{margin:40px 0 12px;font-size:13px;font-weight:500;color:var(--ink);letter-spacing:.01em}
-  .recent{margin:0}
-  .recent{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
-  .recent a{background:none;border-radius:0;overflow:visible;display:flex;gap:14px;align-items:center}
-  .recent img{flex:none;width:136px;border-radius:8px;transition:transform .3s cubic-bezier(.2,.75,.15,1)}
-  .recent .txt{padding:0;min-width:0}
-  .recent .src{font-weight:500;font-size:11px}
-  .recent .ttl{font-size:14px;font-weight:500;-webkit-line-clamp:2}
-  .recent .when{font-size:11px;margin-top:3px}
-
-  /* Índice: Spotify y proyectos */
-  #rows{display:none}
-  .solo-pc{display:flex}
-  .projects-title{margin-top:40px}
-  .rows{margin:0;background:none;border-radius:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .rows > *{padding:11px 2px;gap:14px}
-  .rows .glyph{width:18px;height:18px;color:var(--muted)}
-  .rows strong{font-weight:500;font-size:15px}
-  .rows span{display:inline;font-size:13px;margin-left:10px}
-  .rows .arrow{font-size:13px;transition:transform .2s,color .2s}
-  .foot{margin:28px 0 0;font-size:12px}
-
+  body{font-size:17px}
+  .page{
+    max-width:1160px;padding:48px 48px 64px;
+    display:grid;grid-template-columns:420px minmax(0,1fr);column-gap:72px;align-items:start;
+  }
+  /* Izquierda: foto, nombre y redes, fija mientras deslizas */
+  .intro{position:sticky;top:48px}
+  .hero{border-radius:28px 28px 0 0}
+  .name{font-size:156px}
+  .bio{font-size:18px}
+  /* Derecha: el contenido con espacio para respirar */
+  .content{padding-top:8px;max-width:640px}
+  .brands{margin:0;padding:28px}
+  .brands h2{font-size:30px}
+  .brands p{font-size:16px}
+  .tiles,.recent,.rows{margin-left:0;margin-right:0}
+  .tiles{gap:14px;margin-top:14px}
+  .tile{min-height:220px;padding:20px;border-radius:22px}
+  .tile strong{font-size:22px}
+  .tile .now{font-size:15px}
+  .stack{height:84px}
+  .stack img{width:56px;height:84px}
+  .stack img + img{margin-left:-20px}
+  .section-title{margin:40px 4px 12px;font-size:16px}
+  .recent{gap:14px}
+  .recent a{border-radius:22px}
+  .recent .txt{padding:14px 16px 16px}
+  .recent .ttl{font-size:15px}
+  .rows{margin-top:14px;border-radius:22px}
+  .rows > *{padding:18px 20px}
+  .projects{margin-top:0}
+  .foot{margin:48px 4px 0}
   @media (hover:hover){
-    .tile:hover,.rows a:hover,.recent a:hover{background:none}
-    .socials a:hover{background:none;color:var(--muted)}
-    .brand-pill:hover{filter:brightness(1.05);transform:translateY(-1px)}
-    .tile:hover .mini > *{transform:translateY(-5px)}
-    .tile:hover .mini > .lean{transform:translateY(-5px) rotate(-7deg)}
-    .tile:hover .go{transform:translateX(4px);color:var(--ink)}
-    .recent a:hover img{transform:translateY(-3px)}
-    .rows a:hover .arrow{transform:translate(2px,-2px);color:var(--ink)}
+    .tile,.recent a,.rows a{transition:background-color .15s}
+    .tile:hover .go{color:var(--ink)}
   }
 }
-/* Pantallas bajitas: un poco más compacto para que quepa sin deslizar */
-@media (min-width:960px) and (max-height:860px){
-  .page{padding-top:28px}
-  .intro{top:28px}
-  .hero{width:86%;margin:0 auto}
-  .name{font-size:144px}
-  .content{padding-top:58px}
-  .section-title{margin-top:32px}
-  .projects-title{margin-top:30px}
+/* Pantallas bajitas: la columna izquierda no se queda fija para no cortarse */
+@media (min-width:960px) and (max-height:820px){
+  .intro{position:static}
 }
-@media (min-width:960px) and (prefers-reduced-motion: reduce){
-  .mini > *,.recent img,.tile .go,.rows .arrow,.brands{transition:none}
+@media (min-width:1280px){
+  .page{max-width:1240px;grid-template-columns:460px minmax(0,1fr);column-gap:96px}
 }
 </style>
 </head>
 <body>
 <main class="page">
-  <button class="brand-pill" id="brand-pill" type="button" aria-expanded="false" aria-controls="brands">¿Eres marca?</button>
   <div class="intro">
   <header>
     <div class="hero"><picture>
-      <source type="image/webp" srcset="/img/foto-800.webp 800w, /img/foto-1400.webp 1400w" sizes="(min-width:960px) 440px, (min-width:460px) 460px, 100vw">
+      <source type="image/webp" srcset="/img/foto-800.webp 800w, /img/foto-1400.webp 1400w" sizes="(min-width:960px) 420px, (min-width:460px) 460px, 100vw">
       <img src="/img/foto-800.jpg" width="800" height="875" alt="xam mirando a la cámara desde arriba, con piso de grava de fondo" fetchpriority="high" decoding="async">
     </picture></div>
     <h1 class="name">xam</h1>
@@ -283,7 +196,7 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--ink);outline-offs
 
   <div class="content">
 
-  <section class="brands" id="brands" aria-labelledby="brands-title">
+  <section class="brands" aria-labelledby="brands-title">
     <h2 id="brands-title">¿Eres marca?</h2>
     <p>Campañas y colaboraciones.</p>
     <div class="row">
@@ -377,48 +290,29 @@ function fila(r){
   return `<a ${attrs(r.url)}>${cuerpo}<span class="arrow" aria-hidden="true">${flecha(r.url)}</span></a>`;
 }
 document.getElementById('rows').innerHTML = CONFIG.rows.filter(vigente).map(fila).join('');
-document.getElementById('projects').innerHTML = CONFIG.rows.filter(vigente).map(r => fila(r).replace(/^<(a|div)/, '<$1 class="solo-pc"')).join('') + CONFIG.proyectos.filter(vigente).map(fila).join('');
+document.getElementById('projects').innerHTML = CONFIG.proyectos.filter(vigente).map(fila).join('');
 
 /* Mosaicos: primero se pintan sencillos y luego se llenan con los datos de Notion */
 function mosaico(t, extra = {}){
   const visual = extra.portadas?.length
     ? `<div class="stack">${extra.portadas.slice(0,3).map(src => `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`).join('')}</div>`
     : svg(t.icon);
-  return `<a class="tile" ${attrs(t.url)} data-k="${t.datos||''}">${visual}
-    ${extra.mini ? `<div class="mini" aria-hidden="true">${extra.mini}</div>` : ""}<div class="txt"><strong>${esc(t.label)}</strong><span class="go" aria-hidden="true">→</span>${extra.ahora ? `<span class="now">${esc(extra.ahora)}</span>` : ''}${extra.total ? `<span class="count">${esc(extra.total)}</span>` : ''}</div></a>`;
+  return `<a class="tile" ${attrs(t.url)} data-k="${t.datos||''}">${visual}<span class="go" aria-hidden="true">→</span>
+    <div><strong>${esc(t.label)}</strong>${extra.ahora ? `<span class="now">${esc(extra.ahora)}</span>` : ''}${extra.total ? `<span class="count">${esc(extra.total)}</span>` : ''}</div></a>`;
 }
 const tilesEl = document.getElementById('tiles');
 const TILES = CONFIG.tiles.filter(vigente);
 tilesEl.innerHTML = TILES.map(t => mosaico(t)).join('');
 
-const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-const PALETA = ["#1F2A44","#7A2E2A","#2F4A3A","#C9A227","#EDE6D8","#1C1C1C","#B8462E","#5B6E8C","#D9C7A8","#3E5C6E","#F2EEE6","#6B4A5E","#8E8A7E","#A33B3B"];
-function luz(hex){ const n = parseInt(hex.slice(1), 16); const [r,g,b] = [n>>16&255, n>>8&255, n&255].map(v => { v/=255; return v <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4; }); return .2126*r + .7152*g + .0722*b; }
-const OSCUROS = PALETA.filter(x => luz(x) < .2);
-const chica = u => u && /buscalibre\.com\/fit-in\/\d+x\d+\//.test(u) ? u.replace(/fit-in\/\d+x\d+\//, "fit-in/260x260/") : u;
-const cssUrl = u => `url('${String(u).replace(/['\\()]/g, encodeURIComponent)}')`;
 const cargar = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(r.status));
 const resumen = {
   async libros(){
-    const [{ items }, colores] = await Promise.all([cargar('/libros/libros.json'), cargar('/libros/colores.json').catch(() => ({}))]);
+    const { items } = await cargar('/libros/libros.json');
     const leyendo = items.filter(b => b.e === 'leyendo').sort((a,b) => (b.d0||'').localeCompare(a.d0||''));
     const leidos = items.filter(b => b.e === 'leido').length;
     const ahora = leyendo.length ? `Leyendo: ${leyendo[0].t}` : '';
     const total = leyendo.length > 1 ? `${leyendo.length} en curso, ${leidos} leídos` : `${leidos} leídos`;
-    // Estante chico: los últimos leídos (lo más nuevo a la derecha) y lo que estoy leyendo, con el mismo lomo de Mi librero
-    const fila = [...items.filter(b => b.e === 'leido' && b.d1).sort((a,b) => a.d1.localeCompare(b.d1)).slice(-14), ...[...leyendo].reverse()];
-    const mini = fila.map((b, n) => {
-      const h = hash(b.t + (b.a||''));
-      const c = colores[b.c] || (b.c ? OSCUROS[h % OSCUROS.length] : PALETA[h % PALETA.length]);
-      const claro = luz(c) > .45 && (!b.c || colores[b.c]);
-      const k = claro ? "#1E1B19" : "#F6F1E9";
-      const estilo = ["", "serif", "caps", "serif"][h % 4] + (h % 3 === 0 ? " bands" : "") + (b.c ? " img" + (claro ? " claro" : "") : "") + (n === fila.length - 1 ? " lean" : "");
-      const grosor = b.pg ? Math.max(.06, Math.min(.30, .015 + b.pg * .00028)) : .10 + ((h >> 5) % 13) / 100;
-      const alto = Math.round(140 * (.86 + (h % 19) / 100)), w = Math.round(Math.max(15, grosor * 150));
-      const fs = Math.max(8, Math.min(w * .44, alto * .075, 13));
-      return `<span class="sp ${estilo}" style="--n:${n};--w:${w}px;--h:${alto}px;--c:${c};--k:${k};--fs:${fs}px;--scrim:${claro ? 'rgba(255,255,255,.18)' : 'rgba(0,0,0,.30)'}">${b.c ? `<span class="sp-img" style="background-image:${cssUrl(chica(b.c))}"></span>` : ''}<span class="sp-t">${esc(b.t)}</span>${w >= 20 && b.a ? `<span class="sp-a">${esc(b.a.split(/,| y /)[0])}</span>` : ''}</span>`;
-    }).join('');
-    return { ahora, total, portadas: leyendo.map(b => b.c).filter(Boolean), mini };
+    return { ahora, total, portadas: leyendo.map(b => b.c).filter(Boolean) };
   },
   async peliculas(){
     const { items } = await cargar('/peliculas/peliculas.json');
@@ -428,13 +322,6 @@ const resumen = {
       ahora: recientes.length ? `Última: ${recientes[0].t}` : '',
       total: `${vistas.length} vistas`,
       portadas: recientes.filter(p => p.p).slice(0,3).map(p => `https://image.tmdb.org/t/p/w154${p.p}`),
-      // Estante chico: cajas azules de lado y la más reciente de frente
-      mini: recientes.slice(0, 14).reverse().map((p, n, arr) => {
-        const img = p.p ? `background-image:url('https://image.tmdb.org/t/p/w185${p.p}')` : '';
-        return n === arr.length - 1
-          ? `<span class="cv" style="--n:${n};--cw:112px;--h:142px"><span class="band"></span><i style="${img}"></i><span class="gl"></span></span>`
-          : `<span class="lomo" style="--n:${n};--w:16px;--h:142px"><span class="band"></span><span class="ins"><i style="${img}"></i></span></span>`;
-      }).join(''),
     };
   },
 };
@@ -460,12 +347,6 @@ cargar('/recientes.json').then(({ items }) => {
       <div class="txt"><span class="src">${esc(v.canal)}</span><span class="ttl">${esc(v.titulo)}</span><span class="when">${haceCuanto(v.fecha)}</span></div></a>`).join('');
   document.getElementById('recent-wrap').hidden = false;
 }).catch(() => {});
-
-const pill = document.getElementById('brand-pill'), brands = document.getElementById('brands');
-function globo(abrir){ brands.classList.toggle('open', abrir); pill.setAttribute('aria-expanded', abrir); }
-pill.addEventListener('click', e => { e.stopPropagation(); globo(!brands.classList.contains('open')); });
-document.addEventListener('click', e => { if (!brands.contains(e.target)) globo(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') globo(false); });
 
 document.getElementById('mailto').href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Colaboración con xam');
 
