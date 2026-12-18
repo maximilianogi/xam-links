@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17",
+ "actualizado": "2026-12-18",
  "items": [
   {
    "t": "Dune: Part Three",
@@ -9,28 +9,32 @@
    "d1": "2026-12-09",
    "r": true,
    "p": "/qvbjgZjq4DPNHX2LGaXO6wGrchm.jpg",
-   "sin": "Como emperador, Paul Atreides se enfrenta a las consecuencias de su ascenso al poder, mientras conspiraciones políticas y una guerra santa que abarca toda la galaxia amenazan el futuro que solo él puede prever."
+   "sin": "Como emperador, Paul Atreides se enfrenta a las consecuencias de su ascenso al poder, mientras conspiraciones políticas y una guerra santa que abarca toda la galaxia amenazan el futuro que solo él puede prever.",
+   "y": "2026"
   },
   {
    "t": "The Boys",
    "s": 4,
    "e": "vista",
    "p": "/44VOqlLHasdTwWPrXAMNwfvPJcL.jpg",
-   "sin": "Sam (Corey Haim) y Michael Emerson (Jason Patric) son dos chicos americanos muy convencionales. Tras el divorcio de sus padres, se instalan con su madre en la tranquila ciudad de Santa Carla (California), donde corren rumores sobre vampiros. La personalidad de Michael cambia sensiblemente cuando empieza a ir con una banda de moteros cuyo líder es el carismático David (Kiefer Sutherland). A su madre no le gustaría nada saber en qué se está convirtiendo."
+   "sin": "Sam (Corey Haim) y Michael Emerson (Jason Patric) son dos chicos americanos muy convencionales. Tras el divorcio de sus padres, se instalan con su madre en la tranquila ciudad de Santa Carla (California), donde corren rumores sobre vampiros. La personalidad de Michael cambia sensiblemente cuando empieza a ir con una banda de moteros cuyo líder es el carismático David (Kiefer Sutherland). A su madre no le gustaría nada saber en qué se está convirtiendo.",
+   "y": "1987"
   },
   {
    "t": "The Last of Us",
    "s": 4,
    "e": "vista",
    "p": "/dhfM8t16UlDwljSkKlYVGkL92Mf.jpg",
-   "sin": "A feature-length exploration of the game's creation, and a love letter to the trials of exploring new territory. There are no road maps or guide books for creating a new world. The only way through is to fail—over and over again. This is the story of how a team of artists, musicians, programmers, writers, actors, filmmakers, playtesters, and a lonely UI designer—came together and pushed each other to build something larger than themselves."
+   "sin": "A feature-length exploration of the game's creation, and a love letter to the trials of exploring new territory. There are no road maps or guide books for creating a new world. The only way through is to fail—over and over again. This is the story of how a team of artists, musicians, programmers, writers, actors, filmmakers, playtesters, and a lonely UI designer—came together and pushed each other to build something larger than themselves.",
+   "y": "2013"
   },
   {
    "t": "Severance",
    "s": 5,
    "e": "vista",
    "p": "/jGPxTxukXjy04iCGoxveSWLiJCX.jpg",
-   "sin": "Seven employees of an international weapons manufacturer are treated to a team-building weekend at the company’s newly built luxury spa lodge. Things quickly go awry as the colleagues find their corporate weekend sabotaged by a deadly enemy."
+   "sin": "Seven employees of an international weapons manufacturer are treated to a team-building weekend at the company’s newly built luxury spa lodge. Things quickly go awry as the colleagues find their corporate weekend sabotaged by a deadly enemy.",
+   "y": "2006"
   },
   {
    "t": "Love, Death & Robots",
@@ -42,7 +46,8 @@
    "s": 3,
    "e": "vista",
    "p": "/YkN0CmWq8zuDUPgnnWgFyGdpas.jpg",
-   "sin": "Documental sobre el fenómeno social que ha se ha producido alrededor de \"La casa de papel\", una de las series más vistas de la parrilla de Netflix."
+   "sin": "Documental sobre el fenómeno social que ha se ha producido alrededor de \"La casa de papel\", una de las series más vistas de la parrilla de Netflix.",
+   "y": "2020"
   },
   {
    "t": "El juego del calamar",
@@ -50,7 +55,8 @@
    "e": "vista",
    "r": false,
    "p": "/yQGaui0bQ5Ai3KIFBB45nTeIqad.jpg",
-   "sin": "Entrevistas exclusivas revelan cómo el elenco, el director y el equipo le dieron vida a la temporada 2 de este éxito mundial, desde el diseño de los sets hasta los personajes."
+   "sin": "Entrevistas exclusivas revelan cómo el elenco, el director y el equipo le dieron vida a la temporada 2 de este éxito mundial, desde el diseño de los sets hasta los personajes.",
+   "y": "2025"
   },
   {
    "t": "Stranger Things",
@@ -58,7 +64,8 @@
    "e": "vista",
    "r": false,
    "p": "/gh1rBsSTjWqXpSs3g8DbgtYVHj1.jpg",
-   "sin": "Una mirada exclusiva a los años de esfuerzo y trabajo detrás de la entrega final de la serie de los hermanos Duffer que marcó a una generación."
+   "sin": "Una mirada exclusiva a los años de esfuerzo y trabajo detrás de la entrega final de la serie de los hermanos Duffer que marcó a una generación.",
+   "y": "2026"
   },
   {
    "t": "Chernobyl",
@@ -67,7 +74,8 @@
    "e": "vista",
    "r": true,
    "p": "/kvUiXBqba7NWphkCT7kV5dkkwaG.jpg",
-   "sin": "Un grupo de amigos que están pasando las vacaciones en Europa van a a parar a Prypiat, una ciudad abandonada, donde se refugiaron después del accidente los trabajadores de la central nuclear de Chernobil; pero pronto se darán cuenta de que no están solos."
+   "sin": "Un grupo de amigos que están pasando las vacaciones en Europa van a a parar a Prypiat, una ciudad abandonada, donde se refugiaron después del accidente los trabajadores de la central nuclear de Chernobil; pero pronto se darán cuenta de que no están solos.",
+   "y": "2012"
   },
   {
    "t": "Black Mirror",
@@ -75,7 +83,8 @@
    "e": "vista",
    "r": true,
    "p": "/fR0VZ0VE598zl1lrYf7IfBqEwQ2.jpg",
-   "sin": "En 1984, un chico sueña con diseñar un videojuego a partir de una novela fantástica. El autor del libro no tuvo un final feliz. Él tiene que elegir su propia aventura."
+   "sin": "En 1984, un chico sueña con diseñar un videojuego a partir de una novela fantástica. El autor del libro no tuvo un final feliz. Él tiene que elegir su propia aventura.",
+   "y": "2018"
   },
   {
    "t": "Black Bird",
@@ -84,7 +93,8 @@
    "e": "vista",
    "r": false,
    "p": "/zFbZKNQFlgHKA93DisfVCpNuhjm.jpg",
-   "sin": "The son of famous detective Sam Spade carries on the family tradition of getting involved with the Maltese Falcon - and with the people who will stop at nothing, including murder, to get it."
+   "sin": "The son of famous detective Sam Spade carries on the family tradition of getting involved with the Maltese Falcon - and with the people who will stop at nothing, including murder, to get it.",
+   "y": "1975"
   },
   {
    "t": "Better Call Saul",
@@ -99,8 +109,9 @@
    "s": 5,
    "e": "vista",
    "r": true,
-   "p": "/bEF2c9gCjbo4M7VjM7vcSifdgqh.jpg",
-   "sin": "This movie shows the connections between the TV series 'The Sopranos' and a real-life New Jersey Mob. The story of the rise and fall of New Jersey’s DeCavalcante crime family"
+   "p": "/vdyCOJi9n9YP0zLoKvzq76yzZBU.jpg",
+   "sin": "This movie shows the connections between the TV series 'The Sopranos' and a real-life New Jersey Mob. The story of the rise and fall of New Jersey’s DeCavalcante crime family",
+   "y": "2006"
   },
   {
    "t": "Silo",
@@ -108,7 +119,8 @@
    "s": 5,
    "e": "vista",
    "p": "/jXrFQRR2V3vOro5EW9TLyRBMeh4.jpg",
-   "sin": "When a teenager becomes trapped in a 50-foot grain silo, a divided small town must band together before the rising tide of corn buries him alive."
+   "sin": "When a teenager becomes trapped in a 50-foot grain silo, a divided small town must band together before the rising tide of corn buries him alive.",
+   "y": "2021"
   },
   {
    "t": "Breaking Bad",
@@ -116,8 +128,9 @@
    "s": 5,
    "e": "vista",
    "r": true,
-   "p": "/hoWADuvXs3Ua4AXBAiZYnppTupO.jpg",
-   "sin": "Después de escapar de Jack y su pandilla, Jesse Pinkman huye de la policía e intenta escapar de su propia tormenta interna."
+   "p": "/xEpwHphcXRxkoQPGxEWCNLXpY0c.jpg",
+   "sin": "Después de escapar de Jack y su pandilla, Jesse Pinkman huye de la policía e intenta escapar de su propia tormenta interna.",
+   "y": "2019"
   },
   {
    "t": "Quantum of Solace",
@@ -127,7 +140,8 @@
    "d1": "2026-11-01",
    "r": false,
    "p": "/4OOVrYEud8noNhrdT7XGIzuqqgi.jpg",
-   "sin": "James Bond se sumerge en el misterio al tratar de evitar que una misteriosa organización elimine el recurso más valioso de un país."
+   "sin": "James Bond se sumerge en el misterio al tratar de evitar que una misteriosa organización elimine el recurso más valioso de un país.",
+   "y": "2008"
   },
   {
    "t": "Casino Royale",
@@ -135,8 +149,9 @@
    "s": 3,
    "e": "vista",
    "d1": "2026-10-18",
-   "p": "/2Tygvjqrd6EfvOLwuS7bEIbHwH9.jpg",
-   "sin": "Después de ganar el estatus de 00 y una licencia para matar, el agente secreto James Bond emprende su primera misión como 007. Bond debe derrotar a un banquero privado que financia a terroristas en un juego de póquer de alto riesgo en Casino Royale, Montenegro."
+   "p": "/qplE2N7QWTO6w7X8zW46X3cGUBZ.jpg",
+   "sin": "Después de ganar el estatus de 00 y una licencia para matar, el agente secreto James Bond emprende su primera misión como 007. Bond debe derrotar a un banquero privado que financia a terroristas en un juego de póquer de alto riesgo en Casino Royale, Montenegro.",
+   "y": "2006"
   },
   {
    "t": "Bourne Ultimatum",
@@ -146,7 +161,8 @@
    "d1": "2026-10-25",
    "r": true,
    "p": "/nNbROU14Ft3DPe7yTz2mFmtv1Oo.jpg",
-   "sin": "Jason Bourne esquiva a un despiadado oficial de la C.I.A. y a sus agentes de un nuevo programa de asesinatos mientras busca los orígenes de su vida como asesino entrenado."
+   "sin": "Jason Bourne esquiva a un despiadado oficial de la C.I.A. y a sus agentes de un nuevo programa de asesinatos mientras busca los orígenes de su vida como asesino entrenado.",
+   "y": "2007"
   },
   {
    "t": "Once Upon a Time",
@@ -156,7 +172,8 @@
    "d1": "2026-10-23",
    "r": true,
    "p": "/zLMSIALbAuX0FjA94JvDFqpspD7.jpg",
-   "sin": "Los Angeles, 1969. La estrella de televisión Rick Dalton, un actor en horas bajas especializado en westerns, y el doble de acción Cliff Booth, su mejor amigo, tratan de sobrevivir a una industria cinematográfica en constante cambio. Dalton es vecino de la joven y prometedora actriz y modelo Sharon Tate, que acaba de casarse con el prestigioso director polaco Roman Polanski…"
+   "sin": "Los Angeles, 1969. La estrella de televisión Rick Dalton, un actor en horas bajas especializado en westerns, y el doble de acción Cliff Booth, su mejor amigo, tratan de sobrevivir a una industria cinematográfica en constante cambio. Dalton es vecino de la joven y prometedora actriz y modelo Sharon Tate, que acaba de casarse con el prestigioso director polaco Roman Polanski…",
+   "y": "2019"
   },
   {
    "t": "Inglourious Basterds",
@@ -166,7 +183,8 @@
    "d1": "2026-10-22",
    "r": true,
    "p": "/zO4RPoYUv8S0na2K1Sff9wU3Sg2.jpg",
-   "sin": "Segunda Guerra Mundial (1939-1945). En la Francia ocupada por los alemanes, Shosanna Dreyfus presencia la ejecución de su familia por orden del coronel Hans Landa. Después de huir a París, adopta una nueva identidad como propietaria de un cine. En otro lugar de Europa, el teniente Aldo Raine adiestra a un grupo de soldados judíos (“The Basterds”) para atacar objetivos concretos. Los hombres de Raine y una actriz alemana, que trabaja para los aliados, deben llevar a cabo una misión para hacer caer a los jefes del Tercer Reich. El destino quiere que todos se encuentren bajo la marquesina de un cine donde Shosanna espera para vengarse."
+   "sin": "Segunda Guerra Mundial (1939-1945). En la Francia ocupada por los alemanes, Shosanna Dreyfus presencia la ejecución de su familia por orden del coronel Hans Landa. Después de huir a París, adopta una nueva identidad como propietaria de un cine. En otro lugar de Europa, el teniente Aldo Raine adiestra a un grupo de soldados judíos (“The Basterds”) para atacar objetivos concretos. Los hombres de Raine y una actriz alemana, que trabaja para los aliados, deben llevar a cabo una misión para hacer caer a los jefes del Tercer Reich. El destino quiere que todos se encuentren bajo la marquesina de un cine donde Shosanna espera para vengarse.",
+   "y": "2009"
   },
   {
    "t": "Children of Men",
@@ -176,7 +194,8 @@
    "d1": "2026-09-18",
    "r": false,
    "p": "/rh0TK6TTBbyxHkM1ae4Erf2k7c1.jpg",
-   "sin": "En 2027, en un mundo caótico en el que las mujeres se han vuelto de alguna manera infértiles, un antiguo activista accede a ayudar a transportar a una mujer milagrosamente embarazada a un santuario en el mar."
+   "sin": "En 2027, en un mundo caótico en el que las mujeres se han vuelto de alguna manera infértiles, un antiguo activista accede a ayudar a transportar a una mujer milagrosamente embarazada a un santuario en el mar.",
+   "y": "2006"
   },
   {
    "t": "Resident Evil",
@@ -185,8 +204,9 @@
    "e": "vista",
    "d1": "2026-10-13",
    "r": false,
-   "p": "/ntmaNFJ7O60n45E1E6HZlXeSV5e.jpg",
-   "sin": "Un desafortunado mensajero, encargado de entregar un paquete a un hospital remoto, se ve atrapado en medio de un brote y debe luchar contra hordas de criaturas mutantes para sobrevivir."
+   "p": "/hSfOgxhZu604ZGd2nMYp3EDh6nD.jpg",
+   "sin": "Un desafortunado mensajero, encargado de entregar un paquete a un hospital remoto, se ve atrapado en medio de un brote y debe luchar contra hordas de criaturas mutantes para sobrevivir.",
+   "y": "2026"
   },
   {
    "t": "The Bourne Supremacy",
@@ -196,7 +216,8 @@
    "d1": "2026-09-19",
    "r": false,
    "p": "/wKrCaaQe4nXnipmYuf3WVdDiP54.jpg",
-   "sin": "Cuando Jason Bourne es incriminado en una operación de la CIA que salió mal, se ve obligado a reanudar su vida anterior como asesino entrenado para sobrevivir."
+   "sin": "Cuando Jason Bourne es incriminado en una operación de la CIA que salió mal, se ve obligado a reanudar su vida anterior como asesino entrenado para sobrevivir.",
+   "y": "2004"
   },
   {
    "t": "Identidad desconocida",
@@ -206,7 +227,8 @@
    "d1": "2026-09-12",
    "r": true,
    "p": "/nCER98LPsNoAqKC46SzSBEdQDS1.jpg",
-   "sin": "Un hombre es rescatado por un barco de pesca, acribillado a balazos y sufriendo de amnesia, antes de correr para eludir asesinos e intentar recuperar su memoria."
+   "sin": "Un hombre es rescatado por un barco de pesca, acribillado a balazos y sufriendo de amnesia, antes de correr para eludir asesinos e intentar recuperar su memoria.",
+   "y": "2002"
   },
   {
    "t": "Revenant",
@@ -216,7 +238,8 @@
    "d1": "2026-10-07",
    "r": false,
    "p": "/xDWCJg0Ax29j5D5CM5c5suLKPLJ.jpg",
-   "sin": "Un fronterizo en una expedición de comercio de pieles en la década de 1820 lucha por la supervivencia después de haber sido atacado por un oso y dejado por muerto por los miembros de su propio equipo de caza."
+   "sin": "Un fronterizo en una expedición de comercio de pieles en la década de 1820 lucha por la supervivencia después de haber sido atacado por un oso y dejado por muerto por los miembros de su propio equipo de caza.",
+   "y": "2015"
   },
   {
    "t": "Quisiera ser millonario",
@@ -226,7 +249,8 @@
    "d1": "2026-09-26",
    "r": true,
    "p": "/gLXXzIynvst1lvcoQraaHWQKT6N.jpg",
-   "sin": "Un adolescente de Mumbai reflexiona sobre su vida después de ser acusado de engañar a la versión india de «¿Quién quiere ser millonario?»."
+   "sin": "Un adolescente de Mumbai reflexiona sobre su vida después de ser acusado de engañar a la versión india de «¿Quién quiere ser millonario?».",
+   "y": "2008"
   },
   {
    "t": "Eyes Wide Shut",
@@ -235,8 +259,9 @@
    "e": "vista",
    "d1": "2026-05-31",
    "r": true,
-   "p": "/i0QjPQq3uWD7IpYbZiyUNiPiWX2.jpg",
-   "sin": "William Harford es un respetable médico neoyorquino cuya vida parece ir muy bien: está casado con una preciosa mujer, tiene una hija y tiene un trabajo que le gusta. Pero, al día siguiente de asistir a una fiesta, su esposa Alice le habla de unas fantasías eróticas y de cómo estuvo a punto de romper su matrimonio por un desconocido. Abrumado por esta confesión, acaba entrando en un local, donde un antiguo compañero le habla de una congregación secreta dedicada al hedonismo y al placer sin límites. A partir de entonces un mundo dominado por el sexo y el erotismo se abre ante él."
+   "p": "/5MhW1ZjKwCHWjf8QMerj2awCtFX.jpg",
+   "sin": "William Harford es un respetable médico neoyorquino cuya vida parece ir muy bien: está casado con una preciosa mujer, tiene una hija y tiene un trabajo que le gusta. Pero, al día siguiente de asistir a una fiesta, su esposa Alice le habla de unas fantasías eróticas y de cómo estuvo a punto de romper su matrimonio por un desconocido. Abrumado por esta confesión, acaba entrando en un local, donde un antiguo compañero le habla de una congregación secreta dedicada al hedonismo y al placer sin límites. A partir de entonces un mundo dominado por el sexo y el erotismo se abre ante él.",
+   "y": "1999"
   },
   {
    "t": "La Odisea",
@@ -245,12 +270,16 @@
    "e": "vista",
    "d1": "2026-08-26",
    "r": true,
-   "p": "/mKPGRRyXIwN8JOLhAbWnxV1gNrS.jpg",
-   "sin": "Odiseo, el legendario rey de Ítaca, emprende un largo y peligroso viaje de regreso a casa tras la guerra de Troya. A lo largo de su travesía, se ve obligado a enfrentarse a los caprichos de los dioses, a monstruos mitológicos y a pruebas que ponen a prueba su astucia y su humanidad hasta el límite."
+   "p": "/sRxbUe5FB25Gde0e2FnwwSckpXb.jpg",
+   "sin": "Odiseo, el legendario rey de Ítaca, emprende un largo y peligroso viaje de regreso a casa tras la guerra de Troya. A lo largo de su travesía, se ve obligado a enfrentarse a los caprichos de los dioses, a monstruos mitológicos y a pruebas que ponen a prueba su astucia y su humanidad hasta el límite.",
+   "y": "2026"
   },
   {
    "t": "Mystic River",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/5XmP7mdjoxDVw9F3mBTgMQLbExu.jpg",
+   "sin": "Las vidas de tres hombres que eran amigos de la infancia se ven destrozadas cuando uno de ellos sufre una tragedia familiar.",
+   "y": "2003"
   },
   {
    "t": "Troya",
@@ -259,8 +288,9 @@
    "e": "vista",
    "d1": "2026-08-06",
    "r": true,
-   "p": "/mBiDQT28DnuYaJSL4nDD43ORE6p.jpg",
-   "sin": "Paris, hijo de Príamo y príncipe de Troya, rapta a Helena, esposa de Menelao, el rey de Esparta, lo que desencadena la Guerra de Troya, en la que se enfrentan griegos y troyanos. El ejército griego asedió la ciudad de Troya durante más de diez años. Aquiles era el gran héroe de los griegos, mientras Héctor, el hijo mayor de Príamo, el rey de Troya, representaba la única esperanza de salvación para la ciudad."
+   "p": "/rthioP0Xgfl818DJeHcyiHxWHPN.jpg",
+   "sin": "Paris, hijo de Príamo y príncipe de Troya, rapta a Helena, esposa de Menelao, el rey de Esparta, lo que desencadena la Guerra de Troya, en la que se enfrentan griegos y troyanos. El ejército griego asedió la ciudad de Troya durante más de diez años. Aquiles era el gran héroe de los griegos, mientras Héctor, el hijo mayor de Príamo, el rey de Troya, representaba la única esperanza de salvación para la ciudad.",
+   "y": "2004"
   },
   {
    "t": "Train Dreams",
@@ -270,11 +300,15 @@
    "d1": "2026-07-31",
    "r": false,
    "p": "/2gE6z0de4RZVW7YG1IcYBClH9MZ.jpg",
-   "sin": "Un leñador que lleva una vida tranquila experimenta el amor y la pérdida durante una era de cambios monumentales en los Estados Unidos de principios del siglo XX."
+   "sin": "Un leñador que lleva una vida tranquila experimenta el amor y la pérdida durante una era de cambios monumentales en los Estados Unidos de principios del siglo XX.",
+   "y": "2025"
   },
   {
    "t": "Vértigo",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/r94qq1BK2VE3z9i5agO3llvvIp8.jpg",
+   "sin": "Scottie Fergusson es un detective de la policía de San Francisco que padece de vértigo. Cuando un compañero cae al vacío desde una cornisa mientras persiguen a un delincuente, Scottie decide retirarse. Gavin Elster, un viejo amigo del colegio, lo contrata para que vigile a su esposa Madeleine, una bella mujer que está obsesionada con su pasado.",
+   "y": "1958"
   },
   {
    "t": "Berdam persona",
@@ -282,11 +316,17 @@
   },
   {
    "t": "Ordet",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/gPixo4LZwZQ3MhW1xH00mIw4XRW.jpg",
+   "sin": "El rebelde Danny Zuko y la inocente australiana Sandy mantienen un romance durante las vacaciones, creyendo que no se volverán a ver; sin embargo, para sorpresa de ambos, se reencuentran en la escuela secundaria al empezar el nuevo año escolar.",
+   "y": "1978"
   },
   {
    "t": "Mullholland",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/wAbXadqSBZwNlToSBVam7oMXbt3.jpg",
+   "sin": "Los Ángeles, 1954. Max Hoover es el jefe de \"La Brigada del Sombrero\", un grupo de élite de la policía que en la lucha contra el crimen organizado aplica sus propias reglas y usa métodos más bien contundentes. Pero la situación se complica cuando la amante de Hoover aparece asesinada, lo que pone en peligro no sólo su matrimonio, sino también su carrera e incluso su vida.",
+   "y": "1996"
   },
   {
    "t": "Ciudad de Dios",
@@ -296,7 +336,8 @@
    "d1": "2026-05-30",
    "r": true,
    "p": "/zYjngc6yGUO1IEuAwk0yAhg8CKh.jpg",
-   "sin": "Buscapé, de 11 años, vive en la famosa favela \"Ciudad de Dios\" y sueña con ser fotógrafo. Mientras Dadinho, de su edad, quiere ser un criminal. Sus vidas se cruzan entre los años 60 y a los 80, cuando el narcotráfico y la violencia dictaban las leyes."
+   "sin": "Buscapé, de 11 años, vive en la famosa favela \"Ciudad de Dios\" y sueña con ser fotógrafo. Mientras Dadinho, de su edad, quiere ser un criminal. Sus vidas se cruzan entre los años 60 y a los 80, cuando el narcotráfico y la violencia dictaban las leyes.",
+   "y": "2002"
   },
   {
    "t": "Liberty Balance",
@@ -304,7 +345,10 @@
   },
   {
    "t": "The Searchers Centauros del desierto",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/98OoxOCf9zPDBaeuHIuSz663nX9.jpg",
+   "sin": "Texas. En 1868, tres años después de la guerra de Secesión, Ethan Edwards, un hombre solitario, vuelve derrotado a su hogar. La persecución de los comanches que han raptado a una de sus sobrinas se convertirá en un modo de vida para él y para Martin, un muchacho mestizo adoptado por su familia.",
+   "y": "1956"
   },
   {
    "t": "El faro",
@@ -313,8 +357,9 @@
    "e": "vista",
    "d1": "2026-05-09",
    "r": true,
-   "p": "/atwJGO4Ks8k9aUcGN968YFvnwbB.jpg",
-   "sin": "Ambientada a finales del siglo XIX, cuenta la historia de dos fareros que trabajan juntos en una misteriosa isla perdida de Nueva Inglaterra."
+   "p": "/cna9gwYUwNjw17XfZIAbNngUVqU.jpg",
+   "sin": "Ambientada a finales del siglo XIX, cuenta la historia de dos fareros que trabajan juntos en una misteriosa isla perdida de Nueva Inglaterra.",
+   "y": "2019"
   },
   {
    "t": "Matrix",
@@ -323,8 +368,9 @@
    "e": "vista",
    "d1": "2026-05-23",
    "r": true,
-   "p": "/8rT9kG2EYkZpJmYCuTJNnPDEube.jpg",
-   "sin": "Un hacker informático aprende de misteriosos rebeldes la verdadera naturaleza de su realidad y su papel en la guerra contra sus controladores."
+   "p": "/2P14LNK2zDBf84tF016blkz4Q4C.jpg",
+   "sin": "Un hacker informático aprende de misteriosos rebeldes la verdadera naturaleza de su realidad y su papel en la guerra contra sus controladores.",
+   "y": "1999"
   },
   {
    "t": "Se7en",
@@ -333,8 +379,9 @@
    "e": "vista",
    "d1": "2026-04-19",
    "r": true,
-   "p": "/4dSivge4jxozWgbD6GW2NkOYGaD.jpg",
-   "sin": "Somerset es un solitario y veterano detective a punto de retirarse que se encuentra con Mills, un joven impulsivo. Ambos investigan un particular asesinato. Es este el primero de una serie de crímenes que aluden los siete pecados capitales."
+   "p": "/6hhhnQFRvRhBjgOnQkVlSAilXgv.jpg",
+   "sin": "Somerset es un solitario y veterano detective a punto de retirarse que se encuentra con Mills, un joven impulsivo. Ambos investigan un particular asesinato. Es este el primero de una serie de crímenes que aluden los siete pecados capitales.",
+   "y": "1995"
   },
   {
    "t": "Mickey 17",
@@ -344,57 +391,88 @@
    "d1": "2026-04-18",
    "r": false,
    "p": "/iOKu6Hf5atv3DuXBS0jBF3OYYdu.jpg",
-   "sin": "Mickey Barnes se encuentra en la extraordinaria circunstancia de trabajar para un empleador que exige el compromiso máximo con el trabajo… morir, para ganarse la vida."
+   "sin": "Mickey Barnes se encuentra en la extraordinaria circunstancia de trabajar para un empleador que exige el compromiso máximo con el trabajo… morir, para ganarse la vida.",
+   "y": "2025"
   },
   {
    "t": "Apocalypse Now",
    "a": "Francis Ford Coppola",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/6H4KLXvam8f5tihmU80yRSfj5Fl.jpg",
+   "sin": "Con un reparto de lujo, cuenta la historia de un capitán del Ejército norteamericano que es enviado en misión secreta por la peligrosa e hipnótica Camboya, con el fin de asesinar a un misterioso coronel renegado llamado Kurtz, que ha sucumbido a los horrores de la guerra y vive apartado en un poblado remoto.",
+   "y": "1979"
   },
   {
    "t": "The master",
    "a": "Paul Thomas Anderson",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/eRAtSqJYKImfF688N9aR4BgffSG.jpg",
+   "sin": "Drama sobre la Iglesia de la Cienciología. Lancaster Dodd (Philip Seymour Hoffman), un intelectual brillante y de fuertes convicciones, crea una organización religiosa que empieza a hacerse popular en Estados Unidos hacia 1952. Freddie Quell (Joaquin Phoenix), un joven vagabundo, se convierte en su mano derecha. Sin embargo, cuando la secta triunfa y consigue atraer a numerosos y fervientes seguidores, a Freddie le surgirán dudas.",
+   "y": "2012"
   },
   {
    "t": "The worst person in the world 2021",
    "a": "Joachim Trier",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/hMSz1mJVKVXreHMnqZbYfBnRiCT.jpg",
+   "sin": "Julie va a cumplir los treinta y su vida es un desastre existencial. Ya ha desperdiciado parte de su talento y su novio Aksel, un exitoso novelista gráfico mayor que ella, la presiona para que contenga su energía creativa y siente la cabeza. Una noche se cuela en una fiesta y conoce al joven y encantador Eivind. Tardará poco en romper con Aksel y embarcarse en una nueva relación con la esperanza de que su vida adquiera una nueva perspectiva. Sin embargo, tendrá que darse cuenta de que ya es demasiado tarde para ciertas opciones vitales.",
+   "y": "2021"
   },
   {
    "t": "Heat acción",
    "a": "Michael Mann",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/c1qMPl0takx8I4JFxDXMAEEOKXg.jpg",
+   "sin": "Neil McCauley es un experto ladrón. Su filosofía consiste en vivir sin ataduras que puedan constituir un obstáculo, si las cosas se complican. Su banda la forman criminales profesionales tan cualificados que pueden impresionar incluso al detective Vincent Hanna. Pero Hannah vive tan obsesionado con su trabajo que llega incluso a poner en peligro su relación sentimental. Cuando la banda de McCauley prepara el golpe definitivo y el equipo de Hannah intenta evitarlo, cada uno de ellos comprende que tiene que vérselas con una de las mentes más brillantes a la que se ha enfrentado en su carrera.",
+   "y": "1995"
   },
   {
    "t": "After Hours 1985",
    "a": "Martin Scorsese",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/xF98wR8hvZsvNqDu8CZeWlsIHM9.jpg",
+   "sin": "Al finalizar su jornada laboral, un solitario empleado de una compañía de informática (Griffin Dunne) se ve envuelto en una serie de extrañas circunstancias que le llevan a uno de los peores barrios de Nueva York. Allí, vivirá una interminable y alocada noche…",
+   "y": "1985"
   },
   {
    "t": "Oceans Eleven 2001",
    "a": "Steven Soderbergh",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/fxLINgpYDDRDljEn3ukKhOcvZdw.jpg",
+   "sin": "Danny Ocean es un carismático ladrón que, tan sólo 24 horas después de cumplir una larga condena en prisión, ya está planeando su próximo delito. Su objetivo: realizar el mayor atraco de casinos de la historia. Para ello formará un equipo de once hombres, cada uno de ellos el mejor en su campo. Sin embargo surgirá un problema inesperado: el dueño de los locales, Terry Benedic, está saliendo con Tess, su ex-mujer.",
+   "y": "2001"
   },
   {
    "t": "Lost Highway 1997",
    "a": "David Lynch",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/vFIhGJuUfCSGTFj5fgLCbBAtxt2.jpg",
+   "sin": "Fred Madison, un músico de jazz que vive con su esposa Renee, recibe unas misteriosas cintas de vídeo en las que aparece una grabación de él con su mujer dentro de su propia casa. Poco después, durante una fiesta, un misterioso hombre le dice que está precisamente en su casa en ese instante. Las sospechas de que algo raro está pasando se tornan terroríficas cuando ve la siguiente cinta de video...",
+   "y": "1997"
   },
   {
    "t": "Lost in translation 2003",
    "a": "Sofia Coppola",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/q78hqepKsya6LRSXsxt4xr77fgo.jpg",
+   "sin": "Bob Harris, un actor norteamericano en decadencia, acepta una oferta para hacer un anuncio de whisky japonés en Tokio. Está atravesando una aguda crisis y pasa gran parte del tiempo libre en el bar del hotel. Y, precisamente allí, conoce a Charlotte, una joven casada con un fotógrafo que ha ido a Tokio a hacer un reportaje; pero mientras él trabaja, su mujer se aburre mortalmente. Además del aturdimiento que les producen las imágenes y los sonidos de la inmensa ciudad, Bob y Charlotte comparten también el vacío de sus vidas. Poco a poco se hacen amigos y, a medida que exploran la ciudad juntos, empiezan a preguntarse si su amistad podría transformarse en algo más.",
+   "y": "2003"
   },
   {
    "t": "Nightcrawler 2014",
    "a": "Dan Gilroy",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/mP9JaSGi81tU1aqRE4mBdQGmimq.jpg",
+   "sin": "Tras ser testigo de un accidente, Lou Bloom, un apasionado joven que no consigue encontrar trabajo, descubre el mundo del periodismo criminalista en la peligrosa ciudad de Los Ángeles.",
+   "y": "2014"
   },
   {
    "t": "Paris Texas 1984",
    "a": "Wim Wenders",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/ba8edzVOul1uDHaLgDImALqhsN1.jpg",
+   "sin": "Un hombre camina por el desierto de Texas sin recordar quién es. Su hermano lo busca e intenta que recuerde cómo era su vida cuatro años antes, cuando abandonó a su mujer y a su hijo. A medida que va recuperando la memoria y se relaciona con personas de su pasado, se plantea la necesidad de rehacer su vida.",
+   "y": "1984"
   },
   {
    "t": "The Secret Agent (O Agente Secreto)",
@@ -404,68 +482,108 @@
    "d1": "2026-04-18",
    "r": true,
    "p": "/qYWybdgL6casJxbZE0xLGXsdWOP.jpg",
-   "sin": "En 1977, durante la dictadura militar brasileña, Marcelo, un profesor que huye de un pasado turbulento, regresa huyendo a la ciudad de Recife, donde espera construir una nueva vida y reencontrarse con su hijo. Pero pronto se da cuenta de que la ciudad está lejos de ser el refugio que busca, que las fuerzas gubernamentales le persiguen y las amenazas de muerte se ciernen sobre él."
+   "sin": "En 1977, durante la dictadura militar brasileña, Marcelo, un profesor que huye de un pasado turbulento, regresa huyendo a la ciudad de Recife, donde espera construir una nueva vida y reencontrarse con su hijo. Pero pronto se da cuenta de que la ciudad está lejos de ser el refugio que busca, que las fuerzas gubernamentales le persiguen y las amenazas de muerte se ciernen sobre él.",
+   "y": "2025"
   },
   {
    "t": "Hamnet",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/qXF968t2LfHZJ8Zrq2NgMGNomnE.jpg",
+   "sin": "Agnes y su esposo William Shakespeare luchan por superar la pérdida de su único hijo, Hamnet.",
+   "y": "2025"
   },
   {
    "t": "Bugonia",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/fndDv16tDmgvMBJd2bb2w5CDxpe.jpg",
+   "sin": "Dos jóvenes, obsesionados con las conspiraciones, secuestran a la poderosa directora ejecutiva de una importante empresa, convencidos de que es una extraterrestre que pretende destruir el planeta Tierra.",
+   "y": "2025"
   },
   {
    "t": "Cinema Paradiso",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/r3THaIn8doKSLUMA3qXQJPGyMnU.jpg",
+   "sin": "En los años previos a la llegada de la televisión (justo después del final de la Segunda Guerra Mundial), en un pequeño pueblo siciliano, el joven Toto vivía fascinado por el cine. Toto trata de entablar amistad con Alfredo, el proyeccionista del cine local, una persona muy irritable pero con un gran corazón. Todos estos hechos se presentan en forma de nostálgicos recuerdos de Toto que ha crecido hasta convertirse en un cineasta de éxito, y que revive a su infancia cuando recibe la noticia de que Alfredo ha muerto.",
+   "y": "1988"
   },
   {
    "t": "Orgullo y Prejuicio",
    "a": "Joe Wright",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/oixzLjpyaLagLa8UREts1NiHr6F.jpg",
+   "sin": "Las cinco hermanas Bennet han sido criadas por una madre obsesionada por encontrarles marido. Pero una de ellas, Lizzie, inteligente y con carácter, desea una vida con perspectivas más abiertas, un anhelo respaldado por su padre. Cuando el señor Bingley, un soltero rico, y su círculo de sofisticados amigos se instalan en una mansión vecina para pasar el verano, las Bennett se entusiasman con la posibilidad de encontrar pretendientes. En el baile de bienvenida, Lizzie conoce al apuesto y elegante señor Darcy, pero, a primera vista, le parece demasiado orgulloso y arrogante.",
+   "y": "2005"
   },
   {
    "t": "Cure 1977",
    "a": "Kiyoshi Kurosawa",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/kmGkai5KsEAIp5bzJ5mCNMTfdSp.jpg",
+   "sin": "The Boa got sick. So everybody wants to treat him. In fact, nobody understood him.",
+   "y": "1977"
   },
   {
    "t": "Ghost in the Shell anime",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/wZM6vuiQQDVihlLU7s7YccYjMSZ.jpg",
+   "sin": "En un futuro próximo, Major es la primera de su tipo: un ser humano salvado de un accidente terrible, luego ciber-mejorado para ser un soldado perfecto dedicado a detener a los criminales más peligrosos del mundo.",
+   "y": "2017"
   },
   {
    "t": "Monster Anime HBO",
    "a": "Naoki Urasawa / Masayuki Kojima",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/k31wCITusqBpVHdRG5QqOPqJGIO.jpg",
+   "sin": "Tres adolescentes (DJ, Chowder y Jenny) se proponen a averiguar lo que anda mal con la destartalada casa vecina de Nebbercracker y descubrir sus escalofriantes secretos.",
+   "y": "2006"
   },
   {
    "t": "Ran",
    "a": "AKIRA KUROSAWA",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/feChXPgGQhhRfvkzhzoKVp8RLpQ.jpg",
+   "sin": "En el Japón medieval, el poderoso señor Hidetora decide abdicar y repartir sus dominios entre sus tres hijos. El menor considera que la idea es absurda y sólo servirá para causar problemas. Su padre, enfurecido, lo deshereda. Muy pronto descubrirá su error: la ambición hará que sus hijos mayores se enfrenten por el poder en una cruenta guerra. Se inspira en el drama de Shakespeare \"El rey Lear\".",
+   "y": "1985"
   },
   {
    "t": "Magnolia",
    "a": "Paul Thomas Anderson.",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/8hfoTsPNn1bWfB4FfFPW82E4Vhi.jpg",
+   "sin": "La película trata de nueve vidas qué muestran la verdadera cara, la de los sentimientos, todas diferentes pero que tienen en común que todos reconocen lo que sienten en el fondo. Lo interesante de la película es cómo se entretejen las distintas historias que parecen inconexas, y cómo lo relaciona con las supuestas casualidades de la vida. Las historias son trágicas y el mismo director reconoció la influencia decisiva que tuvo en esta película Short Cuts, de Robert Altman.",
+   "y": "1999"
   },
   {
    "t": "Revenge",
    "a": "CORALIE FARGEAT",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/ovqgm4KebLaIozj3TrYE07PCSEO.jpg",
+   "sin": "Tres hombres casados, ricos se reúnen anualmente para ir de caza. Pero esta vez uno de ellos viene acompañado de su amante, una joven que despierta rápidamente el interés de los otros dos. Las cosas se complican dramáticamente para ella... Dada por muerta en medio de la nada, el juego de caza se convierte en una venganza implacable.",
+   "y": "2017"
   },
   {
    "t": "El reino de los cielos 2005",
    "a": "Ridley Scott",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/9RAdZn1pfRkeVSDwngvIQKsZd2Z.jpg",
+   "sin": "Balian de Ibelin, un herrero francés se convierte en caballero durante las Cruzadas. En Tierra Santa, lucha por la paz y la justicia en medio del conflicto entre cristianos y musulmanes por el control de Jerusalén. Una historia épica de coraje, redención y sacrificio en medio del caos de la guerra.",
+   "y": "2005"
   },
   {
    "t": "Monstruo",
    "a": "Hirokazu Kore-eda",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/8frC5TllwK0jnQCqgZDE8xzsT5b.jpg",
+   "sin": "Cuando su pequeño hijo Minato comienza a comportarse de manera extraña, su madre siente que algo anda mal. Al descubrir que un maestro es el responsable, irrumpe en la escuela exigiendo saber qué está pasando. Pero a medida que la historia se desarrolla a través de los ojos de la madre, la maestra y el niño, la verdad emerge gradualmente.",
+   "y": "2023"
   },
   {
    "t": "CITIZEN KANE",
    "a": "Orson Welles",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/w7V0bv38Z0q0DgHmMfcGM4WRNTv.jpg",
+   "sin": "Un periodista se obsesiona con el hecho de comprender el significado de la última palabra que Charles Foster Kane dijo antes de morir: Rosebud. Para descubrir el misterio investiga a varias personas del pasado del magnate.",
+   "y": "1941"
   },
   {
    "t": "2001: a space odyssey",
@@ -474,8 +592,9 @@
    "e": "vista",
    "d1": "2026-05-29",
    "r": false,
-   "p": "/plFlimWCNq2oGEeAwwFJzNgOAJH.jpg",
-   "sin": "What if other life was out there? Join us as we try to answer that most-asked question.l With millions of stars the possibility is more than that, it is a very high probability! Follow Pioneer 10 as is flies by our largest planet, the massive giant Jupiter, and learn the message Pioneer 10 carries as it leaves our solar system.. just in case!"
+   "p": "/aJEZXPyjwCUCvs5RgWlz3lylhwF.jpg",
+   "sin": "ONE: A Space Odyssey is a minute-long animated LEGO parody of Stanley Kubrick's Sci-Fi masterpiece.",
+   "y": "2001"
   },
   {
    "t": "Serem Samurai",
@@ -495,7 +614,8 @@
    "d1": "2026-04-04",
    "r": false,
    "p": "/4Js0gYWxuvTN6b8iAaSF1cSQzBs.jpg",
-   "sin": "Mario y Luigi se enfrentan una nueva amenaza: Bowser Jr., quién está decidido liberar a su padre del cautiverio y restaurar el legado familiar. Junto con nuevos y viejos compañeros, los hermanos viajan a través de las estrellas para detener la cruzada del joven heredero."
+   "sin": "Mario y Luigi se enfrentan una nueva amenaza: Bowser Jr., quién está decidido liberar a su padre del cautiverio y restaurar el legado familiar. Junto con nuevos y viejos compañeros, los hermanos viajan a través de las estrellas para detener la cruzada del joven heredero.",
+   "y": "2026"
   },
   {
    "t": "Project Hail Mary",
@@ -504,8 +624,9 @@
    "e": "vista",
    "d1": "2026-03-24",
    "r": true,
-   "p": "/cWpvRQcppLnXD0Kno4OZUzkA05R.jpg",
-   "sin": "El profesor de ciencias Ryland Grace despierta en una nave espacial a años luz de su hogar sin recordar quién es ni cómo llegó allí. A medida que recupera la memoria, comienza a descubrir su misión: resolver el enigma de la misteriosa sustancia que está causando la extinción del sol."
+   "p": "/zpDlbF2dvGKoOQ4aibUa8Z25k1f.jpg",
+   "sin": "El profesor de ciencias Ryland Grace despierta en una nave espacial a años luz de su hogar sin recordar quién es ni cómo llegó allí. A medida que recupera la memoria, comienza a descubrir su misión: resolver el enigma de la misteriosa sustancia que está causando la extinción del sol.",
+   "y": "2026"
   },
   {
    "t": "La Única Opción",
@@ -515,7 +636,8 @@
    "d1": "2026-03-21",
    "r": true,
    "p": "/wqQPjI8RpXL9q9INsGr0UbQhkzA.jpg",
-   "sin": "Después de estar desempleado durante varios años, un hombre idea un plan único para conseguir un nuevo trabajo: eliminar a su competencia."
+   "sin": "Después de estar desempleado durante varios años, un hombre idea un plan único para conseguir un nuevo trabajo: eliminar a su competencia.",
+   "y": "2025"
   },
   {
    "t": "Hereje",
@@ -525,7 +647,8 @@
    "d1": "2026-03-07",
    "r": false,
    "p": "/rpo3DJFMOSAz27gDwxJ5LIwIFni.jpg",
-   "sin": "Dos jóvenes misioneras se ven obligadas a demostrar su fe cuando llaman a la puerta equivocada y son recibidas por el diabólico Sr. Reed (Hugh Grant). Los tres se verán envueltos en un brutal juego del gato y el ratón durante una larga noche de tormenta."
+   "sin": "Dos jóvenes misioneras se ven obligadas a demostrar su fe cuando llaman a la puerta equivocada y son recibidas por el diabólico Sr. Reed (Hugh Grant). Los tres se verán envueltos en un brutal juego del gato y el ratón durante una larga noche de tormenta.",
+   "y": "2024"
   },
   {
    "t": "Atrápame si puedes",
@@ -535,15 +658,22 @@
    "d1": "2026-02-21",
    "r": false,
    "p": "/wcWi3xIEzIjDERTZyWoqryQGURA.jpg",
-   "sin": "Basada en una historia real. En los años sesenta, Frank W. Abagnale era un joven y escurridizo delincuente que adoptaba diversas identidades (médico, abogado o copiloto de líneas aéreas). Carl Hanratty, un agente del FBI, tenía la misión de seguir su pista y capturarlo para llevarlo ante la justicia, pero Frank siempre iba un paso por delante de él."
+   "sin": "Basada en una historia real. En los años sesenta, Frank W. Abagnale era un joven y escurridizo delincuente que adoptaba diversas identidades (médico, abogado o copiloto de líneas aéreas). Carl Hanratty, un agente del FBI, tenía la misión de seguir su pista y capturarlo para llevarlo ante la justicia, pero Frank siempre iba un paso por delante de él.",
+   "y": "2002"
   },
   {
    "t": "La hermanastra fea",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/4KjMMLHqKcAxNRTd5mhMDtNXW1P.jpg",
+   "sin": "En un reino de cuento de hadas donde la belleza es un asunto brutal, Elvira lucha para competir con su increíblemente bella hermanastra Cenicienta, y hará lo que sea para llamar la atención del príncipe.",
+   "y": "2025"
   },
   {
    "t": "Amar te duele",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/kbtgdKUEnX76MOJ7w30js5vSNLT.jpg",
+   "sin": "La vida de Ulises da un giro inopinado cuando conoce a Renata, una muchacha asimismo de clase alta. Renata compra ropa con su amiga y cómplice «La Güera» y su hermana alcohólica más joven, Mariana; cuando de súbito cruza miradas seductoras con Ulises por medio de un escaparate.",
+   "y": "2002"
   },
   {
    "t": "Amores perros",
@@ -553,7 +683,8 @@
    "d1": "2026-04-11",
    "r": true,
    "p": "/uoObXx53SjSLLtAavMSIe02zizs.jpg",
-   "sin": "El terrible accidente automovilístico enlanza la vida de tres personas de clases sociales distintas con algo en común con el amor, la perdida y los perros."
+   "sin": "El terrible accidente automovilístico enlanza la vida de tres personas de clases sociales distintas con algo en común con el amor, la perdida y los perros.",
+   "y": "2000"
   },
   {
    "t": "F1",
@@ -563,7 +694,8 @@
    "d1": "2026-02-18",
    "r": true,
    "p": "/yKIG63pXN89EfbTA7yKpwxAU1rf.jpg",
-   "sin": "El piloto legendario Sonny Hayes es convencido de salir de su retiro para liderar a un equipo de la Fórmula 1 en dificultades y ser mentor de un joven piloto talentoso, mientras se busca una última oportunidad de gloria."
+   "sin": "El piloto legendario Sonny Hayes es convencido de salir de su retiro para liderar a un equipo de la Fórmula 1 en dificultades y ser mentor de un joven piloto talentoso, mientras se busca una última oportunidad de gloria.",
+   "y": "2025"
   },
   {
    "t": "Sentimental Value",
@@ -573,52 +705,80 @@
    "d1": "2026-02-27",
    "r": true,
    "p": "/s4a3hpTmws0mNLEn0BNBRiX5q3g.jpg",
-   "sin": "Tras la muerte de su madre, las hermanas Nora y Agnes se reencuentran con su distanciado padre, Gustav Borg, un veterano director de cine de renombre, que le ofrece a su hija Nora, actriz de teatro, un papel en su próxima película. Nora lo rechaza y pronto descubre que le ha dado ese papel a una joven y entusiasta estrella de Hollywood. De repente, las dos hermanas deben sortear su complicada relación con su padre y lidiar con una actriz estadounidense que se encuentra en medio de su compleja dinámica familiar."
+   "sin": "Tras la muerte de su madre, las hermanas Nora y Agnes se reencuentran con su distanciado padre, Gustav Borg, un veterano director de cine de renombre, que le ofrece a su hija Nora, actriz de teatro, un papel en su próxima película. Nora lo rechaza y pronto descubre que le ha dado ese papel a una joven y entusiasta estrella de Hollywood. De repente, las dos hermanas deben sortear su complicada relación con su padre y lidiar con una actriz estadounidense que se encuentra en medio de su compleja dinámica familiar.",
+   "y": "2025"
   },
   {
    "t": "Le Bonheur",
    "a": "Agnes Varda",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/mHYX8Jo6sNlQPX7yOHhBoFyHiEF.jpg",
+   "sin": "François es un joven carpintero casado y con dos hijos. A pesar de que su vida conyugal con Thérese es placentera, cuando conoce a Emilie, no puede evitar sentirse atraído por ella y acaban teniendo una aventura. El verdadero problema es que no consigue aclararse con sus sentimientos: ama a su mujer y también a su amante, pero no sabe a cuál de las dos ama más.",
+   "y": "1965"
   },
   {
    "t": "Priscilla",
    "a": "Sodia Coppola",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/2i9EgnxyXcD0POswNcirYCSm2iP.jpg",
+   "sin": "Cuando la adolescente Priscilla Beaulieu conoce a Elvis Presley en una fiesta, el hombre que ya es una superestrella meteórica del rock and roll se convierte en alguien completamente inesperado en los momentos privados: un enamoramiento emocionante, un aliado en la soledad, un mejor amigo vulnerable.",
+   "y": "2023"
   },
   {
    "t": "Magic Farm",
    "a": "Amalia Ulman",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/9XGkkT6KAx5ZYNPGNEF6U34sUf7.jpg",
+   "sin": "Un equipo de rodaje que trabaja para una empresa de medios de comunicación de vanguardia viaja a Argentina para hacer un reportaje de un músico local, pero su ineptitud les lleva al país equivocado. Mientras colaboran con los lugareños para crear una tendencia viral, se forjan relaciones en medio de una crisis sanitaria global en ciernes.",
+   "y": "2025"
   },
   {
    "t": "The Mastermind",
    "a": "Kelly Reichard",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/1LxxcBW2Y6HezxNTjOIDZrEAGRY.jpg",
+   "sin": "1970. En un tranquilo rincón de Massachusetts, JB Mooney (Josh O'Connor), un carpintero en paro, se convierte en un ladrón de arte y organiza un audaz atraco. Mooney y dos cómplices entran en un museo a plena luz del día y roban cuatro cuadros. Pero conservar las obras resultará más difícil que robarlas y Mooney se verá obligado a vivir como un fugitivo.",
+   "y": "2025"
   },
   {
    "t": "The Girl with the Needle",
    "a": "Manus von Horn",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/7AXkSJ9zVSTL7vzTeBryx22kYDa.jpg",
+   "sin": "Karoline, una joven trabajadora de una fábrica, lucha por sobrevivir en la Copenhague posterior a la Primera Guerra Mundial. Cuando es despedida, abandonada en la calle y estando embarazada, conoce a Dagmar, una carismática mujer que dirige una agencia de adopción clandestina y ayuda a las madres a encontrar hogares de acogida para sus hijos no deseados. Sin ningún otro sitio al que acudir, Karoline asume el papel de nodriza. Se crea una fuerte conexión entre las dos mujeres, pero el mundo de Karoline se desmorona cuando descubre lo que se oculta tras su trabajo.",
+   "y": "2024"
   },
   {
    "t": "The Piano Teacher",
    "a": "Michael Haneke",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/pR7lOkoI5XRan0NDqMpuw5eRkx2.jpg",
+   "sin": "Erika Kohut, a sexually repressed piano teacher living with her domineering mother, meets a young man who starts romantically pursuing her.",
+   "y": "2001"
   },
   {
    "t": "The Umbrellas of Cherbourg",
    "a": "Jacques Demy",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/q29ZeN0RGtY5PWQPK37exqdGUvI.jpg",
+   "sin": "This simple romantic tragedy begins in 1957. Guy Foucher, a 20-year-old French auto mechanic, has fallen in love with 17-year-old Geneviève Emery, an employee in her widowed mother's chic but financially embattled umbrella shop. On the evening before Guy is to leave for a two-year tour of combat in Algeria, he and Geneviève make love. She becomes pregnant and must choose between waiting for Guy's return or accepting an offer of marriage from a wealthy diamond merchant.",
+   "y": "1964"
   },
   {
    "t": "The Young Girls of Rochefort",
    "a": "Jacques Demy",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/3hwBLy24duQxwW9DeWy51bDtDgR.jpg",
+   "sin": "In the seaside town of Rochefort, twin sisters Delphine and Solange dream of love and artistic fulfillment beyond their quiet lives. As sailors, artists, musicians, and chance visitors pass through town during a weekend fair, a web of near-misses and romantic longing brings ideal partners tantalizingly close—without their realizing it.",
+   "y": "1967"
   },
   {
    "t": "The Double Life of Veronique",
    "a": "Krzysztoff Klesilowski",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/6JlKQggwMaDy2lzDVb7dScninFM.jpg",
+   "sin": "Weronika vive en Polonia y tiene una brillante carrera como cantante, pero padece una grave dolencia cardíaca. En Francia, a más de mil kilómetros, vive Véronique, otra joven idéntica que guarda muchas similitudes vitales con ella, como su enfermedad y su gran pasión por la música. Ambas, a pesar de la distancia y de no tener aparentemente ninguna relación, son capaces de sentir que no están solas.",
+   "y": "1991"
   },
   {
    "t": "No Country for Old Men",
@@ -628,12 +788,16 @@
    "d1": "2026-09-04",
    "r": false,
    "p": "/zEPHUBFa7mFsF9xO5Vzx6mjZ1JE.jpg",
-   "sin": "Un cazador de tesoros se encuentra en una espiral de violencia después de tropezar con una bolsa de dinero en medio del desierto texano. Perseguido por un despiadado asesino, se desencadena una serie de eventos mortales que ponen a prueba su astucia y su supervivencia en un juego donde cada decisión tiene consecuencias letales."
+   "sin": "Un cazador de tesoros se encuentra en una espiral de violencia después de tropezar con una bolsa de dinero en medio del desierto texano. Perseguido por un despiadado asesino, se desencadena una serie de eventos mortales que ponen a prueba su astucia y su supervivencia en un juego donde cada decisión tiene consecuencias letales.",
+   "y": "2007"
   },
   {
    "t": "Mishima",
    "a": "Paul Schareder",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/6P9jhxgdLGJMxlteZzuIcMQtM96.jpg",
+   "sin": "A fictional account of the life of Japanese author Yukio Mishima, combining dramatizations of three of his novels and a depiction of the events of November 25th, 1970.",
+   "y": "1985"
   },
   {
    "t": "El silencio de los inocentes",
@@ -643,7 +807,8 @@
    "d1": "2026-04-12",
    "r": true,
    "p": "/jrzX7TCmoD5gedFeqb1iB9sBaSn.jpg",
-   "sin": "Clarice Starling, del FBI, se aventura a una prisión de máxima seguridad para analizar el cerebro enfermo de Hannibal Lecter, un psiquiatra convertido en caníbal."
+   "sin": "Clarice Starling, del FBI, se aventura a una prisión de máxima seguridad para analizar el cerebro enfermo de Hannibal Lecter, un psiquiatra convertido en caníbal.",
+   "y": "1991"
   },
   {
    "t": "Bluemoon",
@@ -658,30 +823,46 @@
    "d1": "2026-03-08",
    "r": true,
    "p": "/efnvsuEdkdwiWR7WyQ2QgcGt8mM.jpg",
-   "sin": "Hirayama está contento con su vida como limpiador de baños en Tokio. Fuera de su rutina estructurada, le encanta la música en cintas de casete, los libros y tomar fotografías de árboles. A través de encuentros inesperados, reflexiona sobre cómo encontrar la belleza en el mundo."
+   "sin": "Hirayama está contento con su vida como limpiador de baños en Tokio. Fuera de su rutina estructurada, le encanta la música en cintas de casete, los libros y tomar fotografías de árboles. A través de encuentros inesperados, reflexiona sobre cómo encontrar la belleza en el mundo.",
+   "y": "2023"
   },
   {
    "t": "Stalker",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/c6lF6PYnq6rtYTUM8me0D0DCpwa.jpg",
+   "sin": "En un lugar de Rusia llamado \"La Zona\", hace algunos años se estrelló un meteoro. A pesar de que el acceso a este lugar está prohibido, los \"stalkers\" se dedican a guiar a quienes se atreven a aventurarse en este inquietante paraje.",
+   "y": "1979"
   },
   {
    "t": "Minari",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/tV4DsRCDVl0Xr41o1dGnWgbZ9GL.jpg",
+   "sin": "David, un niño coreano-americano de 7 años, ve cómo su vida cambia, de la noche a la mañana, cuando su padre decide mudarse junto a toda su familia a una zona rural de Arkansas para abrir allí una granja, con el propósito de lograr alcanzar el sueño americano.",
+   "y": "2020"
   },
   {
    "t": "Banda sonora para un golpe de estado",
    "a": "Johan Grimonpez",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/eZOB9UurVQjpdIp72L49pyd3anw.jpg",
+   "sin": "El jazz y la descolonización se entrelazan en esta montaña rusa histórica que reescribe el episodio de la Guerra Fría que llevó a los músicos Abbey Lincoln y Max Roach a colarse en el Consejo de Seguridad de la ONU en protesta por el asesinato de Patrice Lumumba.",
+   "y": "2024"
   },
   {
    "t": "Black dog",
    "a": "Gouzhen",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/3p7xhCU65tkoXrCwYjTCnssGPoy.jpg",
+   "sin": "Jack Crews es un camionero profesional que perdió su licencia y fue a prisión tras verse envuelto en un fatal accidente. Despojado de los medios para subsistir, Jack se ve forzado a volver a la carretera para entregar un cargamento ilegal de armas al hombre que ha secuestrado a su familia.",
+   "y": "1998"
   },
   {
    "t": "A la deriva",
    "a": "Feng liu yi dai",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/qD5htgIVr66Rgtdm8ovLFR4Z8Zq.jpg",
+   "sin": "Basada en una historia real, narra cómo la pareja formada por los jóvenes Tami Oldham  y su novio Richard se hace a la mar en su velero, pero en medio del océano se ven sorprendidos por una de las mayores tormentas jamás registradas. Tras el paso del huracán, Richard sale herido, y Tami tendrá que ponerse al mando para intentar sobrevivir a la deriva con el velero roto, sin comida y sin agua.",
+   "y": "2018"
   },
   {
    "t": "One Battle after another",
@@ -691,7 +872,8 @@
    "d1": "2026-02-07",
    "r": true,
    "p": "/kgVBwI8V4jjYTEbfyugEr6sDa7v.jpg",
-   "sin": "Cuando su malvado némesis resurge después de 16 años, una banda de ex revolucionarios se reúne para rescatar a la hija de uno de los suyos."
+   "sin": "Cuando su malvado némesis resurge después de 16 años, una banda de ex revolucionarios se reúne para rescatar a la hija de uno de los suyos.",
+   "y": "2025"
   },
   {
    "t": "The smashing machine",
@@ -701,41 +883,63 @@
    "d1": "2026-03-14",
    "r": true,
    "p": "/3NzQbBgaHsOp7HiHdiIKF0A5YOw.jpg",
-   "sin": "La historia del campeón de artes marciales mixtas y de la UFC, Mark Kerr."
+   "sin": "La historia del campeón de artes marciales mixtas y de la UFC, Mark Kerr.",
+   "y": "2025"
   },
   {
    "t": "Twin Peaks SERIE",
    "a": "Mark Frost y David Lynch",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/lA9CNSdo50iQPZ8A2fyVpMvJZAf.jpg",
+   "sin": "El excéntrico agente del FBI Dale Cooper (Kyle MacLachlan) llega a Twin Peaks, una pequeña población montañosa, para investigar el brutal asesinato de la joven y bella Laura Palmer, la chica más popular del instituto de la localidad. Con la ayuda del sheriff del pueblo, el amable Harry S. Truman (Michael Ontkean), el agente Cooper comienza a interrogar a los habitantes del pueblo y va descubriendo poco a poco que muchos de ellos esconden oscuros y misteriosos secretos.",
+   "y": "1990"
   },
   {
    "t": "The curse SERIE",
    "a": "Nathan Fielder y Benny Safdie",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/k2qJPaGFdyFXEEJpwG5HrmeNpjv.jpg",
+   "sin": "Una supuesta maldición perturba las vidas de una pareja de recém-casados ​​mientras protagonizan su nuevo programa de HGTV.",
+   "y": "2023"
   },
   {
    "t": "The rehearsal / los ensayos",
    "a": "Nathan Fielder",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/ogCTDqPQ52BcbnTX8VMetNsljEH.jpg",
+   "sin": "First-year acting student Stanley mines his girlfriend's family scandal as material for the end-of-year show at drama school. The result is a moral minefield.",
+   "y": "2016"
   },
   {
    "t": "Euphoria",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/Anw3eLdNVRXafpYktwRzAGd6sPW.jpg",
+   "sin": "Tras pasar mucho tiempo separadas, Emilie vueve a encontrarse con su hermana menor, Ines, una fotógrafa que vive en Nueva York. Ambas se embarcan en un viaje a Europa que traerá una serie de inesperados acontecimientos. Emilie le pedirá a su hermana que vaya con ella a una mansión apartada, regentado por Marina, que les dice que es un sitio para quienes quieren disfrutar de un final sereno para sus vidas. La aterrorizada Ines sabrá entonces que Emilie padece una enfermedad terminal y que quiere pasar los últimos días de su vida con ella. Este giro de los acontecimientos desnudará la relación entre las hermanas.",
+   "y": "2018"
   },
   {
    "t": "True detective",
    "a": "Nic Pizzolatto",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/ihkE9amE7oaGauanU1RG4ZVj1e4.jpg",
+   "sin": "Desde su infancia, la joven Mary Giordano (Alicia Silverstone) está fascinada por los crímenes y el trabajo de detective. Avida lectora de la revista “Crimen verdadero”, se siente obsesionada desde hace años por el homicidio y mutilación de su compañera de clase de catorce años Kathleen Donlevy (Alissa Dowdy). Mary empieza sola a investigar este horrible y misterioso crimen que no dejó ni sospechosos, ni testimonios, incluso ni pistas.",
+   "y": "1995"
   },
   {
    "t": "IRMA VEP 1996 o 2022",
    "a": "Olivier Assayas, 1996",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/lAS2egLUnQnDKZ5fSnE7jr7Jinw.jpg",
+   "sin": "A has-been French filmmaker wants a Hong Kong actress to be the heroine in a rendering of Les Vampires.",
+   "y": "1996"
   },
   {
    "t": "LA GUERRA DE VIETNAM",
    "a": "Ken Burns y Lynn Novick",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/oZzlL25BLNPKEu4Q9ATEzUhpH64.jpg",
+   "sin": "A powerful drama of soaring ambition and shattered dreams that takes a provocative insider's look at the way the USA goes to war—as seen from inside the LBJ White House leading up to and during the Vietnam War.",
+   "y": "2003"
   },
   {
    "t": "Samurai de ojos azules",
@@ -748,8 +952,9 @@
    "e": "vista",
    "d1": "2026-01-31",
    "r": true,
-   "p": "/6oICwEhUWDH0MJyjvMB8crm3V7g.jpg",
-   "sin": "En esta narrativa bifurcada del crimen, un sicario desilusionado intenta escapar de su estilo de vida violento en contra de los deseos de su pareja, que está enamorada de él, y un excéntrico mudo se encuentra repetidamente, y luego se enamora de una mujer deprimida que busca a la prostituta que supuestamente robó los afectos de su exnovio."
+   "p": "/yyM9BPdwttK5LKZSLvHae7QPKo1.jpg",
+   "sin": "En esta narrativa bifurcada del crimen, un sicario desilusionado intenta escapar de su estilo de vida violento en contra de los deseos de su pareja, que está enamorada de él, y un excéntrico mudo se encuentra repetidamente, y luego se enamora de una mujer deprimida que busca a la prostituta que supuestamente robó los afectos de su exnovio.",
+   "y": "1995"
   },
   {
    "t": "Numberg Documental",
@@ -757,11 +962,17 @@
   },
   {
    "t": "El sexto sentido",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/wcnLlfQ2USwvyYbd6XgtNEOQfMT.jpg",
+   "sin": "El doctor Malcom Crowe es un conocido psicólogo infantil de Philadelphia que vive obsesionado por el doloroso recuerdo de un joven paciente desequilibrado al que fue incapaz de ayudar. Cuando conoce a Cole Sear, un aterrorizado y confuso niño de ocho años que necesita tratamiento, ve que se le presenta la oportunidad de redimirse haciendo todo lo posible por ayudarlo. Sin embargo, el doctor Crowe no está preparado para conocer la terrible verdad acerca del don sobrenatural de su paciente: recibe visitas no deseadas de espíritus atormentados.",
+   "y": "1999"
   },
   {
    "t": "The good the bad and the ugly",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/vR0PQ6oWYLPU24rgRxp4NN6u78s.jpg",
+   "sin": "A Italian western parody, of Sergio Leone's THE GOOD, THE BAD and the UGLY...but with Star Wars characters. With respect to Ennio Morricone's unforgettable and entirely iconic film score.",
+   "y": "2015"
   },
   {
    "t": "La mujer que cantaba / Incendies",
@@ -779,15 +990,22 @@
    "d1": "2026-06-05",
    "r": true,
    "p": "/muAsDE6qAqdKB2VJsIzo1uVSSuM.jpg",
-   "sin": "Francia, 1770. Marianne, una pintora, recibe un encargo de una condesa que consiste en realizar el retrato de bodas de su hija Héloïse, una joven que acaba de dejar el convento y que tiene serias dudas respecto a su próximo matrimonio. Marianne tiene que retratarla sin su conocimiento, por lo que se dedica a investigarla a diario."
+   "sin": "Francia, 1770. Marianne, una pintora, recibe un encargo de una condesa que consiste en realizar el retrato de bodas de su hija Héloïse, una joven que acaba de dejar el convento y que tiene serias dudas respecto a su próximo matrimonio. Marianne tiene que retratarla sin su conocimiento, por lo que se dedica a investigarla a diario.",
+   "y": "2019"
   },
   {
    "t": "Titane",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/qGu6CHagpxv1XW6Bn3sUJ9SFaH0.jpg",
+   "sin": "Cuando legiones de monstruosas criaturas, denominadas Kaiju, comienzan a salir del mar, se inicia una guerra que acabará con millones de vidas y que consumirá los recursos de la humanidad durante interminables años. Para combatir a los Kaiju gigantes diseñan un tipo especial de arma: enormes robots, llamados Jaegers, que son controlados simultáneamente por dos pilotos cuyas mentes están bloqueadas en un puente neural. Pero incluso los Jaegers proporcionan poca defensa ante los incansables Kaiju. A punto de la derrota, las fuerzas que defienden a la humanidad no tienen otra elección que recurrir a dos insólitos héroes: un ex piloto acabado y un aprendiz que todavía no se ha puesto a prueba. Ambos se unen para traer a un legendario pero al parecer obsoleto Jaeger del pasado. Juntos, son la última esperanza de la humanidad frente al Apocalipsis que se avecina",
+   "y": "2013"
   },
   {
    "t": "In the mood for love",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/c6Xh8CqkKbaVRsmYfJGGiZXSjtn.jpg",
+   "sin": "A documentary following Wong Kar-wai and his cast and crew through the production of his 2000 film In the Mood for Love.",
+   "y": "2001"
   },
   {
    "t": "The duke of burgain",
@@ -795,11 +1013,17 @@
   },
   {
    "t": "Manticora",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/q0aBTr5powKFlD08cQ5FqKkC4VQ.jpg",
+   "sin": "Sigue a Julian, un exitoso diseñador de videojuegos torturado por un oscuro secreto. Cuando Diana aparezca en su vida, Julian comenzará a ver una oportunidad de ser feliz. Según Vermut, “Mantícora” habita en el mismo universo de terror cotidiano que el resto de sus películas hasta la fecha. “'Mantícora' habla de un verdadero monstruo, ese que vive entre nosotros, algo con lo que te puedes topar en el metro o en la cola de la panadería. Habla de la necesidad de un monstruo de amar y ser amado \". Vermut explicó y agregó: \"Es una historia sobre el amor y los monstruos en los tiempos modernos\".",
+   "y": "2022"
   },
   {
    "t": "The lobster",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/uGJ7JNSwvt9wr4XO2uoNGtXIdrq.jpg",
+   "sin": "En un futuro próximo distópico, las personas solteras, según las leyes de La Ciudad, son llevadas al Hotel, donde son obligadas a encontrar una pareja romántica en 45 días o son transformadas en bestias y enviadas al Bosque.",
+   "y": "2015"
   },
   {
    "t": "Only love left alive",
@@ -814,44 +1038,69 @@
    "d1": "2026-02-14",
    "r": true,
    "p": "/jIVa5m9s7bKYdI0KH8wFw1qLxHl.jpg",
-   "sin": "Intentando dejar atrás sus vidas problemáticas, los hermanos gemelos regresan a su pueblo natal para empezar de nuevo, solo para descubrir que un mal aún mayor los espera para darles la bienvenida."
+   "sin": "Intentando dejar atrás sus vidas problemáticas, los hermanos gemelos regresan a su pueblo natal para empezar de nuevo, solo para descubrir que un mal aún mayor los espera para darles la bienvenida.",
+   "y": "2025"
   },
   {
    "t": "No other land Documental",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/yy01VhZJ0EXnAzaUZ6cIaG7QCQU.jpg",
+   "sin": "This film made by a Palestinian-Israeli collective shows the destruction of the occupied West Bank's Masafer Yatta by Israeli soldiers and the alliance which develops between the Palestinian activist Basel and Israeli journalist Yuval.",
+   "y": "2024"
   },
   {
    "t": "Raging bull",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/uTrGbVJMcINTZaMW3J6PJ7kZlV6.jpg",
+   "sin": "Jake la Motta es un joven boxeador que se entrena duramente con la ayuda de su hermano y mánager Joey. Su sueño es convertirse en el campeón de los pesos medios. Pero Jake es un paranoico muy violento que descarga su agresividad tanto dentro como fuera del ring. Incluso su hermano es víctima de su enfermizo carácter. Cuando, por fin, alcanza el éxito, su vida se convierte en una pesadilla. Por un lado, su matrimonio marcha cada vez peor debido a sus contantes salidas nocturnas con otras mujeres; por otro, la mafia lo presiona para que amañe combates.",
+   "y": "1980"
   },
   {
    "t": "The departed",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/x8bBjXbVS7V7r5g2PPCUpkHuL7M.jpg",
+   "sin": "Dos hombres, uno un policía encubierto y el otro un criminal infiltrado en la policía. Mientras intentan desenmascararse, se ven atrapados en una peligrosa red de engaños y traiciones en Boston. Ambos luchan por su supervivencia mientras intentan descubrir la identidad del otro.",
+   "y": "2006"
   },
   {
    "t": "Black Swan",
    "a": "Darren Aronovsky",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/eJuoXzQPnBeiezrRsQCMjetS1fM.jpg",
+   "sin": "Nina Sayers, una bailarina comprometida, lucha por mantener su cordura después de ganar el papel principal en una producción de \"El lago de los cisnes\" de Tchaikovsky.",
+   "y": "2010"
   },
   {
    "t": "Mr. Nobody",
    "a": "Javi Van",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/ddO5a3tMPpQutSDQO1bESgLWadB.jpg",
+   "sin": "La tranquila vida de Hutch Mansell, un padre de familia, se ve interrumpido cuando dos ladrones irrumpen su casa durante la noche. Impulsado por su furia latente, toma un camino brutal qué desvelará oscuros secretos que luchó por dejar atrás.",
+   "y": "2021"
   },
   {
    "t": "Forgotten",
    "a": "Jan Hang-jun",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/hvImPHfs65LM6JvAtcW53WYP18R.jpg",
+   "sin": "Telly Paretta se encuentra atormentada por el recuerdo de su hijo de ocho años, Sam, fallecido hace 14 meses en un accidente aéreo. Mientras intenta superar la pena y el consiguiente alejamiento de su marido Jim, su psiquiatra, el Dr. Munce, le informa de que está sufriendo alucinaciones, que su hijo nunca existió y que ella misma está creando sus memorias. Confusa, intenta encontrar evidencias de la existencia de Sam, fotos, vídeos, libros de recuerdos. Pero todo ha desaparecido. Telly está convencida de que se está volviendo loca hasta que conoce a Ash Correll, el padre de una de las otras víctimas del accidente de aviación. Juntos, se embarcan en una búsqueda para probar la existencia de sus hijos y demostrar su salud mental.",
+   "y": "2004"
   },
   {
    "t": "Moon",
    "a": "Duncan Jones",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/6c3ll5lULUaqeNNko1p8q8pmroi.jpg",
+   "sin": "En el otro lado de la luna, el solitario minero Sam avanza lentamente hacia el final de su período de tres años trabajando para una mega corporación que ha encontrado una veta de oro en la roca lunar. Pero, la locura acecha.",
+   "y": "2009"
   },
   {
    "t": "The skin i live in",
    "a": "Pedro Almodóvar",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/sW6pB4C674TDMhFcBXDbz7L0ppO.jpg",
+   "sin": "Un brillante cirujano plástico crea una piel sintética que resiste cualquier tipo de daño. Su conejillo de indias: una misteriosa y volátil mujer que tiene la clave de su obsesión.",
+   "y": "2011"
   },
   {
    "t": "Tenet",
@@ -861,37 +1110,56 @@
    "d1": "2026-12-05",
    "r": false,
    "p": "/jFAi1Uv3JjNPEgjKuneG5mBlAvA.jpg",
-   "sin": "Una acción épica que gira en torno al espionaje internacional, los viajes en el tiempo y la evolución, en la que un agente secreto debe evitar la Tercera Guerra Mundial."
+   "sin": "Una acción épica que gira en torno al espionaje internacional, los viajes en el tiempo y la evolución, en la que un agente secreto debe evitar la Tercera Guerra Mundial.",
+   "y": "2020"
   },
   {
    "t": "Memento",
    "a": "Christopher Nolan",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/4fyZ1u4amzo5a5dIxUApACIvsl1.jpg",
+   "sin": "Un hombre con pérdida de memoria a corto plazo intenta localizar al asesino de su esposa.",
+   "y": "2000"
   },
   {
    "t": "The Game",
    "a": "David Fincher",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/us1lgJerKgrDqfGyMMwM9m9UIMj.jpg",
+   "sin": "El multimillonario Nicholas Van Orton (Michael Douglas) tiene todo lo que un hombre puede desear. Pero Conrad (Sean Penn), su díscolo hermano, aún es capaz de encontrar un regalo de cumpleaños que pueda sorprenderle: su ingreso en un club de ocio capaz de diseñar a su medida aventuras y pasatiempos exclusivos.",
+   "y": "1997"
   },
   {
    "t": "Mother",
    "a": "Darren Aronofsky",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/67FkkLkcDSbRN9aPDCxIag0ja3Y.jpg",
+   "sin": "La relación de una pareja se pone a prueba cuando unas personas llegan a su casa sin invitación, lo que altera su tranquila existencia.",
+   "y": "2017"
   },
   {
    "t": "Source Code",
    "a": "Duncan Jones",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/A9r0zWPEOfccdR97he8IWqr7C7w.jpg",
+   "sin": "El capitán Colter Stevens (Gyllenhaal), que participa en un programa experimental del gobierno para investigar un atentado terrorista, se despierta en la piel de un viajero del tiempo cuya misión es vivir una y otra vez el atentado a un tren hasta que consiga averiguar quién es el culpable. Una oficial de comunicaciones (Farmiga) guiará a Stevens en su viaje a través del tiempo. En el tren el joven conoce a una viajera (Monaghan) por la que se sentirá atraído.",
+   "y": "2011"
   },
   {
    "t": "Predestination",
    "a": "Michael Spierig, Peter Spierig",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/qXabr1nGFE3HCdIlU9xFGqALALg.jpg",
+   "sin": "Un agente especial de un departamento secreto del gobierno, una agencia creada en los años 80 que permite realizar viajes en el tiempo, tendrá que realizar una compleja serie de \"saltos\" hacia atrás en el tiempo con el fin de detener al conocido como \"el terrorista fallido\", un individuo que está poniendo bombas por todo el país con miles de víctimas. En uno de sus viajes a los 70, el agente, que trabaja encubierto como camarero de un bar, conoce a un hombre que le narra una historia extraordinaria.",
+   "y": "2014"
   },
   {
    "t": "Memories of murder",
    "a": "Bong Joon-ho",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/eq4oNv2fcDw8murQ9RYyCVbhPHC.jpg",
+   "sin": "Corea del Sur, 1986. Una joven aparece brutalmente violada y asesinada. Dos meses después, se producen una serie de violaciones y asesinatos en circunstancias similares. Para buscar al asesino, se organiza un destacamento especial, encabezado por un detective de la policía local (Park Doo-man) y un detective de la policía de Seúl (Seo Tae-yoon), que ha solicitado ser asignado al caso.",
+   "y": "2003"
   },
   {
    "t": "Oldboy",
@@ -901,15 +1169,22 @@
    "d1": "2026-02-28",
    "r": true,
    "p": "/kHZPjZi6BVimy4p3EW3Nkpxu1Y0.jpg",
-   "sin": "Min-sik Choi es un hombre de negocios coreano que un día es secuestrado y confinado durante años en una celda en la que sólo hay una televisión. Y, sin embargo, ignora por qué razón está allí..."
+   "sin": "Min-sik Choi es un hombre de negocios coreano que un día es secuestrado y confinado durante años en una celda en la que sólo hay una televisión. Y, sin embargo, ignora por qué razón está allí...",
+   "y": "2003"
   },
   {
    "t": "The butterfly effect",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/vtqJkVTvrxbk2BehGO6e6izsUBa.jpg",
+   "sin": "Evan Treborn sufre desmayos durante acontecimientos significativos de su vida. A medida que crece, encuentra una forma de recordar estos recuerdos perdidos y una forma sobrenatural de alterar su vida.",
+   "y": "2004"
   },
   {
    "t": "The invisible guest",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/pAGYftcdwEcTGyS4s4SIXw3YWer.jpg",
+   "sin": "Barcelona, España. Adrián Doria, un joven y exitoso empresario acusado de homicidio, se reúne una noche con Virginia Goodman, una abogada experta en interrogatorios, con el propósito de urdir una estrategia de defensa.",
+   "y": "2017"
   },
   {
    "t": "Babel",
@@ -919,7 +1194,8 @@
    "d1": "2026-01-10",
    "r": true,
    "p": "/os6R4WX50SoOclBt0U9XjdyReaR.jpg",
-   "sin": "La tragedia golpea a un matrimonio que está de vacaciones en el desierto marroquí, lo que da inicio a una historia entrelazada que involucra a cuatro familias diferentes."
+   "sin": "La tragedia golpea a un matrimonio que está de vacaciones en el desierto marroquí, lo que da inicio a una historia entrelazada que involucra a cuatro familias diferentes.",
+   "y": "2006"
   },
   {
    "t": "Marty Supreme",
@@ -929,11 +1205,15 @@
    "d1": "2026-01-17",
    "r": true,
    "p": "/guRmwb1r337m2tKBH9KcE3vOpGE.jpg",
-   "sin": "Ambientada en el vibrante mundo del tenis de mesa de los años 50, Marty Supreme sigue a Marty Mauser (Timothée Chalamet), un joven soñador decidido a ganarse el respeto en un deporte que nadie toma en serio. Inspirada en el espíritu del legendario jugador de ping-pong, la película narra el descenso de Marty hacia la obsesión, las apuestas y la redención, mientras arriesga todo para transformar su improbable pasión en grandeza y como cambio algo en el al final luego de conocer a su hija."
+   "sin": "Ambientada en el vibrante mundo del tenis de mesa de los años 50, Marty Supreme sigue a Marty Mauser (Timothée Chalamet), un joven soñador decidido a ganarse el respeto en un deporte que nadie toma en serio. Inspirada en el espíritu del legendario jugador de ping-pong, la película narra el descenso de Marty hacia la obsesión, las apuestas y la redención, mientras arriesga todo para transformar su improbable pasión en grandeza y como cambio algo en el al final luego de conocer a su hija.",
+   "y": "2025"
   },
   {
    "t": "Fractured",
-   "e": "por_ver"
+   "e": "por_ver",
+   "p": "/x70sRlURZdk8yHsctTBilQNKCls.jpg",
+   "sin": "Fueron a la sala de emergencias con su hija, que tuvo un accidente. La esposa la lleva a hacerse una tomografía mientras él espera y las horas pasan, pero nunca vuelven.",
+   "y": "2019"
   }
  ]
 }
