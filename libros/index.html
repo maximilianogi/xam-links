@@ -51,6 +51,12 @@ a{color:inherit}
 h1{margin:0;font-size:clamp(52px,13vw,136px);font-weight:500;letter-spacing:-.05em;line-height:.86;font-variation-settings:"opsz" 96}
 .lede{margin:16px auto 0;color:var(--muted);max-width:46ch;font-size:15px;line-height:1.55}
 .lede b{color:var(--ink);font-weight:500}
+/* El texto de arriba aparece palabra por palabra la primera vez que mueves el mouse o tocas la pantalla */
+.lede:not(.partida){visibility:hidden}
+.lede .w{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(.4em);
+  transition:opacity .7s ease,filter .7s ease,transform .8s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--i) * 40ms)}
+.lede.visto .w{opacity:1;filter:blur(0);transform:none}
+@media (prefers-reduced-motion: reduce){.lede .w{transition:opacity .3s ease;filter:none;transform:none}}
 .controls{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:30px;width:100%}
 .search{width:min(440px,100%);font:inherit;font-family:var(--serif);font-style:italic;font-size:19px;padding:8px 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:center;border-radius:0}
 .search::placeholder{color:var(--muted)}
@@ -318,6 +324,34 @@ const leidos = LIBROS.filter(b => b.e === "leido");
 const esteAño = String(new Date().getFullYear());
 document.getElementById("lede").innerHTML =
   `<b>${leidos.length} libros leídos</b>, ${leidos.filter(b => (b.d1||"").startsWith(esteAño)).length} en ${esteAño}. ${matchMedia("(hover:hover)").matches ? "Pasa el cursor por los lomos o toca uno para sacarlo del estante." : ""}`;
+/* Parte el texto en palabras y lo muestra con la primera señal de vida: mover el mouse, tocar, deslizar o una tecla */
+function partirPalabras(el){
+  const textos = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) textos.push(w.currentNode);
+  let i = 0;
+  textos.forEach(t => {
+    const frag = document.createDocumentFragment();
+    t.textContent.split(/(\s+)/).forEach(p => {
+      if (!p) return;
+      if (/^\s+$/.test(p)) { frag.append(p); return; }
+      const s = document.createElement("span"); s.className = "w"; s.style.setProperty("--i", i++); s.textContent = p; frag.append(s);
+    });
+    t.replaceWith(frag);
+  });
+  el.classList.add("partida");
+}
+const lede = document.getElementById("lede");
+partirPalabras(lede);
+const SENALES = ["pointermove", "pointerdown", "touchstart", "wheel", "keydown"];   // el scroll solo cuenta si es de la página (los estantes se acomodan solos al cargar)
+const despertar = e => {
+  if (e?.type === "pointermove" && !e.movementX && !e.movementY) return;   // el navegador manda movimientos falsos cuando la página se acomoda
+  SENALES.forEach(ev => removeEventListener(ev, despertar, true));
+  removeEventListener("scroll", despertar);
+  requestAnimationFrame(() => lede.classList.add("visto"));
+};
+SENALES.forEach(ev => addEventListener(ev, despertar, { capture: true, passive: true }));
+addEventListener("scroll", despertar, { passive: true });
+
 
 /* ---------- Estantes ----------
    Leídos: lo más antiguo a la izquierda, lo de hoy a la derecha; arranca en el presente.
