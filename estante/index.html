@@ -39,44 +39,54 @@ body{
 }
 button{font:inherit;color:inherit}
 a{color:inherit}
-.page{max-width:1240px;margin:0 auto;padding:0 16px 80px}
-@media (min-width:960px){.page{padding:0 48px 96px}}
+.page{padding:0 0 80px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 16px}
+@media (min-width:960px){.wrap{padding:0 48px}}
 
 .top{display:flex;justify-content:space-between;align-items:center;padding:16px 0 0;font-size:15px;gap:12px}
 .top a{text-decoration:none;font-weight:600;white-space:nowrap}
 .theme{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer}
 
+/* Primera pantalla: título arriba, estante de leídos al fondo */
+.first{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.hello{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 0 24px}
 h1{
-  margin:28px 0 0;font-size:clamp(64px,16vw,150px);font-weight:800;letter-spacing:-.06em;line-height:.82;
+  margin:0;font-size:clamp(64px,15vw,150px);font-weight:800;letter-spacing:-.06em;line-height:.82;
   font-variation-settings:"opsz" 96;
 }
-.lede{margin:14px 2px 0;color:var(--muted);max-width:44ch}
+.lede{margin:18px auto 0;color:var(--muted);max-width:42ch}
 .lede b{color:var(--ink);font-weight:600}
-
-/* Filtros */
-.controls{position:sticky;top:0;z-index:5;background:var(--bg);margin:28px -16px 0;padding:12px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-@media (min-width:960px){.controls{margin:36px -48px 0;padding:14px 48px}}
-.search{flex:1 1 220px;max-width:360px;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.controls{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:28px;width:100%}
+.search{width:min(420px,100%);font:inherit;font-size:16px;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:center;border-radius:0}
 .search::placeholder{color:var(--muted)}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.search:focus{outline:none;border-bottom-color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:100%;padding:2px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer}
-.chip span{opacity:.6;font-weight:400}
+.chip{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 13px;font-size:14px;font-weight:600;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
-/* Estante */
-.section{margin-top:44px}
-.section-head{display:flex;align-items:baseline;gap:12px;margin:0 2px 18px}
-.section-head h2{margin:0;font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1}
-.section-head span{color:var(--muted);font-size:15px}
-.row{position:relative;display:flex;align-items:flex-end;gap:3px;padding:0 10px;min-height:40px;margin-bottom:46px}
-.row::after{ /* la repisa */
-  content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;border-radius:2px;
-  background:linear-gradient(var(--ledge),var(--ledge-edge));
-  box-shadow:0 10px 18px -10px var(--book-shadow);
+/* Estantes de una sola fila que se deslizan de lado */
+.shelf-block{position:relative}
+.shelf-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:8px}
+.shelf-head h2{margin:0;font-size:15px;font-weight:600;color:var(--muted)}
+.shelf-head h2 b{color:var(--ink)}
+.shelf-head span{font-size:14px;color:var(--muted)}
+.scroller{
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;
+  padding:44px 0 0;cursor:grab;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);
 }
-.empty{margin:40px 2px;color:var(--muted)}
-.shelf{margin-top:56px}
+.scroller::-webkit-scrollbar{display:none}
+.scroller.drag{cursor:grabbing}
+.scroller.drag .bk{pointer-events:none}
+.row{display:flex;align-items:flex-end;gap:3px;width:max-content;padding:0 48px}
+.ledge{height:14px;border-radius:2px;background:linear-gradient(var(--ledge),var(--ledge-edge));box-shadow:0 12px 22px -12px var(--book-shadow)}
+.hint{display:flex;justify-content:space-between;margin-top:12px;font-size:13px;color:var(--muted)}
+.first .shelf-block{padding-bottom:36px}
+.second{margin-top:72px}
+.empty{margin:24px 0 0;color:var(--muted);text-align:center}
+
 .sep{
   flex:none;position:relative;display:flex;align-items:flex-start;justify-content:center;
   background:var(--surface);color:var(--muted);border-radius:4px 4px 0 0;margin:0 6px;
@@ -90,10 +100,10 @@ h1{
   transition:transform .22s cubic-bezier(.2,.7,.2,1);transform-origin:50% 100%;
 }
 .bk:hover,.bk:focus-visible{transform:translateY(-14px)}
-.bk.dim{opacity:.25}
 .bk.out{visibility:hidden}
 .bk:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
 .ribbon{position:absolute;left:28%;top:-16px;width:7px;height:30px;background:var(--signal);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);z-index:0}
+.badge{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:var(--signal);color:var(--signal-ink);font-size:9px;font-weight:800;padding:2px 5px;border-radius:999px;white-space:nowrap}
 
 /* Lomo: reutilizado en el estante y en el libro 3D */
 .sp{
@@ -164,8 +174,8 @@ h1{
 @media (max-width:760px){
   .view{grid-template-columns:1fr;gap:28px;padding:72px 20px 40px;justify-items:center}
   .info{width:100%;max-width:440px}
-  .section-head h2{font-size:32px}
-  .row{gap:2px;padding:0 6px;margin-bottom:40px}
+  .row{gap:2px;padding:0 24px}
+  .scroller{padding-top:38px}
 }
 @media (prefers-reduced-motion: reduce){
   .bk{transition:none}
@@ -175,22 +185,36 @@ h1{
 </head>
 <body>
 <main class="page">
-  <div class="top"><a href="/">← xam</a><button class="theme" id="theme" type="button">Modo claro</button></div>
-  <h1>Lecturas</h1>
-  <p class="lede" id="lede">Cargando el estante…</p>
-
-  <div class="controls">
-    <input class="search" id="q" type="search" placeholder="Buscar libro o autor" aria-label="Buscar libro o autor" autocomplete="off">
-    <div class="chips" role="group" aria-label="Filtros">
-      <button class="chip" data-f="leidos" aria-pressed="true">Leídos</button>
-      <button class="chip" data-f="librero" aria-pressed="false">En mi librero <span id="n-librero"></span></button>
-      <button class="chip" data-f="five" aria-pressed="false">5 estrellas</button>
-      <button class="chip" data-f="again" aria-pressed="false">Los volvería a leer</button>
+  <section class="first">
+    <div class="wrap"><div class="top"><a href="/">← xam</a><button class="theme" id="theme" type="button">Modo claro</button></div></div>
+    <div class="wrap hello">
+      <h1>Lecturas</h1>
+      <p class="lede" id="lede">Cargando el estante…</p>
+      <div class="controls">
+        <input class="search" id="q" type="search" placeholder="Buscar libro o autor" aria-label="Buscar libro o autor" autocomplete="off">
+        <div class="chips" role="group" aria-label="Filtros">
+          <button class="chip" data-f="todos" aria-pressed="true">Todos</button>
+          <button class="chip" data-f="five" aria-pressed="false">5 estrellas</button>
+          <button class="chip" data-f="again" aria-pressed="false">Los volvería a leer</button>
+        </div>
+      </div>
     </div>
-  </div>
+    <div class="shelf-block" id="leidos">
+      <div class="wrap shelf-head"><h2><b>Leídos</b></h2><span id="n-leidos"></span></div>
+      <div class="scroller" data-shelf="leidos"><div class="row"></div></div>
+      <div class="ledge"></div>
+      <div class="wrap hint"><span>← Desliza para ir al pasado</span><span>Hoy</span></div>
+      <p class="wrap empty" id="empty-leidos" hidden>Ningún libro leído coincide con la búsqueda.</p>
+    </div>
+  </section>
 
-  <div id="shelves"></div>
-  <p class="empty" id="empty" hidden>Ningún libro coincide con la búsqueda.</p>
+  <section class="shelf-block second" id="librero">
+    <div class="wrap shelf-head"><h2><b>En mi librero</b> · los que tengo esperando</h2><span id="n-librero"></span></div>
+    <div class="scroller" data-shelf="librero"><div class="row"></div></div>
+    <div class="ledge"></div>
+    <div class="wrap hint"><span>← Más antiguos</span><span>Recién llegados</span></div>
+    <p class="wrap empty" id="empty-librero" hidden>Ningún libro del librero coincide con la búsqueda.</p>
+  </section>
 </main>
 
 <div class="tag" id="tag" aria-hidden="true"></div>
@@ -245,75 +269,93 @@ const leidos = LIBROS.filter(b => b.e === "leido");
 const esteAño = String(new Date().getFullYear());
 document.getElementById("lede").innerHTML =
   `<b>${leidos.length} libros leídos</b>, ${leidos.filter(b => (b.d1||"").startsWith(esteAño)).length} en ${esteAño}. Pasa el cursor por los lomos o toca uno para sacarlo del estante.`;
-document.getElementById("n-librero").textContent = LIBROS.filter(b => b.e === "librero").length;
 
-/* ---------- Secciones y repisas ---------- */
-let filtro = location.hash === "#librero" ? "librero" : "leidos", q = "";
+/* ---------- Estantes ----------
+   Leídos: lo más antiguo a la izquierda, lo de hoy a la derecha; arranca en el presente.
+   Cada grupo (Antes, 2024, 2025, 2026, Ahora) cierra con un separador a su derecha. */
+let filtro = "todos", q = "";
 const norm = s => (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const coincide = b => !q || norm(b.t + " " + b.a).includes(norm(q));
 
-function secciones(){
-  const nq = norm(q);
-  const ok = b => !nq || norm(b.t + " " + b.a).includes(nq);
-  if (filtro === "librero") {
-    const l = LIBROS.filter(b => b.e === "librero" && ok(b)).sort((a,b) => (b.n||"").localeCompare(a.n||"") || a.t.localeCompare(b.t));
-    return l.length ? [{ corto: "Por leer", libros: l }] : [];
-  }
-  const pasa = b => ok(b) && (filtro === "leidos" || (filtro === "five" && b.s === 5) || (filtro === "again" && b.r));
-  const out = [];
-  const ahora = LIBROS.filter(b => b.e === "leyendo" && pasa(b));
-  if (ahora.length) out.push({ corto: "Ahora", libros: ahora });
-  const grupos = {};
+function gruposLeidos(){
+  const pasa = b => coincide(b) && (filtro === "todos" || (filtro === "five" && b.s === 5) || (filtro === "again" && b.r));
+  const out = [], grupos = {};
   leidos.filter(pasa).forEach(b => (grupos[b.d1 ? b.d1.slice(0,4) : "antes"] ||= []).push(b));
-  Object.keys(grupos).filter(k => k !== "antes").sort().reverse().forEach(k =>
-    out.push({ corto: k, libros: grupos[k].sort((a,b) => b.d1.localeCompare(a.d1)) }));
-  if (grupos.antes) out.push({ corto: "Antes", libros: grupos.antes.sort((a,b) => (b.s||0)-(a.s||0) || a.t.localeCompare(b.t)) });
+  if (grupos.antes) out.push({ corto: "Antes", libros: grupos.antes.sort((a,b) => (a.s||0)-(b.s||0) || b.t.localeCompare(a.t)) });
+  Object.keys(grupos).filter(k => k !== "antes").sort().forEach(k => out.push({ corto: k, libros: grupos[k].sort((a,b) => a.d1.localeCompare(b.d1)) }));
+  const ahora = LIBROS.filter(b => b.e === "leyendo" && pasa(b)).sort((a,b) => (a.d0||"").localeCompare(b.d0||""));
+  if (ahora.length) out.push({ corto: "Ahora", libros: ahora });
   return out;
 }
+function gruposLibrero(){
+  const l = LIBROS.filter(b => b.e === "librero" && coincide(b)).sort((a,b) => (a.n||"").localeCompare(b.n||"") || b.t.localeCompare(a.t));
+  return l.length ? [{ libros: l }] : [];
+}
+const DIAS_NUEVO = 45;
+const esNuevo = b => b.n && (Date.now() - new Date(b.n)) / 864e5 <= DIAS_NUEVO;
 
 function medidas(){
-  const ancho = document.getElementById("shelves").clientWidth;
-  const base = ancho < 520 ? 150 : ancho < 900 ? 190 : 232;   // alto de un libro "normal"
-  return { ancho, base };
+  const ancho = innerWidth;
+  return { base: ancho < 520 ? 150 : ancho < 900 ? 190 : 232, sepW: ancho < 520 ? 22 : 28 };
 }
-
-function render(){
-  const { ancho, base } = medidas();
-  const cont = document.getElementById("shelves");
-  const secs = secciones();
-  const gap = ancho < 520 ? 2 : 3, pad = ancho < 520 ? 12 : 20, sepW = ancho < 520 ? 22 : 28;
-  // Un solo estante continuo; cada grupo (Ahora, 2026, 2025...) empieza con un separador
-  const piezas = [];
-  for (const s of secs) {
-    piezas.push({ sep: s.corto, n: s.libros.length, w: sepW + 12 });
-    for (const b of s.libros) piezas.push({ b, w: Math.round(base * b.look.grosor) });
-  }
-  const filas = [[]]; let usado = 0;
-  for (const p of piezas) {
-    if (usado + p.w + gap > ancho - pad && filas.at(-1).length) { filas.push([]); usado = 0; }
-    filas.at(-1).push(p); usado += p.w + gap;
-  }
-  cont.innerHTML = secs.length ? `<div class="shelf">${filas.map(f => `<div class="row">${f.map(p => {
-    if (p.sep) return `<div class="sep" style="width:${sepW}px;height:${Math.round(base * .64)}px" title="${esc(p.sep)}: ${p.n}"><span>${esc(p.sep)}</span><small>${p.n}</small></div>`;
-    const b = p.b, w = p.w, h = Math.round(base * b.look.alto);
+function pintarEstante(nombre, grupos){
+  const { base, sepW } = medidas();
+  const sc = document.querySelector(`.scroller[data-shelf="${nombre}"]`);
+  const desdeDerecha = sc.dataset.listo ? sc.scrollWidth - sc.clientWidth - sc.scrollLeft : 0;
+  sc.firstElementChild.innerHTML = grupos.map(g => g.libros.map(b => {
+    const w = Math.round(base * b.look.grosor), h = Math.round(base * b.look.alto);
     return `<button class="bk${b === abierto ? " out" : ""}" data-id="${b.id}" style="width:${w}px;height:${h}px" aria-label="${esc(b.t)}, ${esc(b.a)}">
-      ${b.e === "leyendo" ? '<span class="ribbon"></span>' : ""}${lomo(b, w, h)}</button>`;
-  }).join("")}</div>`).join("")}</div>` : "";
-  document.getElementById("empty").hidden = secs.length > 0;
-  orden = secs.flatMap(s => s.libros);
+      ${b.e === "leyendo" ? '<span class="ribbon"></span>' : ""}${b.e === "librero" && esNuevo(b) ? '<span class="badge">Nuevo</span>' : ""}${lomo(b, w, h)}</button>`;
+  }).join("") + (g.corto ? `<div class="sep" style="width:${sepW}px;height:${Math.round(base * .64)}px"><span>${esc(g.corto)}</span><small>${g.libros.length}</small></div>` : "")).join("");
+  // Arrancar en el presente (extremo derecho) y conservar la posición al redibujar
+  sc.scrollLeft = sc.scrollWidth - sc.clientWidth - desdeDerecha;
+  sc.dataset.listo = "1";
+  const n = grupos.reduce((a, g) => a + g.libros.length, 0);
+  document.getElementById("empty-" + nombre).hidden = n > 0;
+  return grupos.flatMap(g => g.libros).reverse();   // del presente hacia atrás
 }
-let orden = [], abierto = null;
+function render(){
+  const a = pintarEstante("leidos", gruposLeidos());
+  const b = pintarEstante("librero", gruposLibrero());
+  document.getElementById("n-leidos").textContent = `${a.length} libros`;
+  document.getElementById("n-librero").textContent = `${b.length} por leer`;
+  ordenes = { leidos: a, librero: b };
+}
+let ordenes = {}, orden = [], abierto = null;
 render();
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(render, 120); });
+document.fonts?.ready.then(() => document.querySelectorAll(".scroller").forEach(sc => sc.scrollLeft = sc.scrollWidth));
 
 document.getElementById("q").addEventListener("input", e => { q = e.target.value; render(); });
-document.querySelectorAll(".chip").forEach(c => {
-  c.setAttribute("aria-pressed", String(c.dataset.f === filtro));
-  c.addEventListener("click", () => {
-    filtro = c.dataset.f;
-    document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
-    history.replaceState(null, "", filtro === "librero" ? "#librero" : location.pathname);
-    render();
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+  filtro = c.dataset.f;
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
+  render();
+}));
+if (location.hash === "#librero") document.getElementById("librero").scrollIntoView();
+
+/* Rueda del mouse sobre la franja del estante: mueve el estante (abajo = hacia el pasado).
+   Fuera de la franja, o al llegar al final del estante, la página baja normal. */
+document.querySelectorAll(".scroller").forEach(sc => {
+  sc.addEventListener("wheel", e => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;          // trackpad de lado: lo maneja el navegador
+    const max = sc.scrollWidth - sc.clientWidth;
+    const destino = sc.scrollLeft - e.deltaY;
+    if ((e.deltaY > 0 && sc.scrollLeft <= 0) || (e.deltaY < 0 && sc.scrollLeft >= max - 1)) return;
+    e.preventDefault();
+    sc.scrollLeft = Math.max(0, Math.min(max, destino));
+  }, { passive: false });
+  // Arrastrar con el mouse
+  let x0 = 0, s0 = 0, arrastrando = false, movido = false;
+  sc.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" || e.button !== 0) return; arrastrando = true; movido = false; x0 = e.clientX; s0 = sc.scrollLeft; });
+  addEventListener("pointermove", e => {
+    if (!arrastrando) return;
+    const dx = e.clientX - x0;
+    if (!movido && Math.abs(dx) > 6) { movido = true; sc.classList.add("drag"); tag.classList.remove("show"); }
+    if (movido) sc.scrollLeft = s0 - dx;
   });
+  addEventListener("pointerup", () => { if (!arrastrando) return; arrastrando = false; setTimeout(() => sc.classList.remove("drag"), 0); });
+  sc.addEventListener("click", e => { if (movido) { e.stopPropagation(); e.preventDefault(); movido = false; } }, true);
 });
 
 /* ---------- Tema claro / oscuro (para comparar) ---------- */
@@ -420,6 +462,8 @@ function abrir(b, desde){
 function cerrar(){
   if (!abierto) return;
   const b = abierto, spine = document.querySelector(`.bk[data-id="${b.id}"]`);
+  if (spine) { const sc = spine.closest(".scroller"), r = spine.getBoundingClientRect(), rs = sc.getBoundingClientRect();
+    if (r.left < rs.left + 40 || r.right > rs.right - 40) sc.scrollLeft += (r.left + r.width/2) - (rs.left + rs.width/2); }
   const fin = () => { overlay.classList.remove("open"); document.body.style.overflow = ""; spine?.classList.remove("out"); abierto = null; stage.innerHTML = ""; spine?.focus({ preventScroll: true }); };
   const s = spine?.getBoundingClientRect();
   if (!reducido && s && s.bottom > 0 && s.top < innerHeight) {
@@ -446,9 +490,10 @@ function enlazarNav(){
   document.getElementById("next").onclick = () => cambiar(1);
 }
 
-document.getElementById("shelves").addEventListener("click", e => {
-  const el = e.target.closest(".bk"); if (el) abrir(LIBROS[+el.dataset.id], el);
-});
+document.querySelectorAll(".scroller").forEach(sc => sc.addEventListener("click", e => {
+  const el = e.target.closest(".bk"); if (!el) return;
+  orden = ordenes[sc.dataset.shelf]; abrir(LIBROS[+el.dataset.id], el);
+}));
 document.getElementById("close").addEventListener("click", cerrar);
 overlay.addEventListener("click", e => { if (e.target === overlay || e.target.classList.contains("view")) cerrar(); });
 addEventListener("keydown", e => {
