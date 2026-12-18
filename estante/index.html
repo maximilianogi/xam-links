@@ -177,6 +177,9 @@ h1{
 .b3 .back{background:var(--c);border-radius:5px 2px 2px 5px}
 .shadow3{position:absolute;left:8%;right:8%;bottom:-24px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);filter:blur(4px);transform:translateZ(-1px)}
 
+.info{display:flex;flex-direction:column}
+.info .txt{flex:1;min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+.info .nav{flex:none}
 .info .state{font-size:14px;color:var(--muted);font-weight:600}
 .info h3{margin:8px 0 0;font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,46px);line-height:1.05;letter-spacing:-.01em}
 .info .author{margin:10px 0 0;font-size:18px;color:var(--muted)}
@@ -193,7 +196,9 @@ h1{
 
 @media (max-width:760px){
   .view{grid-template-columns:1fr;gap:28px;padding:72px 20px 40px;justify-items:center}
-  .info{width:100%;max-width:440px}
+  .info{width:100%;max-width:440px;height:auto!important}
+  .info .nav{order:-1;margin:0 0 18px}
+  .info .txt{-webkit-mask-image:none;mask-image:none}
   .row{gap:2px;padding:0 24px}
   .scroller{padding-top:38px}
 }
@@ -486,9 +491,9 @@ function fichaHTML(b){
   else if (b.d1) filas += `<dt>Terminado</dt><dd>${fecha(b.d1)}</dd>`;
   if (b.r !== undefined) filas += `<dt>¿Lo volvería a leer?</dt><dd>${b.r ? "Sí" : "No"}</dd>`;
   const estado = b.e === "leyendo" ? (b.re ? "Relectura en curso" : "Leyendo ahora") : b.e === "librero" ? "En mi librero, por leer" : "Leído";
-  return `<div class="state">${estado}</div><h3 id="b-title">${esc(b.t)}</h3><p class="author">${esc(b.a)}</p>${est}
+  return `<div class="txt"><div class="state">${estado}</div><h3 id="b-title">${esc(b.t)}</h3><p class="author">${esc(b.a)}</p>${est}
     ${filas ? `<dl>${filas}</dl>` : ""}
-    <div class="nav">
+    </div><div class="nav">
       <button class="btn btn-sec" id="prev" type="button">← Anterior</button>
       <button class="btn btn-sec" id="next" type="button">Siguiente →</button>
       ${b.u ? `<a class="btn btn-main" href="${esc(b.u)}" target="_blank" rel="noopener">Dónde comprarlo ↗</a>` : ""}
@@ -499,7 +504,7 @@ const pose = (rot, extra = "") => `${extra} rotateY(${rot + parallax.x}deg) rota
 function abrir(b, desde){
   tag.classList.remove("show");
   abierto = b;
-  construir3D(b); info.innerHTML = fichaHTML(b); enlazarNav();
+  construir3D(b); info.style.height = dims.H + "px"; info.innerHTML = fichaHTML(b); enlazarNav();
   overlay.classList.add("open");
   document.body.style.overflow = "hidden";
   const spine = desde || document.querySelector(`.bk[data-id="${b.id}"]`);
@@ -523,7 +528,13 @@ function cerrar(){
   const b = abierto, spine = document.querySelector(`.bk[data-id="${b.id}"]`);
   if (spine) { const sc = spine.closest(".scroller"), r = spine.getBoundingClientRect(), rs = sc.getBoundingClientRect();
     if (r.left < rs.left + 40 || r.right > rs.right - 40) sc.scrollLeft += (r.left + r.width/2) - (rs.left + rs.width/2); }
-  const fin = () => { overlay.classList.remove("open"); document.body.style.overflow = ""; spine?.classList.remove("out"); abierto = null; stage.innerHTML = ""; spine?.focus({ preventScroll: true }); };
+  const fin = () => {
+    // Quitar la capa sin transición para que no aparezca un destello del fondo difuminado
+    overlay.style.transition = "none"; overlay.classList.remove("open"); void overlay.offsetWidth;
+    overlay.style.background = overlay.style.backdropFilter = overlay.style.webkitBackdropFilter = ""; info.style.opacity = "";
+    requestAnimationFrame(() => overlay.style.transition = "");
+    document.body.style.overflow = ""; spine?.classList.remove("out"); abierto = null; stage.innerHTML = ""; spine?.focus({ preventScroll: true });
+  };
   const s = spine?.getBoundingClientRect();
   if (!reducido && s && s.bottom > 0 && s.top < innerHeight) {
     const f = book3.getBoundingClientRect(), k = s.height / dims.H;
@@ -532,7 +543,7 @@ function cerrar(){
     info.style.opacity = 0;
     book3.animate([{ transform: book3.style.transform }, { transform: `translate(${dx}px,${dy}px) scale(${k}) rotateY(90deg)` }],
       { duration: 560, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" })
-      .onfinish = () => { fin(); overlay.style.background = overlay.style.backdropFilter = overlay.style.webkitBackdropFilter = ""; info.style.opacity = ""; };
+      .onfinish = fin;
   } else fin();
 }
 function cambiar(paso){
@@ -540,7 +551,7 @@ function cambiar(paso){
   const b = orden[(i + paso + orden.length) % orden.length];
   document.querySelector(`.bk[data-id="${abierto.id}"]`)?.classList.remove("out");
   document.querySelector(`.bk[data-id="${b.id}"]`)?.classList.add("out");
-  abierto = b; construir3D(b); info.innerHTML = fichaHTML(b); enlazarNav();
+  abierto = b; construir3D(b); info.style.height = dims.H + "px"; info.innerHTML = fichaHTML(b); enlazarNav();
   book3.style.transform = pose(ROT_FINAL);
   if (!reducido) book3.animate([{ transform: pose(ROT_FINAL + paso * -70), opacity: 0 }, { transform: pose(ROT_FINAL), opacity: 1 }], { duration: 480, easing: "cubic-bezier(.2,.75,.15,1)" });
 }
